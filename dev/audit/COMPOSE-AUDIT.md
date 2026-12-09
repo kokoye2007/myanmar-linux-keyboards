@@ -85,7 +85,7 @@ Five formerly blank **unshifted** bindings now emit only the first character of 
 | `kjp` | None | 0 | 1/1 |
 | `ksw` | A: `U+1012`; M: `U+1065`; period: `U+1063` | 12 | 15/15 |
 | `pwo` | Right bracket: `U+103E`; F: `U+103D` | 5 | 7/7 |
-| `blk` | None | 1 | 0/1 |
-| **Total** | **5 base assignments** | **18** | **23/24** |
+| `blk` | None | 0 | 1/1 |
+| **Total** | **5 base assignments** | **17** | **24/24** |
 
-Sgaw period supplies the missing `U+1063` and Western Pwo right bracket supplies `U+103E`. Only the former Pa'O Shift+R sequence remains untypeable because `U+104E` is still missing. None of the 24 one-stroke sequence shortcuts is restored.
+Sgaw period supplies `U+1063` and Western Pwo right bracket supplies `U+103E`. Pa'O Shift+R now types `၎` (`U+104E`). To type the former sequence `၎င်း`, press Shift+R, I, F, then semicolon. All 24 former sequences are manually typeable. None of the 24 one-stroke sequence shortcuts is restored.

@@ -1347,7 +1347,7 @@ blk	AB06	49	57	AB06	normal	0	1	U100A	U+100A	text
 blk	AB07	50	58	AB07	normal	0	1	U102C	U+102C	text
 blk	AB08	51	59	AB08	normal	0	1	UAA7B	U+AA7B	text
 blk	AB09	52	60	AB09	normal	0	1	U108F	U+108F	text
-blk	AB10	53	61	AB10	normal	0	1	VoidSymbol		VoidSymbol
+blk	AB10	53	61	AB10	normal	0	1	slash	U+002F	text
 blk	RTSH	54	62	RTSH	normal	0	1	Shift_R		modifier/lock
 blk	KPMU	55	63	KPMU	normal	0	1	KP_Multiply	U+002A	text
 blk	LALT	56	64	LALT	normal	0	1	Alt_L		modifier/lock
@@ -1421,7 +1421,7 @@ blk	TAB	15	23	TAB	shift	0	2	ISO_Left_Tab		action
 blk	AD01	16	24	AD01	shift	0	2	U1008	U+1008	text
 blk	AD02	17	25	AD02	shift	0	2	U101D	U+101D	text
 blk	AD03	18	26	AD03	shift	0	2	U1023	U+1023	text
-blk	AD04	19	27	AD04	shift	0	2	VoidSymbol		VoidSymbol
+blk	AD04	19	27	AD04	shift	0	2	U104E	U+104E	text
 blk	AD05	20	28	AD05	shift	0	2	U1024	U+1024	text
 blk	AD06	21	29	AD06	shift	0	2	U104C	U+104C	text
 blk	AD07	22	30	AD07	shift	0	2	U1025	U+1025	text
@@ -1455,7 +1455,7 @@ blk	AB06	49	57	AB06	shift	0	2	U1009	U+1009	text
 blk	AB07	50	58	AB07	shift	0	2	U1026	U+1026	text
 blk	AB08	51	59	AB08	shift	0	2	U104A	U+104A	text
 blk	AB09	52	60	AB09	shift	0	2	U104B	U+104B	text
-blk	AB10	53	61	AB10	shift	0	2	VoidSymbol		VoidSymbol
+blk	AB10	53	61	AB10	shift	0	2	question	U+003F	text
 blk	RTSH	54	62	RTSH	shift	0	1	Shift_R		modifier/lock
 blk	KPMU	55	63	KPMU	shift	0	2	KP_Multiply	U+002A	text
 blk	LALT	56	64	LALT	shift	0	1	Alt_L		modifier/lock
@@ -1563,7 +1563,7 @@ blk	AB06	49	57	AB06	altgr	0	1	U100A	U+100A	text
 blk	AB07	50	58	AB07	altgr	0	1	U102C	U+102C	text
 blk	AB08	51	59	AB08	altgr	0	1	UAA7B	U+AA7B	text
 blk	AB09	52	60	AB09	altgr	0	1	U108F	U+108F	text
-blk	AB10	53	61	AB10	altgr	0	1	VoidSymbol		VoidSymbol
+blk	AB10	53	61	AB10	altgr	0	1	slash	U+002F	text
 blk	RTSH	54	62	RTSH	altgr	0	1	Shift_R		modifier/lock
 blk	KPMU	55	63	KPMU	altgr	0	3	KP_Multiply	U+002A	text
 blk	LALT	56	64	LALT	altgr	0	1	Alt_L		modifier/lock
@@ -1637,7 +1637,7 @@ blk	TAB	15	23	TAB	shift+altgr	0	2	ISO_Left_Tab		action
 blk	AD01	16	24	AD01	shift+altgr	0	2	U1008	U+1008	text
 blk	AD02	17	25	AD02	shift+altgr	0	2	U101D	U+101D	text
 blk	AD03	18	26	AD03	shift+altgr	0	2	U1023	U+1023	text
-blk	AD04	19	27	AD04	shift+altgr	0	2	VoidSymbol		VoidSymbol
+blk	AD04	19	27	AD04	shift+altgr	0	2	U104E	U+104E	text
 blk	AD05	20	28	AD05	shift+altgr	0	2	U1024	U+1024	text
 blk	AD06	21	29	AD06	shift+altgr	0	2	U104C	U+104C	text
 blk	AD07	22	30	AD07	shift+altgr	0	2	U1025	U+1025	text
@@ -1671,7 +1671,7 @@ blk	AB06	49	57	AB06	shift+altgr	0	2	U1009	U+1009	text
 blk	AB07	50	58	AB07	shift+altgr	0	2	U1026	U+1026	text
 blk	AB08	51	59	AB08	shift+altgr	0	2	U104A	U+104A	text
 blk	AB09	52	60	AB09	shift+altgr	0	2	U104B	U+104B	text
-blk	AB10	53	61	AB10	shift+altgr	0	2	VoidSymbol		VoidSymbol
+blk	AB10	53	61	AB10	shift+altgr	0	2	question	U+003F	text
 blk	RTSH	54	62	RTSH	shift+altgr	0	1	Shift_R		modifier/lock
 blk	KPMU	55	63	KPMU	shift+altgr	0	4	KP_Multiply	U+002A	text
 blk	LALT	56	64	LALT	shift+altgr	0	1	Alt_L		modifier/lock
@@ -1779,7 +1779,7 @@ blk	AB06	49	57	AB06	normal	1	1	U100A	U+100A	text
 blk	AB07	50	58	AB07	normal	1	1	U102C	U+102C	text
 blk	AB08	51	59	AB08	normal	1	1	UAA7B	U+AA7B	text
 blk	AB09	52	60	AB09	normal	1	1	U108F	U+108F	text
-blk	AB10	53	61	AB10	normal	1	1	VoidSymbol		VoidSymbol
+blk	AB10	53	61	AB10	normal	1	1	slash	U+002F	text
 blk	RTSH	54	62	RTSH	normal	1	1	Shift_R		modifier/lock
 blk	KPMU	55	63	KPMU	normal	1	1	KP_Multiply	U+002A	text
 blk	LALT	56	64	LALT	normal	1	1	Alt_L		modifier/lock
@@ -1853,7 +1853,7 @@ blk	TAB	15	23	TAB	shift	1	2	ISO_Left_Tab		action
 blk	AD01	16	24	AD01	shift	1	2	U1008	U+1008	text
 blk	AD02	17	25	AD02	shift	1	2	U101D	U+101D	text
 blk	AD03	18	26	AD03	shift	1	2	U1023	U+1023	text
-blk	AD04	19	27	AD04	shift	1	2	VoidSymbol		VoidSymbol
+blk	AD04	19	27	AD04	shift	1	2	U104E	U+104E	text
 blk	AD05	20	28	AD05	shift	1	2	U1024	U+1024	text
 blk	AD06	21	29	AD06	shift	1	2	U104C	U+104C	text
 blk	AD07	22	30	AD07	shift	1	2	U1025	U+1025	text
@@ -1887,7 +1887,7 @@ blk	AB06	49	57	AB06	shift	1	2	U1009	U+1009	text
 blk	AB07	50	58	AB07	shift	1	2	U1026	U+1026	text
 blk	AB08	51	59	AB08	shift	1	2	U104A	U+104A	text
 blk	AB09	52	60	AB09	shift	1	2	U104B	U+104B	text
-blk	AB10	53	61	AB10	shift	1	2	VoidSymbol		VoidSymbol
+blk	AB10	53	61	AB10	shift	1	2	question	U+003F	text
 blk	RTSH	54	62	RTSH	shift	1	1	Shift_R		modifier/lock
 blk	KPMU	55	63	KPMU	shift	1	2	KP_Multiply	U+002A	text
 blk	LALT	56	64	LALT	shift	1	1	Alt_L		modifier/lock
@@ -1995,7 +1995,7 @@ blk	AB06	49	57	AB06	altgr	1	1	U100A	U+100A	text
 blk	AB07	50	58	AB07	altgr	1	1	U102C	U+102C	text
 blk	AB08	51	59	AB08	altgr	1	1	UAA7B	U+AA7B	text
 blk	AB09	52	60	AB09	altgr	1	1	U108F	U+108F	text
-blk	AB10	53	61	AB10	altgr	1	1	VoidSymbol		VoidSymbol
+blk	AB10	53	61	AB10	altgr	1	1	slash	U+002F	text
 blk	RTSH	54	62	RTSH	altgr	1	1	Shift_R		modifier/lock
 blk	KPMU	55	63	KPMU	altgr	1	3	KP_Multiply	U+002A	text
 blk	LALT	56	64	LALT	altgr	1	1	Alt_L		modifier/lock
@@ -2069,7 +2069,7 @@ blk	TAB	15	23	TAB	shift+altgr	1	2	ISO_Left_Tab		action
 blk	AD01	16	24	AD01	shift+altgr	1	2	U1008	U+1008	text
 blk	AD02	17	25	AD02	shift+altgr	1	2	U101D	U+101D	text
 blk	AD03	18	26	AD03	shift+altgr	1	2	U1023	U+1023	text
-blk	AD04	19	27	AD04	shift+altgr	1	2	VoidSymbol		VoidSymbol
+blk	AD04	19	27	AD04	shift+altgr	1	2	U104E	U+104E	text
 blk	AD05	20	28	AD05	shift+altgr	1	2	U1024	U+1024	text
 blk	AD06	21	29	AD06	shift+altgr	1	2	U104C	U+104C	text
 blk	AD07	22	30	AD07	shift+altgr	1	2	U1025	U+1025	text
@@ -2103,7 +2103,7 @@ blk	AB06	49	57	AB06	shift+altgr	1	2	U1009	U+1009	text
 blk	AB07	50	58	AB07	shift+altgr	1	2	U1026	U+1026	text
 blk	AB08	51	59	AB08	shift+altgr	1	2	U104A	U+104A	text
 blk	AB09	52	60	AB09	shift+altgr	1	2	U104B	U+104B	text
-blk	AB10	53	61	AB10	shift+altgr	1	2	VoidSymbol		VoidSymbol
+blk	AB10	53	61	AB10	shift+altgr	1	2	question	U+003F	text
 blk	RTSH	54	62	RTSH	shift+altgr	1	1	Shift_R		modifier/lock
 blk	KPMU	55	63	KPMU	shift+altgr	1	4	KP_Multiply	U+002A	text
 blk	LALT	56	64	LALT	shift+altgr	1	1	Alt_L		modifier/lock

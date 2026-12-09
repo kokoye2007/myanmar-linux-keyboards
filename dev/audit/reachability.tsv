@@ -14,7 +14,7 @@ U+002B	KPAD:normal:num0	KPAD:normal:num0	KPAD:normal:num0	KPAD:normal:num0
 U+002C	AB08:normal:num0	AB08:shift:num0	AB08:normal:num0	-
 U+002D	AE11:normal:num0	AE11:normal:num0	AE11:normal:num0	KPSU:normal:num0
 U+002E	KPDL:normal:num1	AD08:shift:num0	AB09:normal:num0	KPDL:normal:num1
-U+002F	AB10:normal:num0	AB10:normal:num0	KPDV:normal:num0	KPDV:normal:num0
+U+002F	AB10:normal:num0	AB10:normal:num0	KPDV:normal:num0	AB10:normal:num0
 U+0030	KP0:normal:num1	KP0:normal:num1	KP0:normal:num1	KP0:normal:num1
 U+0031	KP1:normal:num1	KP1:normal:num1	KP1:normal:num1	KP1:normal:num1
 U+0032	KP2:normal:num1	KP2:normal:num1	KP2:normal:num1	KP2:normal:num1
@@ -28,7 +28,7 @@ U+0039	KP9:normal:num1	KP9:normal:num1	KP9:normal:num1	KP9:normal:num1
 U+003C	LSGT:normal:num0	LSGT:normal:num0	LSGT:normal:num0	LSGT:normal:num0
 U+003D	AE12:normal:num0	AE12:normal:num0	AE12:normal:num0	AE12:normal:num0
 U+003E	LSGT:shift:num0	LSGT:shift:num0	LSGT:shift:num0	LSGT:shift:num0
-U+003F	AB10:shift:num0	AB10:shift:num0	-	-
+U+003F	AB10:shift:num0	AB10:shift:num0	-	AB10:shift:num0
 U+0040	-	AE02:shift:num0	-	-
 U+005B	-	-	AE01:shift:num0	-
 U+005C	BKSL:normal:num0	-	BKSL:normal:num0	-
@@ -115,6 +115,7 @@ U+104A	AB08:shift:num0	AC11:normal:num0	AB10:normal:num0	AB08:shift:num0
 U+104B	AB09:shift:num0	AC11:shift:num0	AB10:shift:num0	AB09:shift:num0
 U+104C	-	-	-	AD06:shift:num0
 U+104D	-	-	-	AD08:shift:num0
+U+104E	-	-	-	AD04:shift:num0
 U+104F	-	-	-	BKSL:normal:num0
 U+1050	-	-	-	TLDE:normal:num0
 U+1051	-	-	-	BKSL:shift:num0

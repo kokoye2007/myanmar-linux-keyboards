@@ -20,7 +20,7 @@ xkb_symbols "default" {
     key <AD01> { [ U1006, U1008 ] };
     key <AD02> { [ U1010, U101D ] };
     key <AD03> { [ U1014, U1023 ] };
-    key <AD04> { [ U1019, VoidSymbol ] };
+    key <AD04> { [ U1019, U104E ] };
     key <AD05> { [ U1021, U1024 ] };
     key <AD06> { [ U1015, U104C ] };
     key <AD07> { [ U1000, U1025 ] };
@@ -52,8 +52,7 @@ xkb_symbols "default" {
     key <AB07> { [ U102C, U1026 ] };
     key <AB08> { [ UAA7B, U104A ] };
     key <AB09> { [ U108F, U104B ] };
-    // PaOStandard consumes these inputs without inserting text.
-    key <AB10> { [ VoidSymbol, VoidSymbol ] };
+    key <AB10> { [ slash, question ] };
     key <SPCE> { [ space, VoidSymbol ] };
 };
 
