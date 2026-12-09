@@ -6,6 +6,10 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Changed
 
+- Restored the README layout comparison, previews, and typing examples. Rewrote the installation, user, troubleshooting, and developer guides for the shipped layouts.
+
+- Clarified the Pa'O preview guide: the PNG and JPG show Normal, Shift, and AltGr on one page. Tecla's fourth level (Shift+AltGr) has no assigned number-row output. No key mappings or images changed in this check.
+
 - Consolidated the installer on `main` and development assets on `dev`; updated the README with CLI and Zenity installation instructions.
 
 - Renamed layout group names to remove the `(KeyMagic)` suffix: Eastern Pwo

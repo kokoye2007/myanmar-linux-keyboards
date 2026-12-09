@@ -1,5 +1,9 @@
 # TODO
 
+## Documentation
+
+- [x] Compare the old and new README and update the guides against the shipped installers and symbol files.
+
 ## Installer
 
 - [x] Add a layout selector for the terminal (interactive menu or layout codes).
@@ -16,6 +20,8 @@
 ## Layouts
 
 - [x] Correct standalone Eastern Pwo Shift+P to `ဏ` (U+100F) and refresh the keyboard previews.
+- [x] Verify that each one-page PNG and JPG shows the same layout revision.
+- [x] Check Pa'O Shift+AltGr on the digit row and explain why the sheet shows three panels.
 
 - [ ] Decide whether Shift+Space should stay blank in Pa'O.
 - [ ] Decide whether Pa'O minus should stay `U+2212` or use ASCII `-`.

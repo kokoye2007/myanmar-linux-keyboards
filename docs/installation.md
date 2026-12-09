@@ -1,270 +1,67 @@
-# Installation Guide
+# Install standalone XKB layouts
 
-Detailed installation instructions for Myanmar Linux Keyboards.
+Choose `kjp` (Eastern Pwo Karen), `ksw` (Sgaw Karen, Kawthoolei), `pwo` (Western Pwo Karen), or `blk` (Pa'O). These are layout names, not variants of `mm`. The separate legacy `mm` and IBus installers are not prerequisites.
 
-## System Requirements
+## Check prerequisites
 
-### Supported Distributions
-- **Ubuntu** 20.04+ / **Debian** 11+
-- **Fedora** 35+ / **CentOS** 8+
-- **Arch Linux** / **Manjaro**
-- **openSUSE** Leap 15.3+
+The CLI needs Bash, GNU coreutils and the system XKB data. On a Linux desktop the first two are usually already installed. Choose the XKB data command for your distribution; the last two columns are optional packages, installed with the same package manager.
 
-### Required Packages
-Before installing the keyboards, ensure you have the required packages:
+| Distribution | XKB data | GUI only | X11 testing (`setxkbmap`) |
+| --- | --- | --- | --- |
+| Debian / Ubuntu | `sudo apt install xkb-data` | `zenity` | `x11-xkb-utils` |
+| Fedora | `sudo dnf install xkeyboard-config` | `zenity` | Use the provider lookup below |
+| RHEL / Rocky Linux | `sudo dnf install xkeyboard-config` | `zenity` | Use the provider lookup below |
+| Arch Linux | `sudo pacman -S --needed xkeyboard-config` | `zenity` | `xorg-setxkbmap` |
 
-```bash
-# Ubuntu/Debian
-sudo apt install xkb-data ibus-table
+Package splits and enabled repositories vary by release. On RPM systems use `dnf provides '*/setxkbmap'` to find the provider if needed. GNOME setup additionally needs `gsettings`, the GNOME desktop schemas and access to your logged-in session.
 
-# Fedora
-sudo dnf install xkeyboard-config ibus-table
+The installer always writes to `/usr/share/X11/xkb/symbols`. Before installing, check that `ls /usr/share/X11/xkb/symbols/us` finds the distribution's US layout there. If not, locate the active symbols directory using the distribution's package file list. The installer does not discover an alternate XKB root; creating an unused directory will not enable the layouts.
 
-# Arch Linux
-sudo pacman -S xkeyboard-config ibus-table
+## Install
 
-# openSUSE
-sudo zypper install xkeyboard-config ibus-table
+From the repository root, choose **one** command:
+
+```sh
+sudo ./installers/xkb/install-standalone-xkb.sh                          # terminal menu
+sudo ./installers/xkb/install-standalone-xkb.sh --no-interactive ksw blk # files only
+sudo ./installers/xkb/install-standalone-xkb.sh --no-interactive --all   # all four
+sudo ./installers/xkb/install-standalone-xkb-gui.sh                      # Zenity checklist
 ```
 
-### Recommended Fonts
-For proper display of Myanmar characters, install Unicode-compliant fonts:
+Run the GUI from a terminal in your graphical session. Check the layouts you want, then choose **Set up now**, **Test now** (X11 only), or **Skip**. Skip leaves the files installed without changing your desktop. Both installers replace any same-named symbol files; back up local customizations first. Neither edits `symbols/mm` or `rules/evdev.xml`.
 
-```bash
-# Ubuntu/Debian
-sudo apt install fonts-noto-myanmar fonts-myanmar
+## Select a layout
 
-# Fedora
-sudo dnf install google-noto-sans-myanmar-fonts
+**GNOME (X11 or Wayland):** Keep a working input source in Settings > Keyboard > Input Sources (Region & Language on older releases). Choose **Set up now** during installation, or run this from your own GNOME terminal:
 
-# Arch Linux
-sudo pacman -S noto-fonts
-
-# openSUSE
-sudo zypper install google-noto-sans-myanmar-fonts
+```sh
+sudo ./installers/xkb/install-standalone-xkb.sh --desktop ksw
+gsettings get org.gnome.desktop.input-sources sources
 ```
 
-## Installation Methods
+Look for `('xkb', 'ksw')` alongside your existing sources. Switch with the input indicator or your configured shortcut and type in a text editor. Omit `--shortcut` to keep your bindings. To change them, add `--shortcut super` (Super+Space forward, Shift+Super+Space backward), `--shortcut alt` (Alt+Shift), or `--shortcut ctrl` (Ctrl+Alt). The latter two replace existing XKB group-toggle options.
 
-### Method 1: Install All Keyboards
-To install all available keyboards for both XKB and IBus:
+**X11 temporary test:** As your desktop user, note your current layout with `setxkbmap -query`, then run `setxkbmap -layout ksw`. Switch back using your desktop input selector. **Wayland:** Use your compositor's input settings, not `setxkbmap`. Outside GNOME, specify the code directly if the compositor supports it. A picker that lists only registered layouts may not offer these names.
 
-```bash
-# Clone repository
-git clone https://github.com/kokoye2007/myanmar-linux-keyboards.git
-cd myanmar-linux-keyboards
+## Remove
 
-# Install all XKB layouts (system-level)
-sudo ./installers/install-all-xkb.sh
+Switch to a working layout first. Remove the unwanted source in GNOME Settings or your compositor configuration, then remove its system file:
 
-# Install all ibus-table input methods
-sudo ./installers/install-all-ibus.sh
+```sh
+sudo ./installers/xkb/install-standalone-xkb.sh --uninstall ksw
 ```
 
-### Method 2: Install Specific Languages
-To install keyboards for specific languages:
+With no codes, `--uninstall` removes all four named files. It does not undo desktop settings or restore overwritten files or shortcuts.
 
-```bash
-# Install only Karen keyboards
-sudo ./installers/install-specific.sh karen
+## Stage without installing
 
-# Install only Mon keyboards  
-sudo ./installers/install-specific.sh mon
+Use a fresh writable directory, without `sudo`, to inspect the files for packaging. A nonempty `DESTDIR` prefixes the fixed path and skips desktop setup and testing:
 
-# Install only Shan keyboards
-sudo ./installers/install-specific.sh shan
-
-# Install only Burmese keyboards
-sudo ./installers/install-specific.sh burmese
+```sh
+stage=$(mktemp -d) || exit 1
+DESTDIR="$stage" ./installers/xkb/install-standalone-xkb.sh --no-interactive --all
+ls "$stage/usr/share/X11/xkb/symbols"
+DESTDIR="$stage" ./installers/xkb/install-standalone-xkb.sh --uninstall
 ```
 
-### Method 3: Interactive TUI Installer
-For a guided installation experience, use our Text-based User Interface installer:
-
-```bash
-# Run the interactive TUI installer
-sudo ./installers/tui-installer.sh
-```
-
-The TUI installer provides an easy-to-use menu system that allows you to:
-- Choose between XKB layouts, IBus tables, or both
-- Select specific languages to install
-- Get real-time feedback during installation
-
-#### Using the TUI Installer
-1. Run the installer with `sudo ./installers/tui-installer.sh`
-2. Select your preferred installation method (XKB, IBus, or both)
-3. Choose which languages to install (all or specific ones)
-4. Follow the on-screen instructions
-5. Restart your desktop session when prompted
-
-### Method 4: Manual Installation
-For advanced users who want to manually install specific components:
-
-#### XKB Layouts
-```bash
-# Install the existing mm variants (kjp, pwo, ksw)
-cd installers/xkb
-sudo ./install-karen-xkb.sh
-
-# Interactive: choose 1-4 (kjp/ksw/pwo/blk) or "a" for all
-sudo ./install-standalone-xkb.sh
-
-# Direct: install one or more layouts by code
-sudo ./install-standalone-xkb.sh ksw
-sudo ./install-standalone-xkb.sh kjp pwo blk
-```
-
-The standalone installer copies the selected layouts into
-`/usr/share/X11/xkb/symbols` without changing the `mm` layout or `evdev.xml`.
-Select one directly:
-
-```bash
-setxkbmap -layout kjp   # also ksw, pwo or blk
-```
-
-Optional GNOME integration. After a normal install the script asks whether to
-**set up now**, **test now**, or skip. When you set up, it can add the layouts to
-your current input sources and choose a switch shortcut:
-
-```bash
-# Post-install prompt:
-#   1) Set up now (add input source and choose shortcut)
-#   2) Test now (apply with setxkbmap)
-#   3) Skip
-
-# Shortcut menu (most common first):
-#   1) Super (Win) + Space   GNOME default, Windows 11 default
-#   2) Alt + Shift           classic Windows, common in KDE
-#   3) Ctrl + Alt            common on some Linux desktops
-#   4) Keep current
-#   5) Skip / cancel
-```
-
-The same actions can be run non-interactively with flags:
-
-```bash
-sudo ./install-standalone-xkb.sh --desktop kjp          # add to input sources
-sudo ./install-standalone-xkb.sh --shortcut super kjp   # super, alt or ctrl
-sudo ./install-standalone-xkb.sh --test kjp             # apply with setxkbmap
-```
-
-`--desktop` appends to your current input sources and keeps the existing ones.
-`super` sets the GNOME `switch-input-source` keybinding; `alt` and `ctrl` set
-the XKB `grp:alt_shift_toggle` / `grp:ctrl_alt_toggle` option instead.
-
-These layouts may not appear in desktop layout pickers. Use the existing
-`install-karen-xkb.sh` installer if you need `mm` variants in the picker.
-Remove the standalone files with `sudo ./install-standalone-xkb.sh --uninstall`.
-
-#### IBus Tables
-```bash
-# Navigate to the IBus installer directory
-cd installers/ibus
-
-# Install specific language tables
-sudo ./install-karen-ibus.sh
-```
-
-## Distribution-Specific Instructions
-
-### Ubuntu/Debian
-```bash
-# Install dependencies
-sudo apt update
-sudo apt install git xkb-data ibus-table fonts-noto-myanmar
-
-# Clone and install
-git clone https://github.com/kokoye2007/myanmar-linux-keyboards.git
-cd myanmar-linux-keyboards
-sudo ./installers/install-all-xkb.sh
-sudo ./installers/install-all-ibus.sh
-```
-
-### Fedora
-```bash
-# Install dependencies
-sudo dnf install git xkeyboard-config ibus-table google-noto-sans-myanmar-fonts
-
-# Clone and install
-git clone https://github.com/kokoye2007/myanmar-linux-keyboards.git
-cd myanmar-linux-keyboards
-sudo ./installers/install-all-xkb.sh
-sudo ./installers/install-all-ibus.sh
-```
-
-### Arch Linux
-```bash
-# Install dependencies
-sudo pacman -S git xkeyboard-config ibus-table noto-fonts
-
-# Clone and install
-git clone https://github.com/kokoye2007/myanmar-linux-keyboards.git
-cd myanmar-linux-keyboards
-sudo ./installers/install-all-xkb.sh
-sudo ./installers/install-all-ibus.sh
-```
-
-## Post-Installation Setup
-
-### Enabling Keyboards in GNOME
-1. Open Settings → Region & Language
-2. Click the "+" button under Input Sources
-3. Select "Other" and find the Myanmar keyboards
-4. Add the keyboards you want to use
-5. Switch between keyboards using Super+Space
-
-### Enabling Keyboards in KDE Plasma
-1. Open System Settings → Input Devices → Keyboard → Layouts
-2. Click "Add" and select Myanmar layouts
-3. Apply the changes
-4. Switch between layouts using Alt+Shift
-
-### Testing the Installation
-To verify that the keyboards are installed correctly:
-
-```bash
-# For XKB layouts
-setxkbmap -query
-setxkbmap mm kjp  # Test Karen Eastern Pwo layout
-
-# For IBus
-ibus list-engine | grep -i myanmar
-```
-
-## Troubleshooting Installation Issues
-
-### Common Issues and Solutions
-
-#### Issue: Keyboards don't appear in input settings
-**Solution**: Restart your desktop session or reboot your system.
-
-#### Issue: IBus engines not found
-**Solution**: Restart the IBus daemon:
-```bash
-ibus restart
-```
-
-#### Issue: XKB layouts not working
-**Solution**: Clear the XKB cache:
-```bash
-sudo rm -f /var/lib/xkb/*.xkm
-```
-
-#### Issue: Characters not displaying correctly
-**Solution**: 
-1. Ensure you have installed Myanmar Unicode fonts
-2. Check your system's font settings
-3. Try different applications to isolate the issue
-
-#### Issue: Permission denied during installation
-**Solution**: Ensure you're running the installer with sudo:
-```bash
-sudo ./installers/tui-installer.sh
-```
-
-### Getting Help
-If you continue to experience issues:
-1. Check the [Troubleshooting Guide](troubleshooting.md)
-2. Open an issue on GitHub with details about your system and the error
-3. Include the output of `ibus version` and `setxkbmap -query` in your report
+Expect `blk`, `kjp`, `ksw` and `pwo` before removal. See [Troubleshooting](troubleshooting.md) if installed files are not usable in your session.
