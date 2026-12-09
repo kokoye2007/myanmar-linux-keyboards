@@ -6,7 +6,7 @@
 - [x] Add optional GNOME input-source addition (`--desktop`).
 - [x] Add optional GNOME switch-input-source shortcut (`--shortcut KEYS`).
 - [ ] Add keycode inspection support.
-- [ ] Add a Zenity-based installer interface.
+- [x] Add a Zenity-based installer interface.
 - [ ] Add a "Show keyboard layout" preview menu (tecla); Zenity GUI and CLI
       should both offer it after install.
 - [ ] Register standalone layouts in `evdev.xml` and `evdev.lst` while

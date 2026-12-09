@@ -6,6 +6,8 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Changed
 
+- Consolidated the installer on `main` and development assets on `dev`; updated the README with CLI and Zenity installation instructions.
+
 - Renamed layout group names to remove the `(KeyMagic)` suffix: Eastern Pwo
   Karen, Sgaw Karen (Kawthoolei), Western Pwo Karen, and Pa'O.
 - Added layout credit for Khun Htetz Naing to the Western Pwo Karen XKB file.
