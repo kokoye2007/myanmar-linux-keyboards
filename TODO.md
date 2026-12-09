@@ -15,6 +15,8 @@
 
 ## Layouts
 
+- [x] Correct standalone Eastern Pwo Shift+P to `ဏ` (U+100F).
+
 - [ ] Decide whether Shift+Space should stay blank in Pa'O.
 - [ ] Decide whether Pa'O minus should stay `U+2212` or use ASCII `-`.
 - [ ] Decide whether to restore any of the old `mm` third/fourth levels.

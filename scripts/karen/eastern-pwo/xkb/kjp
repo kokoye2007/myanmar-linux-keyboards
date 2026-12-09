@@ -15,7 +15,7 @@ xkb_symbols "kjp" {
     key <AD03> { [ U1014, U105E ] }; key <AD04> { [ U1019, U105F ] };
     key <AD05> { [ U1021, U100D ] }; key <AD06> { [ U1015, U101B ] };
     key <AD07> { [ U1000, U1025 ] }; key <AD08> { [ U1004, U105A ] };
-    key <AD09> { [ U101E, U1034 ] }; key <AD10> { [ U1005, U106E ] };
+    key <AD09> { [ U101E, U1034 ] }; key <AD10> { [ U1005, U100F ] };
     key <AD11> { [ U101F, U106F ] }; key <AD12> { [ U2606, U1070 ] };
 
     key <AC01> { [ U1031, U1017 ] }; key <AC02> { [ U103B, U103E ] };
