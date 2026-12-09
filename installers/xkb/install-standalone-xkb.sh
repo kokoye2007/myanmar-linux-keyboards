@@ -16,20 +16,14 @@ set -euo pipefail
 #   --no-interactive   Install without prompting.
 #
 # DESTDIR=/staging/root stages the symbol files for packaging tests.
+# A graphical front-end is available as install-standalone-xkb-gui.sh.
 
-codes=(kjp ksw pwo blk)
-declare -A names=(
-    [kjp]='Eastern Pwo Karen'
-    [ksw]='Sgaw Karen (Kawthoolei)'
-    [pwo]='Western Pwo Karen'
-    [blk]="Pa'O"
-)
-declare -A sources=(
-    [kjp]='eastern-pwo/xkb/kjp'
-    [ksw]='sgaw/xkb/ksw'
-    [pwo]='western-pwo/xkb/pwo'
-    [blk]='pa-o/xkb/blk'
-)
+self=$(realpath -- "$0")
+# shellcheck source=lib-xkb-common.sh
+. "$(dirname -- "$self")/lib-xkb-common.sh"
+codes=("${xkb_codes[@]}")
+declare -A names=()
+for code in "${xkb_codes[@]}"; do names[$code]=${xkb_names[$code]}; done
 
 usage() {
     cat <<'EOF'
@@ -74,7 +68,7 @@ while [ "$#" -gt 0 ]; do
             exit 2
             ;;
         *)
-            if [[ -z "${names[$1]-}" ]]; then
+            if ! xkb_valid_code "$1"; then
                 printf 'Unknown layout code: %s\n' "$1" >&2
                 exit 2
             fi
@@ -84,9 +78,7 @@ while [ "$#" -gt 0 ]; do
     shift
 done
 
-root=${DESTDIR:-}
-symbols=$root/usr/share/X11/xkb/symbols
-src=$(dirname -- "$(realpath -- "$0")")/../../scripts/karen
+xkb_compute_paths "$self"
 
 if $uninstall && [ "${#select_codes[@]}" -eq 0 ]; then
     select_codes=("${codes[@]}")
@@ -113,33 +105,15 @@ if [ "${#select_codes[@]}" -eq 0 ]; then
     esac
 fi
 
-# Deduplicate while preserving order.
-unique=()
-for code in "${select_codes[@]}"; do
-    [[ " ${unique[*]-} " == *" $code "* ]] || unique+=("$code")
-done
-select_codes=("${unique[@]}")
+mapfile -t select_codes < <(xkb_dedupe "${select_codes[@]}")
 
 if $uninstall; then
-    for code in "${select_codes[@]}"; do
-        rm -f -- "$symbols/$code" 2>/dev/null || true
-    done
+    xkb_remove "${select_codes[@]}"
     printf 'Removed standalone XKB layouts: %s\n' "${select_codes[*]}"
     exit 0
 fi
 
-files=()
-for code in "${select_codes[@]}"; do
-    file=$src/${sources[$code]}
-    if [ ! -f "$file" ] || [ ! -r "$file" ]; then
-        printf 'Missing or unreadable XKB symbols: %s\n' "$file" >&2
-        exit 1
-    fi
-    files+=("$file")
-done
-
-install -d -- "$symbols"
-install -m 0644 -t "$symbols" -- "${files[@]}"
+xkb_install "${select_codes[@]}"
 printf 'Installed standalone XKB layouts: %s\n' "${select_codes[*]}"
 
 if [ -n "${DESTDIR:-}" ]; then
@@ -150,129 +124,39 @@ for code in "${select_codes[@]}"; do
     printf '  setxkbmap -layout %s\n' "$code"
 done
 
-run_as_user() {
-    if [ "$(id -u)" -eq 0 ] && [ -n "${SUDO_USER:-}" ]; then
-        sudo -u "$SUDO_USER" -- "$@"
-    else
-        "$@"
-    fi
-}
-
-desktop_available() {
-    [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] && command -v gsettings >/dev/null 2>&1
-}
-
-add_input_sources() {
-    local current add='' code new
-    current=$(run_as_user gsettings get org.gnome.desktop.input-sources sources)
-    [[ -n "$current" ]] || current='[]'
-    for code in "$@"; do
-        [[ "$current" == *"('xkb', '$code')"* ]] || add+=", ('xkb', '$code')"
-    done
-    if [ -n "$add" ]; then
-        new=${current%]}${add}]
-        run_as_user gsettings set org.gnome.desktop.input-sources sources "$new"
-        printf 'Added to GNOME input sources: %s\n' "$*"
-    else
-        printf '%s\n' 'Selected layouts are already in GNOME input sources.'
-    fi
-}
-
-set_xkb_option() {
-    local want=$1 current opts new='' opt
-    current=$(run_as_user gsettings get org.gnome.desktop.input-sources xkb-options)
-    current=${current#@as }
-    current=${current#[}
-    current=${current%]}
-    IFS=',' read -r -a opts <<< "$current"
-    for opt in "${opts[@]}"; do
-        opt=$(printf '%s' "$opt" | tr -d " '\"")
-        [ -z "$opt" ] && continue
-        case "$opt" in
-            grp:*_toggle) continue ;;
-        esac
-        new+="${new:+, }'$opt'"
-    done
-    new+="${new:+, }'$want'"
-    run_as_user gsettings set org.gnome.desktop.input-sources xkb-options "[$new]"
-}
-
-set_shortcut() {
-    local name=$1 key value
-    case "$name" in
-        super)
-            run_as_user gsettings set org.gnome.desktop.wm.keybindings switch-input-source "['<Super>space']"
-            run_as_user gsettings set org.gnome.desktop.wm.keybindings switch-input-source-backward "['<Shift><Super>space']"
-            printf '%s\n' 'Shortcut set: Super + Space (and Shift + Super + Space backward).'
-            ;;
-        alt)
-            set_xkb_option grp:alt_shift_toggle
-            printf '%s\n' 'Shortcut set: Alt + Shift (XKB group toggle).'
-            ;;
-        ctrl)
-            set_xkb_option grp:ctrl_alt_toggle
-            printf '%s\n' 'Shortcut set: Ctrl + Alt (XKB group toggle).'
-            ;;
-        '') return ;;
-        *)
-            printf 'Unknown shortcut: %s (use super, alt or ctrl)\n' "$name" >&2
-            return 2
-            ;;
-    esac
-}
-
-choose_shortcut() {
-    local pick
-    printf '%s\n' '' 'Choose the layout switch shortcut:'
-    printf '%s\n' \
-        '  1) Super (Win) + Space   [GNOME default, Windows 11 default]' \
-        '  2) Alt + Shift           [classic Windows, common in KDE]' \
-        '  3) Ctrl + Alt            [common on some Linux desktops]' \
-        '  4) Keep current' \
-        '  5) Skip / cancel'
-    printf 'Choice [1-5]: '
-    read -r pick || pick=5
-    case "$pick" in
-        1) set_shortcut super ;;
-        2) set_shortcut alt ;;
-        3) set_shortcut ctrl ;;
-        4) printf '%s\n' 'Keeping current shortcut.' ;;
-        5|'') printf '%s\n' 'Skipped.' ;;
-        *) printf '%s\n' 'Invalid choice; keeping current shortcut.' ;;
-    esac
-}
-
-test_layouts() {
-    if ! command -v setxkbmap >/dev/null 2>&1; then
-        printf '%s\n' 'setxkbmap not found; install x11-xkb-utils to test.' >&2
-        return
-    fi
-    for code in "$@"; do
-        if ! setxkbmap -layout "$code" 2>/dev/null; then
-            printf 'Could not apply %s now (common on Wayland); it will work after login.\n' "$code" >&2
-        else
-            printf 'Applied %s for testing. Revert with: setxkbmap us\n' "$code"
-        fi
-    done
-}
-
 # Non-interactive flags still work; otherwise ask after a real install.
-if $desktop; then add_input_sources "${select_codes[@]}"; fi
-if [ -n "$shortcut" ]; then set_shortcut "$shortcut"; fi
-if $test_now; then test_layouts "${select_codes[@]}"; fi
+if $desktop; then xkb_add_input_sources "${select_codes[@]}"; fi
+if [ -n "$shortcut" ]; then xkb_set_shortcut "$shortcut"; fi
+if $test_now; then xkb_test_layouts "${select_codes[@]}"; fi
 
 if $interactive && [ -t 0 ] && ! $desktop && [ -z "$shortcut" ] && ! $test_now; then
-    if desktop_available; then
+    if xkb_desktop_available; then
         printf '%s\n' '' 'Set up this keyboard in your desktop now, test it, or skip?'
         printf '%s\n' '  1) Set up now (add input source and choose shortcut)' '  2) Test now (apply with setxkbmap)' '  3) Skip'
         printf 'Choice [1-3]: '
         if read -r action; then
             case "$action" in
                 1)
-                    add_input_sources "${select_codes[@]}"
-                    choose_shortcut
+                    xkb_add_input_sources "${select_codes[@]}"
+                    printf '%s\n' '' 'Choose the layout switch shortcut:'
+                    printf '%s\n' \
+                        '  1) Super (Win) + Space   [GNOME default, Windows 11 default]' \
+                        '  2) Alt + Shift           [classic Windows, common in KDE]' \
+                        '  3) Ctrl + Alt            [common on some Linux desktops]' \
+                        '  4) Keep current' \
+                        '  5) Skip / cancel'
+                    printf 'Choice [1-5]: '
+                    if read -r pick; then
+                        case "$pick" in
+                            1) xkb_set_shortcut super ;;
+                            2) xkb_set_shortcut alt ;;
+                            3) xkb_set_shortcut ctrl ;;
+                            4) printf '%s\n' 'Keeping current shortcut.' ;;
+                            *) printf '%s\n' 'Skipped.' ;;
+                        esac
+                    fi
                     ;;
-                2) test_layouts "${select_codes[@]}" ;;
+                2) xkb_test_layouts "${select_codes[@]}" ;;
                 *) : ;;
             esac
         fi
