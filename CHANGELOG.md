@@ -19,6 +19,10 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 - Standalone installer for `kjp`, `ksw`, `pwo`, and `blk`, including
   `--uninstall` and `DESTDIR` staging support.
+- Interactive layout selection (`1-4` or `a`) and direct installation by code
+  (`install-standalone-xkb.sh ksw`).
+- Optional GNOME integration: `--desktop` adds installed layouts to the current
+  input sources, and `--shortcut KEYS` sets `switch-input-source`.
 - Pure XKB layout sources for the four layouts, with no Compose dependency.
 - 108-position audit, printable layout sheets, and one-page Tecla previews in
   PNG and JPG.

@@ -2,7 +2,9 @@
 
 ## Installer
 
-- [ ] Add a layout selector for desktop and terminal use.
+- [x] Add a layout selector for the terminal (interactive menu or layout codes).
+- [x] Add optional GNOME input-source addition (`--desktop`).
+- [x] Add optional GNOME switch-input-source shortcut (`--shortcut KEYS`).
 - [ ] Add keycode inspection support.
 - [ ] Add a Zenity-based installer interface.
 - [ ] Register standalone layouts in `evdev.xml` and `evdev.lst` while
