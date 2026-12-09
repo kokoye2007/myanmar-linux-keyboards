@@ -1,0 +1,2161 @@
+layout	position	evdev	xkb	descriptor	layer	numlock	level	keysym	utf32	kind
+kjp	ESC	1	9	ESC	normal	0	1	Escape	U+001B	control
+kjp	AE01	2	10	AE01	normal	0	1	U1041	U+1041	text
+kjp	AE02	3	11	AE02	normal	0	1	U1042	U+1042	text
+kjp	AE03	4	12	AE03	normal	0	1	U1043	U+1043	text
+kjp	AE04	5	13	AE04	normal	0	1	U1044	U+1044	text
+kjp	AE05	6	14	AE05	normal	0	1	U1045	U+1045	text
+kjp	AE06	7	15	AE06	normal	0	1	U1046	U+1046	text
+kjp	AE07	8	16	AE07	normal	0	1	U1047	U+1047	text
+kjp	AE08	9	17	AE08	normal	0	1	U1048	U+1048	text
+kjp	AE09	10	18	AE09	normal	0	1	U1049	U+1049	text
+kjp	AE10	11	19	AE10	normal	0	1	U1040	U+1040	text
+kjp	AE11	12	20	AE11	normal	0	1	minus	U+002D	text
+kjp	AE12	13	21	AE12	normal	0	1	equal	U+003D	text
+kjp	BKSP	14	22	BKSP	normal	0	1	BackSpace	U+0008	control
+kjp	TAB	15	23	TAB	normal	0	1	Tab	U+0009	control
+kjp	AD01	16	24	AD01	normal	0	1	U1006	U+1006	text
+kjp	AD02	17	25	AD02	normal	0	1	U1010	U+1010	text
+kjp	AD03	18	26	AD03	normal	0	1	U1014	U+1014	text
+kjp	AD04	19	27	AD04	normal	0	1	U1019	U+1019	text
+kjp	AD05	20	28	AD05	normal	0	1	U1021	U+1021	text
+kjp	AD06	21	29	AD06	normal	0	1	U1015	U+1015	text
+kjp	AD07	22	30	AD07	normal	0	1	U1000	U+1000	text
+kjp	AD08	23	31	AD08	normal	0	1	U1004	U+1004	text
+kjp	AD09	24	32	AD09	normal	0	1	U101E	U+101E	text
+kjp	AD10	25	33	AD10	normal	0	1	U1005	U+1005	text
+kjp	AD11	26	34	AD11	normal	0	1	U101F	U+101F	text
+kjp	AD12	27	35	AD12	normal	0	1	U2606	U+2606	text
+kjp	RTRN	28	36	RTRN	normal	0	1	Return	U+000D	control
+kjp	LCTL	29	37	LCTL	normal	0	1	Control_L		modifier/lock
+kjp	AC01	30	38	AC01	normal	0	1	U1031	U+1031	text
+kjp	AC02	31	39	AC02	normal	0	1	U103B	U+103B	text
+kjp	AC03	32	40	AC03	normal	0	1	U102D	U+102D	text
+kjp	AC04	33	41	AC04	normal	0	1	U103A	U+103A	text
+kjp	AC05	34	42	AC05	normal	0	1	U102B	U+102B	text
+kjp	AC06	35	43	AC06	normal	0	1	U1037	U+1037	text
+kjp	AC07	36	44	AC07	normal	0	1	U103C	U+103C	text
+kjp	AC08	37	45	AC08	normal	0	1	U102F	U+102F	text
+kjp	AC09	38	46	AC09	normal	0	1	U1030	U+1030	text
+kjp	AC10	39	47	AC10	normal	0	1	U1038	U+1038	text
+kjp	AC11	40	48	AC11	normal	0	1	apostrophe	U+0027	text
+kjp	TLDE	41	49	TLDE	normal	0	1	grave	U+0060	text
+kjp	LFSH	42	50	LFSH	normal	0	1	Shift_L		modifier/lock
+kjp	BKSL	43	51	BKSL	normal	0	1	backslash	U+005C	text
+kjp	AB01	44	52	AB01	normal	0	1	U1016	U+1016	text
+kjp	AB02	45	53	AB02	normal	0	1	U1011	U+1011	text
+kjp	AB03	46	54	AB03	normal	0	1	U1001	U+1001	text
+kjp	AB04	47	55	AB04	normal	0	1	U101C	U+101C	text
+kjp	AB05	48	56	AB05	normal	0	1	U1018	U+1018	text
+kjp	AB06	49	57	AB06	normal	0	1	U100A	U+100A	text
+kjp	AB07	50	58	AB07	normal	0	1	U102C	U+102C	text
+kjp	AB08	51	59	AB08	normal	0	1	comma	U+002C	text
+kjp	AB09	52	60	AB09	normal	0	1	U108B	U+108B	text
+kjp	AB10	53	61	AB10	normal	0	1	slash	U+002F	text
+kjp	RTSH	54	62	RTSH	normal	0	1	Shift_R		modifier/lock
+kjp	KPMU	55	63	KPMU	normal	0	1	KP_Multiply	U+002A	text
+kjp	LALT	56	64	LALT	normal	0	1	Alt_L		modifier/lock
+kjp	SPCE	57	65	SPCE	normal	0	1	space	U+0020	text
+kjp	CAPS	58	66	CAPS	normal	0	1	Caps_Lock		modifier/lock
+kjp	FK01	59	67	FK01	normal	0	1	F1		function
+kjp	FK02	60	68	FK02	normal	0	1	F2		function
+kjp	FK03	61	69	FK03	normal	0	1	F3		function
+kjp	FK04	62	70	FK04	normal	0	1	F4		function
+kjp	FK05	63	71	FK05	normal	0	1	F5		function
+kjp	FK06	64	72	FK06	normal	0	1	F6		function
+kjp	FK07	65	73	FK07	normal	0	1	F7		function
+kjp	FK08	66	74	FK08	normal	0	1	F8		function
+kjp	FK09	67	75	FK09	normal	0	1	F9		function
+kjp	FK10	68	76	FK10	normal	0	1	F10		function
+kjp	NMLK	69	77	NMLK	normal	0	1	Num_Lock		modifier/lock
+kjp	SCLK	70	78	SCLK	normal	0	1	Scroll_Lock		action
+kjp	KP7	71	79	KP7	normal	0	1	KP_Home		navigation/edit
+kjp	KP8	72	80	KP8	normal	0	1	KP_Up		navigation/edit
+kjp	KP9	73	81	KP9	normal	0	1	KP_Prior		navigation/edit
+kjp	KPSU	74	82	KPSU	normal	0	1	KP_Subtract	U+002D	text
+kjp	KP4	75	83	KP4	normal	0	1	KP_Left		navigation/edit
+kjp	KP5	76	84	KP5	normal	0	1	KP_Begin		navigation/edit
+kjp	KP6	77	85	KP6	normal	0	1	KP_Right		navigation/edit
+kjp	KPAD	78	86	KPAD	normal	0	1	KP_Add	U+002B	text
+kjp	KP1	79	87	KP1	normal	0	1	KP_End		navigation/edit
+kjp	KP2	80	88	KP2	normal	0	1	KP_Down		navigation/edit
+kjp	KP3	81	89	KP3	normal	0	1	KP_Next		navigation/edit
+kjp	KP0	82	90	KP0	normal	0	1	KP_Insert		navigation/edit
+kjp	KPDL	83	91	KPDL	normal	0	1	KP_Delete		navigation/edit
+kjp	LSGT	86	94	LSGT	normal	0	1	less	U+003C	text
+kjp	FK11	87	95	FK11	normal	0	1	F11		function
+kjp	FK12	88	96	FK12	normal	0	1	F12		function
+kjp	KPEN	96	104	KPEN	normal	0	1	KP_Enter	U+000D	control
+kjp	RCTL	97	105	RCTL	normal	0	1	Control_R		modifier/lock
+kjp	KPDV	98	106	KPDV	normal	0	1	KP_Divide	U+002F	text
+kjp	PRSC	99	107	PRSC	normal	0	1	Print		action
+kjp	RALT	100	108	RALT	normal	0	1	Alt_R		modifier/lock
+kjp	HOME	102	110	HOME	normal	0	1	Home		navigation/edit
+kjp	UP	103	111	UP	normal	0	1	Up		navigation/edit
+kjp	PGUP	104	112	PGUP	normal	0	1	Prior		navigation/edit
+kjp	LEFT	105	113	LEFT	normal	0	1	Left		navigation/edit
+kjp	RGHT	106	114	RGHT	normal	0	1	Right		navigation/edit
+kjp	END	107	115	END	normal	0	1	End		navigation/edit
+kjp	DOWN	108	116	DOWN	normal	0	1	Down		navigation/edit
+kjp	PGDN	109	117	PGDN	normal	0	1	Next		navigation/edit
+kjp	INS	110	118	INS	normal	0	1	Insert		navigation/edit
+kjp	DELE	111	119	DELE	normal	0	1	Delete	U+007F	control
+kjp	PAUS	119	127	PAUS	normal	0	1	Pause		action
+kjp	LWIN	125	133	LWIN	normal	0	1	Super_L		modifier/lock
+kjp	RWIN	126	134	RWIN	normal	0	1	Super_R		modifier/lock
+kjp	MENU	127	135	COMP	normal	0	1	Menu		action
+kjp	MUTE	113	121	MUTE	normal	0	1	XF86AudioMute		action
+kjp	VOL-	114	122	VOL-	normal	0	1	XF86AudioLowerVolume		action
+kjp	VOL+	115	123	VOL+	normal	0	1	XF86AudioRaiseVolume		action
+kjp	ESC	1	9	ESC	shift	0	1	Escape	U+001B	control
+kjp	AE01	2	10	AE01	shift	0	2	U1020	U+1020	text
+kjp	AE02	3	11	AE02	shift	0	2	U100E	U+100E	text
+kjp	AE03	4	12	AE03	shift	0	2	U100B	U+100B	text
+kjp	AE04	5	13	AE04	shift	0	2	dollar	U+0024	text
+kjp	AE05	6	14	AE05	shift	0	2	percent	U+0025	text
+kjp	AE06	7	15	AE06	shift	0	2	asciicircum	U+005E	text
+kjp	AE07	8	16	AE07	shift	0	2	ampersand	U+0026	text
+kjp	AE08	9	17	AE08	shift	0	2	asterisk	U+002A	text
+kjp	AE09	10	18	AE09	shift	0	2	parenleft	U+0028	text
+kjp	AE10	11	19	AE10	shift	0	2	parenright	U+0029	text
+kjp	AE11	12	20	AE11	shift	0	2	underscore	U+005F	text
+kjp	AE12	13	21	AE12	shift	0	2	plus	U+002B	text
+kjp	BKSP	14	22	BKSP	shift	0	2	BackSpace	U+0008	control
+kjp	TAB	15	23	TAB	shift	0	2	ISO_Left_Tab		action
+kjp	AD01	16	24	AD01	shift	0	2	U1008	U+1008	text
+kjp	AD02	17	25	AD02	shift	0	2	U101D	U+101D	text
+kjp	AD03	18	26	AD03	shift	0	2	U105E	U+105E	text
+kjp	AD04	19	27	AD04	shift	0	2	U105F	U+105F	text
+kjp	AD05	20	28	AD05	shift	0	2	U100D	U+100D	text
+kjp	AD06	21	29	AD06	shift	0	2	U101B	U+101B	text
+kjp	AD07	22	30	AD07	shift	0	2	U1025	U+1025	text
+kjp	AD08	23	31	AD08	shift	0	2	U105A	U+105A	text
+kjp	AD09	24	32	AD09	shift	0	2	U1034	U+1034	text
+kjp	AD10	25	33	AD10	shift	0	2	U106E	U+106E	text
+kjp	AD11	26	34	AD11	shift	0	2	U106F	U+106F	text
+kjp	AD12	27	35	AD12	shift	0	2	U1070	U+1070	text
+kjp	RTRN	28	36	RTRN	shift	0	1	Return	U+000D	control
+kjp	LCTL	29	37	LCTL	shift	0	1	Control_L		modifier/lock
+kjp	AC01	30	38	AC01	shift	0	2	U1017	U+1017	text
+kjp	AC02	31	39	AC02	shift	0	2	U103E	U+103E	text
+kjp	AC03	32	40	AC03	shift	0	2	U102E	U+102E	text
+kjp	AC04	33	41	AC04	shift	0	2	U1039	U+1039	text
+kjp	AC05	34	42	AC05	shift	0	2	U103D	U+103D	text
+kjp	AC06	35	43	AC06	shift	0	2	U1036	U+1036	text
+kjp	AC07	36	44	AC07	shift	0	2	U1032	U+1032	text
+kjp	AC08	37	45	AC08	shift	0	2	U1012	U+1012	text
+kjp	AC09	38	46	AC09	shift	0	2	U1013	U+1013	text
+kjp	AC10	39	47	AC10	shift	0	2	U1002	U+1002	text
+kjp	AC11	40	48	AC11	shift	0	2	quotedbl	U+0022	text
+kjp	TLDE	41	49	TLDE	shift	0	2	asciitilde	U+007E	text
+kjp	LFSH	42	50	LFSH	shift	0	1	Shift_L		modifier/lock
+kjp	BKSL	43	51	BKSL	shift	0	2	bar	U+007C	text
+kjp	AB01	44	52	AB01	shift	0	2	U1007	U+1007	text
+kjp	AB02	45	53	AB02	shift	0	2	U100C	U+100C	text
+kjp	AB03	46	54	AB03	shift	0	2	U1003	U+1003	text
+kjp	AB04	47	55	AB04	shift	0	2	U1060	U+1060	text
+kjp	AB05	48	56	AB05	shift	0	2	U101A	U+101A	text
+kjp	AB06	49	57	AB06	shift	0	2	U1009	U+1009	text
+kjp	AB07	50	58	AB07	shift	0	2	U105C	U+105C	text
+kjp	AB08	51	59	AB08	shift	0	2	U104A	U+104A	text
+kjp	AB09	52	60	AB09	shift	0	2	U104B	U+104B	text
+kjp	AB10	53	61	AB10	shift	0	2	question	U+003F	text
+kjp	RTSH	54	62	RTSH	shift	0	1	Shift_R		modifier/lock
+kjp	KPMU	55	63	KPMU	shift	0	2	KP_Multiply	U+002A	text
+kjp	LALT	56	64	LALT	shift	0	1	Alt_L		modifier/lock
+kjp	SPCE	57	65	SPCE	shift	0	1	space	U+0020	text
+kjp	CAPS	58	66	CAPS	shift	0	1	Caps_Lock		modifier/lock
+kjp	FK01	59	67	FK01	shift	0	2	F1		function
+kjp	FK02	60	68	FK02	shift	0	2	F2		function
+kjp	FK03	61	69	FK03	shift	0	2	F3		function
+kjp	FK04	62	70	FK04	shift	0	2	F4		function
+kjp	FK05	63	71	FK05	shift	0	2	F5		function
+kjp	FK06	64	72	FK06	shift	0	2	F6		function
+kjp	FK07	65	73	FK07	shift	0	2	F7		function
+kjp	FK08	66	74	FK08	shift	0	2	F8		function
+kjp	FK09	67	75	FK09	shift	0	2	F9		function
+kjp	FK10	68	76	FK10	shift	0	2	F10		function
+kjp	NMLK	69	77	NMLK	shift	0	1	Num_Lock		modifier/lock
+kjp	SCLK	70	78	SCLK	shift	0	1	Scroll_Lock		action
+kjp	KP7	71	79	KP7	shift	0	1	KP_Home		navigation/edit
+kjp	KP8	72	80	KP8	shift	0	1	KP_Up		navigation/edit
+kjp	KP9	73	81	KP9	shift	0	1	KP_Prior		navigation/edit
+kjp	KPSU	74	82	KPSU	shift	0	2	KP_Subtract	U+002D	text
+kjp	KP4	75	83	KP4	shift	0	1	KP_Left		navigation/edit
+kjp	KP5	76	84	KP5	shift	0	1	KP_Begin		navigation/edit
+kjp	KP6	77	85	KP6	shift	0	1	KP_Right		navigation/edit
+kjp	KPAD	78	86	KPAD	shift	0	2	KP_Add	U+002B	text
+kjp	KP1	79	87	KP1	shift	0	1	KP_End		navigation/edit
+kjp	KP2	80	88	KP2	shift	0	1	KP_Down		navigation/edit
+kjp	KP3	81	89	KP3	shift	0	1	KP_Next		navigation/edit
+kjp	KP0	82	90	KP0	shift	0	1	KP_Insert		navigation/edit
+kjp	KPDL	83	91	KPDL	shift	0	1	KP_Delete		navigation/edit
+kjp	LSGT	86	94	LSGT	shift	0	2	greater	U+003E	text
+kjp	FK11	87	95	FK11	shift	0	2	F11		function
+kjp	FK12	88	96	FK12	shift	0	2	F12		function
+kjp	KPEN	96	104	KPEN	shift	0	1	KP_Enter	U+000D	control
+kjp	RCTL	97	105	RCTL	shift	0	1	Control_R		modifier/lock
+kjp	KPDV	98	106	KPDV	shift	0	2	KP_Divide	U+002F	text
+kjp	PRSC	99	107	PRSC	shift	0	1	Print		action
+kjp	RALT	100	108	RALT	shift	0	1	Alt_R		modifier/lock
+kjp	HOME	102	110	HOME	shift	0	1	Home		navigation/edit
+kjp	UP	103	111	UP	shift	0	1	Up		navigation/edit
+kjp	PGUP	104	112	PGUP	shift	0	1	Prior		navigation/edit
+kjp	LEFT	105	113	LEFT	shift	0	1	Left		navigation/edit
+kjp	RGHT	106	114	RGHT	shift	0	1	Right		navigation/edit
+kjp	END	107	115	END	shift	0	1	End		navigation/edit
+kjp	DOWN	108	116	DOWN	shift	0	1	Down		navigation/edit
+kjp	PGDN	109	117	PGDN	shift	0	1	Next		navigation/edit
+kjp	INS	110	118	INS	shift	0	1	Insert		navigation/edit
+kjp	DELE	111	119	DELE	shift	0	1	Delete	U+007F	control
+kjp	PAUS	119	127	PAUS	shift	0	1	Pause		action
+kjp	LWIN	125	133	LWIN	shift	0	1	Super_L		modifier/lock
+kjp	RWIN	126	134	RWIN	shift	0	1	Super_R		modifier/lock
+kjp	MENU	127	135	COMP	shift	0	1	Menu		action
+kjp	MUTE	113	121	MUTE	shift	0	1	XF86AudioMute		action
+kjp	VOL-	114	122	VOL-	shift	0	1	XF86AudioLowerVolume		action
+kjp	VOL+	115	123	VOL+	shift	0	1	XF86AudioRaiseVolume		action
+kjp	ESC	1	9	ESC	normal	1	1	Escape	U+001B	control
+kjp	AE01	2	10	AE01	normal	1	1	U1041	U+1041	text
+kjp	AE02	3	11	AE02	normal	1	1	U1042	U+1042	text
+kjp	AE03	4	12	AE03	normal	1	1	U1043	U+1043	text
+kjp	AE04	5	13	AE04	normal	1	1	U1044	U+1044	text
+kjp	AE05	6	14	AE05	normal	1	1	U1045	U+1045	text
+kjp	AE06	7	15	AE06	normal	1	1	U1046	U+1046	text
+kjp	AE07	8	16	AE07	normal	1	1	U1047	U+1047	text
+kjp	AE08	9	17	AE08	normal	1	1	U1048	U+1048	text
+kjp	AE09	10	18	AE09	normal	1	1	U1049	U+1049	text
+kjp	AE10	11	19	AE10	normal	1	1	U1040	U+1040	text
+kjp	AE11	12	20	AE11	normal	1	1	minus	U+002D	text
+kjp	AE12	13	21	AE12	normal	1	1	equal	U+003D	text
+kjp	BKSP	14	22	BKSP	normal	1	1	BackSpace	U+0008	control
+kjp	TAB	15	23	TAB	normal	1	1	Tab	U+0009	control
+kjp	AD01	16	24	AD01	normal	1	1	U1006	U+1006	text
+kjp	AD02	17	25	AD02	normal	1	1	U1010	U+1010	text
+kjp	AD03	18	26	AD03	normal	1	1	U1014	U+1014	text
+kjp	AD04	19	27	AD04	normal	1	1	U1019	U+1019	text
+kjp	AD05	20	28	AD05	normal	1	1	U1021	U+1021	text
+kjp	AD06	21	29	AD06	normal	1	1	U1015	U+1015	text
+kjp	AD07	22	30	AD07	normal	1	1	U1000	U+1000	text
+kjp	AD08	23	31	AD08	normal	1	1	U1004	U+1004	text
+kjp	AD09	24	32	AD09	normal	1	1	U101E	U+101E	text
+kjp	AD10	25	33	AD10	normal	1	1	U1005	U+1005	text
+kjp	AD11	26	34	AD11	normal	1	1	U101F	U+101F	text
+kjp	AD12	27	35	AD12	normal	1	1	U2606	U+2606	text
+kjp	RTRN	28	36	RTRN	normal	1	1	Return	U+000D	control
+kjp	LCTL	29	37	LCTL	normal	1	1	Control_L		modifier/lock
+kjp	AC01	30	38	AC01	normal	1	1	U1031	U+1031	text
+kjp	AC02	31	39	AC02	normal	1	1	U103B	U+103B	text
+kjp	AC03	32	40	AC03	normal	1	1	U102D	U+102D	text
+kjp	AC04	33	41	AC04	normal	1	1	U103A	U+103A	text
+kjp	AC05	34	42	AC05	normal	1	1	U102B	U+102B	text
+kjp	AC06	35	43	AC06	normal	1	1	U1037	U+1037	text
+kjp	AC07	36	44	AC07	normal	1	1	U103C	U+103C	text
+kjp	AC08	37	45	AC08	normal	1	1	U102F	U+102F	text
+kjp	AC09	38	46	AC09	normal	1	1	U1030	U+1030	text
+kjp	AC10	39	47	AC10	normal	1	1	U1038	U+1038	text
+kjp	AC11	40	48	AC11	normal	1	1	apostrophe	U+0027	text
+kjp	TLDE	41	49	TLDE	normal	1	1	grave	U+0060	text
+kjp	LFSH	42	50	LFSH	normal	1	1	Shift_L		modifier/lock
+kjp	BKSL	43	51	BKSL	normal	1	1	backslash	U+005C	text
+kjp	AB01	44	52	AB01	normal	1	1	U1016	U+1016	text
+kjp	AB02	45	53	AB02	normal	1	1	U1011	U+1011	text
+kjp	AB03	46	54	AB03	normal	1	1	U1001	U+1001	text
+kjp	AB04	47	55	AB04	normal	1	1	U101C	U+101C	text
+kjp	AB05	48	56	AB05	normal	1	1	U1018	U+1018	text
+kjp	AB06	49	57	AB06	normal	1	1	U100A	U+100A	text
+kjp	AB07	50	58	AB07	normal	1	1	U102C	U+102C	text
+kjp	AB08	51	59	AB08	normal	1	1	comma	U+002C	text
+kjp	AB09	52	60	AB09	normal	1	1	U108B	U+108B	text
+kjp	AB10	53	61	AB10	normal	1	1	slash	U+002F	text
+kjp	RTSH	54	62	RTSH	normal	1	1	Shift_R		modifier/lock
+kjp	KPMU	55	63	KPMU	normal	1	1	KP_Multiply	U+002A	text
+kjp	LALT	56	64	LALT	normal	1	1	Alt_L		modifier/lock
+kjp	SPCE	57	65	SPCE	normal	1	1	space	U+0020	text
+kjp	CAPS	58	66	CAPS	normal	1	1	Caps_Lock		modifier/lock
+kjp	FK01	59	67	FK01	normal	1	1	F1		function
+kjp	FK02	60	68	FK02	normal	1	1	F2		function
+kjp	FK03	61	69	FK03	normal	1	1	F3		function
+kjp	FK04	62	70	FK04	normal	1	1	F4		function
+kjp	FK05	63	71	FK05	normal	1	1	F5		function
+kjp	FK06	64	72	FK06	normal	1	1	F6		function
+kjp	FK07	65	73	FK07	normal	1	1	F7		function
+kjp	FK08	66	74	FK08	normal	1	1	F8		function
+kjp	FK09	67	75	FK09	normal	1	1	F9		function
+kjp	FK10	68	76	FK10	normal	1	1	F10		function
+kjp	NMLK	69	77	NMLK	normal	1	1	Num_Lock		modifier/lock
+kjp	SCLK	70	78	SCLK	normal	1	1	Scroll_Lock		action
+kjp	KP7	71	79	KP7	normal	1	2	KP_7	U+0037	text
+kjp	KP8	72	80	KP8	normal	1	2	KP_8	U+0038	text
+kjp	KP9	73	81	KP9	normal	1	2	KP_9	U+0039	text
+kjp	KPSU	74	82	KPSU	normal	1	1	KP_Subtract	U+002D	text
+kjp	KP4	75	83	KP4	normal	1	2	KP_4	U+0034	text
+kjp	KP5	76	84	KP5	normal	1	2	KP_5	U+0035	text
+kjp	KP6	77	85	KP6	normal	1	2	KP_6	U+0036	text
+kjp	KPAD	78	86	KPAD	normal	1	1	KP_Add	U+002B	text
+kjp	KP1	79	87	KP1	normal	1	2	KP_1	U+0031	text
+kjp	KP2	80	88	KP2	normal	1	2	KP_2	U+0032	text
+kjp	KP3	81	89	KP3	normal	1	2	KP_3	U+0033	text
+kjp	KP0	82	90	KP0	normal	1	2	KP_0	U+0030	text
+kjp	KPDL	83	91	KPDL	normal	1	2	KP_Decimal	U+002E	text
+kjp	LSGT	86	94	LSGT	normal	1	1	less	U+003C	text
+kjp	FK11	87	95	FK11	normal	1	1	F11		function
+kjp	FK12	88	96	FK12	normal	1	1	F12		function
+kjp	KPEN	96	104	KPEN	normal	1	1	KP_Enter	U+000D	control
+kjp	RCTL	97	105	RCTL	normal	1	1	Control_R		modifier/lock
+kjp	KPDV	98	106	KPDV	normal	1	1	KP_Divide	U+002F	text
+kjp	PRSC	99	107	PRSC	normal	1	1	Print		action
+kjp	RALT	100	108	RALT	normal	1	1	Alt_R		modifier/lock
+kjp	HOME	102	110	HOME	normal	1	1	Home		navigation/edit
+kjp	UP	103	111	UP	normal	1	1	Up		navigation/edit
+kjp	PGUP	104	112	PGUP	normal	1	1	Prior		navigation/edit
+kjp	LEFT	105	113	LEFT	normal	1	1	Left		navigation/edit
+kjp	RGHT	106	114	RGHT	normal	1	1	Right		navigation/edit
+kjp	END	107	115	END	normal	1	1	End		navigation/edit
+kjp	DOWN	108	116	DOWN	normal	1	1	Down		navigation/edit
+kjp	PGDN	109	117	PGDN	normal	1	1	Next		navigation/edit
+kjp	INS	110	118	INS	normal	1	1	Insert		navigation/edit
+kjp	DELE	111	119	DELE	normal	1	1	Delete	U+007F	control
+kjp	PAUS	119	127	PAUS	normal	1	1	Pause		action
+kjp	LWIN	125	133	LWIN	normal	1	1	Super_L		modifier/lock
+kjp	RWIN	126	134	RWIN	normal	1	1	Super_R		modifier/lock
+kjp	MENU	127	135	COMP	normal	1	1	Menu		action
+kjp	MUTE	113	121	MUTE	normal	1	1	XF86AudioMute		action
+kjp	VOL-	114	122	VOL-	normal	1	1	XF86AudioLowerVolume		action
+kjp	VOL+	115	123	VOL+	normal	1	1	XF86AudioRaiseVolume		action
+kjp	ESC	1	9	ESC	shift	1	1	Escape	U+001B	control
+kjp	AE01	2	10	AE01	shift	1	2	U1020	U+1020	text
+kjp	AE02	3	11	AE02	shift	1	2	U100E	U+100E	text
+kjp	AE03	4	12	AE03	shift	1	2	U100B	U+100B	text
+kjp	AE04	5	13	AE04	shift	1	2	dollar	U+0024	text
+kjp	AE05	6	14	AE05	shift	1	2	percent	U+0025	text
+kjp	AE06	7	15	AE06	shift	1	2	asciicircum	U+005E	text
+kjp	AE07	8	16	AE07	shift	1	2	ampersand	U+0026	text
+kjp	AE08	9	17	AE08	shift	1	2	asterisk	U+002A	text
+kjp	AE09	10	18	AE09	shift	1	2	parenleft	U+0028	text
+kjp	AE10	11	19	AE10	shift	1	2	parenright	U+0029	text
+kjp	AE11	12	20	AE11	shift	1	2	underscore	U+005F	text
+kjp	AE12	13	21	AE12	shift	1	2	plus	U+002B	text
+kjp	BKSP	14	22	BKSP	shift	1	2	BackSpace	U+0008	control
+kjp	TAB	15	23	TAB	shift	1	2	ISO_Left_Tab		action
+kjp	AD01	16	24	AD01	shift	1	2	U1008	U+1008	text
+kjp	AD02	17	25	AD02	shift	1	2	U101D	U+101D	text
+kjp	AD03	18	26	AD03	shift	1	2	U105E	U+105E	text
+kjp	AD04	19	27	AD04	shift	1	2	U105F	U+105F	text
+kjp	AD05	20	28	AD05	shift	1	2	U100D	U+100D	text
+kjp	AD06	21	29	AD06	shift	1	2	U101B	U+101B	text
+kjp	AD07	22	30	AD07	shift	1	2	U1025	U+1025	text
+kjp	AD08	23	31	AD08	shift	1	2	U105A	U+105A	text
+kjp	AD09	24	32	AD09	shift	1	2	U1034	U+1034	text
+kjp	AD10	25	33	AD10	shift	1	2	U106E	U+106E	text
+kjp	AD11	26	34	AD11	shift	1	2	U106F	U+106F	text
+kjp	AD12	27	35	AD12	shift	1	2	U1070	U+1070	text
+kjp	RTRN	28	36	RTRN	shift	1	1	Return	U+000D	control
+kjp	LCTL	29	37	LCTL	shift	1	1	Control_L		modifier/lock
+kjp	AC01	30	38	AC01	shift	1	2	U1017	U+1017	text
+kjp	AC02	31	39	AC02	shift	1	2	U103E	U+103E	text
+kjp	AC03	32	40	AC03	shift	1	2	U102E	U+102E	text
+kjp	AC04	33	41	AC04	shift	1	2	U1039	U+1039	text
+kjp	AC05	34	42	AC05	shift	1	2	U103D	U+103D	text
+kjp	AC06	35	43	AC06	shift	1	2	U1036	U+1036	text
+kjp	AC07	36	44	AC07	shift	1	2	U1032	U+1032	text
+kjp	AC08	37	45	AC08	shift	1	2	U1012	U+1012	text
+kjp	AC09	38	46	AC09	shift	1	2	U1013	U+1013	text
+kjp	AC10	39	47	AC10	shift	1	2	U1002	U+1002	text
+kjp	AC11	40	48	AC11	shift	1	2	quotedbl	U+0022	text
+kjp	TLDE	41	49	TLDE	shift	1	2	asciitilde	U+007E	text
+kjp	LFSH	42	50	LFSH	shift	1	1	Shift_L		modifier/lock
+kjp	BKSL	43	51	BKSL	shift	1	2	bar	U+007C	text
+kjp	AB01	44	52	AB01	shift	1	2	U1007	U+1007	text
+kjp	AB02	45	53	AB02	shift	1	2	U100C	U+100C	text
+kjp	AB03	46	54	AB03	shift	1	2	U1003	U+1003	text
+kjp	AB04	47	55	AB04	shift	1	2	U1060	U+1060	text
+kjp	AB05	48	56	AB05	shift	1	2	U101A	U+101A	text
+kjp	AB06	49	57	AB06	shift	1	2	U1009	U+1009	text
+kjp	AB07	50	58	AB07	shift	1	2	U105C	U+105C	text
+kjp	AB08	51	59	AB08	shift	1	2	U104A	U+104A	text
+kjp	AB09	52	60	AB09	shift	1	2	U104B	U+104B	text
+kjp	AB10	53	61	AB10	shift	1	2	question	U+003F	text
+kjp	RTSH	54	62	RTSH	shift	1	1	Shift_R		modifier/lock
+kjp	KPMU	55	63	KPMU	shift	1	2	KP_Multiply	U+002A	text
+kjp	LALT	56	64	LALT	shift	1	1	Alt_L		modifier/lock
+kjp	SPCE	57	65	SPCE	shift	1	1	space	U+0020	text
+kjp	CAPS	58	66	CAPS	shift	1	1	Caps_Lock		modifier/lock
+kjp	FK01	59	67	FK01	shift	1	2	F1		function
+kjp	FK02	60	68	FK02	shift	1	2	F2		function
+kjp	FK03	61	69	FK03	shift	1	2	F3		function
+kjp	FK04	62	70	FK04	shift	1	2	F4		function
+kjp	FK05	63	71	FK05	shift	1	2	F5		function
+kjp	FK06	64	72	FK06	shift	1	2	F6		function
+kjp	FK07	65	73	FK07	shift	1	2	F7		function
+kjp	FK08	66	74	FK08	shift	1	2	F8		function
+kjp	FK09	67	75	FK09	shift	1	2	F9		function
+kjp	FK10	68	76	FK10	shift	1	2	F10		function
+kjp	NMLK	69	77	NMLK	shift	1	1	Num_Lock		modifier/lock
+kjp	SCLK	70	78	SCLK	shift	1	1	Scroll_Lock		action
+kjp	KP7	71	79	KP7	shift	1	1	KP_Home		navigation/edit
+kjp	KP8	72	80	KP8	shift	1	1	KP_Up		navigation/edit
+kjp	KP9	73	81	KP9	shift	1	1	KP_Prior		navigation/edit
+kjp	KPSU	74	82	KPSU	shift	1	2	KP_Subtract	U+002D	text
+kjp	KP4	75	83	KP4	shift	1	1	KP_Left		navigation/edit
+kjp	KP5	76	84	KP5	shift	1	1	KP_Begin		navigation/edit
+kjp	KP6	77	85	KP6	shift	1	1	KP_Right		navigation/edit
+kjp	KPAD	78	86	KPAD	shift	1	2	KP_Add	U+002B	text
+kjp	KP1	79	87	KP1	shift	1	1	KP_End		navigation/edit
+kjp	KP2	80	88	KP2	shift	1	1	KP_Down		navigation/edit
+kjp	KP3	81	89	KP3	shift	1	1	KP_Next		navigation/edit
+kjp	KP0	82	90	KP0	shift	1	1	KP_Insert		navigation/edit
+kjp	KPDL	83	91	KPDL	shift	1	1	KP_Delete		navigation/edit
+kjp	LSGT	86	94	LSGT	shift	1	2	greater	U+003E	text
+kjp	FK11	87	95	FK11	shift	1	2	F11		function
+kjp	FK12	88	96	FK12	shift	1	2	F12		function
+kjp	KPEN	96	104	KPEN	shift	1	1	KP_Enter	U+000D	control
+kjp	RCTL	97	105	RCTL	shift	1	1	Control_R		modifier/lock
+kjp	KPDV	98	106	KPDV	shift	1	2	KP_Divide	U+002F	text
+kjp	PRSC	99	107	PRSC	shift	1	1	Print		action
+kjp	RALT	100	108	RALT	shift	1	1	Alt_R		modifier/lock
+kjp	HOME	102	110	HOME	shift	1	1	Home		navigation/edit
+kjp	UP	103	111	UP	shift	1	1	Up		navigation/edit
+kjp	PGUP	104	112	PGUP	shift	1	1	Prior		navigation/edit
+kjp	LEFT	105	113	LEFT	shift	1	1	Left		navigation/edit
+kjp	RGHT	106	114	RGHT	shift	1	1	Right		navigation/edit
+kjp	END	107	115	END	shift	1	1	End		navigation/edit
+kjp	DOWN	108	116	DOWN	shift	1	1	Down		navigation/edit
+kjp	PGDN	109	117	PGDN	shift	1	1	Next		navigation/edit
+kjp	INS	110	118	INS	shift	1	1	Insert		navigation/edit
+kjp	DELE	111	119	DELE	shift	1	1	Delete	U+007F	control
+kjp	PAUS	119	127	PAUS	shift	1	1	Pause		action
+kjp	LWIN	125	133	LWIN	shift	1	1	Super_L		modifier/lock
+kjp	RWIN	126	134	RWIN	shift	1	1	Super_R		modifier/lock
+kjp	MENU	127	135	COMP	shift	1	1	Menu		action
+kjp	MUTE	113	121	MUTE	shift	1	1	XF86AudioMute		action
+kjp	VOL-	114	122	VOL-	shift	1	1	XF86AudioLowerVolume		action
+kjp	VOL+	115	123	VOL+	shift	1	1	XF86AudioRaiseVolume		action
+ksw	ESC	1	9	ESC	normal	0	1	Escape	U+001B	control
+ksw	AE01	2	10	AE01	normal	0	1	U1041	U+1041	text
+ksw	AE02	3	11	AE02	normal	0	1	U1042	U+1042	text
+ksw	AE03	4	12	AE03	normal	0	1	U1043	U+1043	text
+ksw	AE04	5	13	AE04	normal	0	1	U1044	U+1044	text
+ksw	AE05	6	14	AE05	normal	0	1	U1045	U+1045	text
+ksw	AE06	7	15	AE06	normal	0	1	U1046	U+1046	text
+ksw	AE07	8	16	AE07	normal	0	1	U1047	U+1047	text
+ksw	AE08	9	17	AE08	normal	0	1	U1048	U+1048	text
+ksw	AE09	10	18	AE09	normal	0	1	U1049	U+1049	text
+ksw	AE10	11	19	AE10	normal	0	1	U1040	U+1040	text
+ksw	AE11	12	20	AE11	normal	0	1	minus	U+002D	text
+ksw	AE12	13	21	AE12	normal	0	1	equal	U+003D	text
+ksw	BKSP	14	22	BKSP	normal	0	1	BackSpace	U+0008	control
+ksw	TAB	15	23	TAB	normal	0	1	Tab	U+0009	control
+ksw	AD01	16	24	AD01	normal	0	1	U1006	U+1006	text
+ksw	AD02	17	25	AD02	normal	0	1	U1010	U+1010	text
+ksw	AD03	18	26	AD03	normal	0	1	U1014	U+1014	text
+ksw	AD04	19	27	AD04	normal	0	1	U1019	U+1019	text
+ksw	AD05	20	28	AD05	normal	0	1	U1021	U+1021	text
+ksw	AD06	21	29	AD06	normal	0	1	U1015	U+1015	text
+ksw	AD07	22	30	AD07	normal	0	1	U1000	U+1000	text
+ksw	AD08	23	31	AD08	normal	0	1	U1004	U+1004	text
+ksw	AD09	24	32	AD09	normal	0	1	U101E	U+101E	text
+ksw	AD10	25	33	AD10	normal	0	1	U1005	U+1005	text
+ksw	AD11	26	34	AD11	normal	0	1	U101F	U+101F	text
+ksw	AD12	27	35	AD12	normal	0	1	U105C	U+105C	text
+ksw	RTRN	28	36	RTRN	normal	0	1	Return	U+000D	control
+ksw	LCTL	29	37	LCTL	normal	0	1	Control_L		modifier/lock
+ksw	AC01	30	38	AC01	normal	0	1	U1012	U+1012	text
+ksw	AC02	31	39	AC02	normal	0	1	U103B	U+103B	text
+ksw	AC03	32	40	AC03	normal	0	1	U102D	U+102D	text
+ksw	AC04	33	41	AC04	normal	0	1	U103A	U+103A	text
+ksw	AC05	34	42	AC05	normal	0	1	U102B	U+102B	text
+ksw	AC06	35	43	AC06	normal	0	1	U1037	U+1037	text
+ksw	AC07	36	44	AC07	normal	0	1	U103C	U+103C	text
+ksw	AC08	37	45	AC08	normal	0	1	U102F	U+102F	text
+ksw	AC09	38	46	AC09	normal	0	1	U1030	U+1030	text
+ksw	AC10	39	47	AC10	normal	0	1	U1038	U+1038	text
+ksw	AC11	40	48	AC11	normal	0	1	U104A	U+104A	text
+ksw	TLDE	41	49	TLDE	normal	0	1	grave	U+0060	text
+ksw	LFSH	42	50	LFSH	normal	0	1	Shift_L		modifier/lock
+ksw	BKSL	43	51	BKSL	normal	0	1	apostrophe	U+0027	text
+ksw	AB01	44	52	AB01	normal	0	1	U1016	U+1016	text
+ksw	AB02	45	53	AB02	normal	0	1	U1011	U+1011	text
+ksw	AB03	46	54	AB03	normal	0	1	U1001	U+1001	text
+ksw	AB04	47	55	AB04	normal	0	1	U101C	U+101C	text
+ksw	AB05	48	56	AB05	normal	0	1	U1018	U+1018	text
+ksw	AB06	49	57	AB06	normal	0	1	U100A	U+100A	text
+ksw	AB07	50	58	AB07	normal	0	1	U1065	U+1065	text
+ksw	AB08	51	59	AB08	normal	0	1	U101A	U+101A	text
+ksw	AB09	52	60	AB09	normal	0	1	U1063	U+1063	text
+ksw	AB10	53	61	AB10	normal	0	1	slash	U+002F	text
+ksw	RTSH	54	62	RTSH	normal	0	1	Shift_R		modifier/lock
+ksw	KPMU	55	63	KPMU	normal	0	1	KP_Multiply	U+002A	text
+ksw	LALT	56	64	LALT	normal	0	1	Alt_L		modifier/lock
+ksw	SPCE	57	65	SPCE	normal	0	1	space	U+0020	text
+ksw	CAPS	58	66	CAPS	normal	0	1	Caps_Lock		modifier/lock
+ksw	FK01	59	67	FK01	normal	0	1	F1		function
+ksw	FK02	60	68	FK02	normal	0	1	F2		function
+ksw	FK03	61	69	FK03	normal	0	1	F3		function
+ksw	FK04	62	70	FK04	normal	0	1	F4		function
+ksw	FK05	63	71	FK05	normal	0	1	F5		function
+ksw	FK06	64	72	FK06	normal	0	1	F6		function
+ksw	FK07	65	73	FK07	normal	0	1	F7		function
+ksw	FK08	66	74	FK08	normal	0	1	F8		function
+ksw	FK09	67	75	FK09	normal	0	1	F9		function
+ksw	FK10	68	76	FK10	normal	0	1	F10		function
+ksw	NMLK	69	77	NMLK	normal	0	1	Num_Lock		modifier/lock
+ksw	SCLK	70	78	SCLK	normal	0	1	Scroll_Lock		action
+ksw	KP7	71	79	KP7	normal	0	1	KP_Home		navigation/edit
+ksw	KP8	72	80	KP8	normal	0	1	KP_Up		navigation/edit
+ksw	KP9	73	81	KP9	normal	0	1	KP_Prior		navigation/edit
+ksw	KPSU	74	82	KPSU	normal	0	1	KP_Subtract	U+002D	text
+ksw	KP4	75	83	KP4	normal	0	1	KP_Left		navigation/edit
+ksw	KP5	76	84	KP5	normal	0	1	KP_Begin		navigation/edit
+ksw	KP6	77	85	KP6	normal	0	1	KP_Right		navigation/edit
+ksw	KPAD	78	86	KPAD	normal	0	1	KP_Add	U+002B	text
+ksw	KP1	79	87	KP1	normal	0	1	KP_End		navigation/edit
+ksw	KP2	80	88	KP2	normal	0	1	KP_Down		navigation/edit
+ksw	KP3	81	89	KP3	normal	0	1	KP_Next		navigation/edit
+ksw	KP0	82	90	KP0	normal	0	1	KP_Insert		navigation/edit
+ksw	KPDL	83	91	KPDL	normal	0	1	KP_Delete		navigation/edit
+ksw	LSGT	86	94	LSGT	normal	0	1	less	U+003C	text
+ksw	FK11	87	95	FK11	normal	0	1	F11		function
+ksw	FK12	88	96	FK12	normal	0	1	F12		function
+ksw	KPEN	96	104	KPEN	normal	0	1	KP_Enter	U+000D	control
+ksw	RCTL	97	105	RCTL	normal	0	1	Control_R		modifier/lock
+ksw	KPDV	98	106	KPDV	normal	0	1	KP_Divide	U+002F	text
+ksw	PRSC	99	107	PRSC	normal	0	1	Print		action
+ksw	RALT	100	108	RALT	normal	0	1	Alt_R		modifier/lock
+ksw	HOME	102	110	HOME	normal	0	1	Home		navigation/edit
+ksw	UP	103	111	UP	normal	0	1	Up		navigation/edit
+ksw	PGUP	104	112	PGUP	normal	0	1	Prior		navigation/edit
+ksw	LEFT	105	113	LEFT	normal	0	1	Left		navigation/edit
+ksw	RGHT	106	114	RGHT	normal	0	1	Right		navigation/edit
+ksw	END	107	115	END	normal	0	1	End		navigation/edit
+ksw	DOWN	108	116	DOWN	normal	0	1	Down		navigation/edit
+ksw	PGDN	109	117	PGDN	normal	0	1	Next		navigation/edit
+ksw	INS	110	118	INS	normal	0	1	Insert		navigation/edit
+ksw	DELE	111	119	DELE	normal	0	1	Delete	U+007F	control
+ksw	PAUS	119	127	PAUS	normal	0	1	Pause		action
+ksw	LWIN	125	133	LWIN	normal	0	1	Super_L		modifier/lock
+ksw	RWIN	126	134	RWIN	normal	0	1	Super_R		modifier/lock
+ksw	MENU	127	135	COMP	normal	0	1	Menu		action
+ksw	MUTE	113	121	MUTE	normal	0	1	XF86AudioMute		action
+ksw	VOL-	114	122	VOL-	normal	0	1	XF86AudioLowerVolume		action
+ksw	VOL+	115	123	VOL+	normal	0	1	XF86AudioRaiseVolume		action
+ksw	ESC	1	9	ESC	shift	0	1	Escape	U+001B	control
+ksw	AE01	2	10	AE01	shift	0	2	exclam	U+0021	text
+ksw	AE02	3	11	AE02	shift	0	2	at	U+0040	text
+ksw	AE03	4	12	AE03	shift	0	2	numbersign	U+0023	text
+ksw	AE04	5	13	AE04	shift	0	2	dollar	U+0024	text
+ksw	AE05	6	14	AE05	shift	0	2	percent	U+0025	text
+ksw	AE06	7	15	AE06	shift	0	2	asciicircum	U+005E	text
+ksw	AE07	8	16	AE07	shift	0	2	U101B	U+101B	text
+ksw	AE08	9	17	AE08	shift	0	2	U1002	U+1002	text
+ksw	AE09	10	18	AE09	shift	0	2	parenleft	U+0028	text
+ksw	AE10	11	19	AE10	shift	0	2	parenright	U+0029	text
+ksw	AE11	12	20	AE11	shift	0	2	underscore	U+005F	text
+ksw	AE12	13	21	AE12	shift	0	2	plus	U+002B	text
+ksw	BKSP	14	22	BKSP	shift	0	2	BackSpace	U+0008	control
+ksw	TAB	15	23	TAB	shift	0	2	ISO_Left_Tab		action
+ksw	AD01	16	24	AD01	shift	0	2	U1061	U+1061	text
+ksw	AD02	17	25	AD02	shift	0	2	U101D	U+101D	text
+ksw	AD03	18	26	AD03	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AD04	19	27	AD04	shift	0	2	U1064	U+1064	text
+ksw	AD05	20	28	AD05	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AD06	21	29	AD06	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AD07	22	30	AD07	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AD08	23	31	AD08	shift	0	2	period	U+002E	text
+ksw	AD09	24	32	AD09	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AD10	25	33	AD10	shift	0	2	U1066	U+1066	text
+ksw	AD11	26	34	AD11	shift	0	2	U1027	U+1027	text
+ksw	AD12	27	35	AD12	shift	0	2	U2606	U+2606	text
+ksw	RTRN	28	36	RTRN	shift	0	1	Return	U+000D	control
+ksw	LCTL	29	37	LCTL	shift	0	1	Control_L		modifier/lock
+ksw	AC01	30	38	AC01	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AC02	31	39	AC02	shift	0	2	U103E	U+103E	text
+ksw	AC03	32	40	AC03	shift	0	2	U102E	U+102E	text
+ksw	AC04	33	41	AC04	shift	0	2	U1060	U+1060	text
+ksw	AC05	34	42	AC05	shift	0	2	U103D	U+103D	text
+ksw	AC06	35	43	AC06	shift	0	2	U1036	U+1036	text
+ksw	AC07	36	44	AC07	shift	0	2	U1032	U+1032	text
+ksw	AC08	37	45	AC08	shift	0	2	U1012	U+1012	text
+ksw	AC09	38	46	AC09	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AC10	39	47	AC10	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AC11	40	48	AC11	shift	0	2	U104B	U+104B	text
+ksw	TLDE	41	49	TLDE	shift	0	2	asciitilde	U+007E	text
+ksw	LFSH	42	50	LFSH	shift	0	1	Shift_L		modifier/lock
+ksw	BKSL	43	51	BKSL	shift	0	2	bar	U+007C	text
+ksw	AB01	44	52	AB01	shift	0	2	U1007	U+1007	text
+ksw	AB02	45	53	AB02	shift	0	2	U1062	U+1062	text
+ksw	AB03	46	54	AB03	shift	0	2	U1003	U+1003	text
+ksw	AB04	47	55	AB04	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AB05	48	56	AB05	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AB06	49	57	AB06	shift	0	2	U1065	U+1065	text
+ksw	AB07	50	58	AB07	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AB08	51	59	AB08	shift	0	2	comma	U+002C	text
+ksw	AB09	52	60	AB09	shift	0	2	VoidSymbol		VoidSymbol
+ksw	AB10	53	61	AB10	shift	0	2	question	U+003F	text
+ksw	RTSH	54	62	RTSH	shift	0	1	Shift_R		modifier/lock
+ksw	KPMU	55	63	KPMU	shift	0	2	KP_Multiply	U+002A	text
+ksw	LALT	56	64	LALT	shift	0	1	Alt_L		modifier/lock
+ksw	SPCE	57	65	SPCE	shift	0	1	space	U+0020	text
+ksw	CAPS	58	66	CAPS	shift	0	1	Caps_Lock		modifier/lock
+ksw	FK01	59	67	FK01	shift	0	2	F1		function
+ksw	FK02	60	68	FK02	shift	0	2	F2		function
+ksw	FK03	61	69	FK03	shift	0	2	F3		function
+ksw	FK04	62	70	FK04	shift	0	2	F4		function
+ksw	FK05	63	71	FK05	shift	0	2	F5		function
+ksw	FK06	64	72	FK06	shift	0	2	F6		function
+ksw	FK07	65	73	FK07	shift	0	2	F7		function
+ksw	FK08	66	74	FK08	shift	0	2	F8		function
+ksw	FK09	67	75	FK09	shift	0	2	F9		function
+ksw	FK10	68	76	FK10	shift	0	2	F10		function
+ksw	NMLK	69	77	NMLK	shift	0	1	Num_Lock		modifier/lock
+ksw	SCLK	70	78	SCLK	shift	0	1	Scroll_Lock		action
+ksw	KP7	71	79	KP7	shift	0	1	KP_Home		navigation/edit
+ksw	KP8	72	80	KP8	shift	0	1	KP_Up		navigation/edit
+ksw	KP9	73	81	KP9	shift	0	1	KP_Prior		navigation/edit
+ksw	KPSU	74	82	KPSU	shift	0	2	KP_Subtract	U+002D	text
+ksw	KP4	75	83	KP4	shift	0	1	KP_Left		navigation/edit
+ksw	KP5	76	84	KP5	shift	0	1	KP_Begin		navigation/edit
+ksw	KP6	77	85	KP6	shift	0	1	KP_Right		navigation/edit
+ksw	KPAD	78	86	KPAD	shift	0	2	KP_Add	U+002B	text
+ksw	KP1	79	87	KP1	shift	0	1	KP_End		navigation/edit
+ksw	KP2	80	88	KP2	shift	0	1	KP_Down		navigation/edit
+ksw	KP3	81	89	KP3	shift	0	1	KP_Next		navigation/edit
+ksw	KP0	82	90	KP0	shift	0	1	KP_Insert		navigation/edit
+ksw	KPDL	83	91	KPDL	shift	0	1	KP_Delete		navigation/edit
+ksw	LSGT	86	94	LSGT	shift	0	2	greater	U+003E	text
+ksw	FK11	87	95	FK11	shift	0	2	F11		function
+ksw	FK12	88	96	FK12	shift	0	2	F12		function
+ksw	KPEN	96	104	KPEN	shift	0	1	KP_Enter	U+000D	control
+ksw	RCTL	97	105	RCTL	shift	0	1	Control_R		modifier/lock
+ksw	KPDV	98	106	KPDV	shift	0	2	KP_Divide	U+002F	text
+ksw	PRSC	99	107	PRSC	shift	0	1	Print		action
+ksw	RALT	100	108	RALT	shift	0	1	Alt_R		modifier/lock
+ksw	HOME	102	110	HOME	shift	0	1	Home		navigation/edit
+ksw	UP	103	111	UP	shift	0	1	Up		navigation/edit
+ksw	PGUP	104	112	PGUP	shift	0	1	Prior		navigation/edit
+ksw	LEFT	105	113	LEFT	shift	0	1	Left		navigation/edit
+ksw	RGHT	106	114	RGHT	shift	0	1	Right		navigation/edit
+ksw	END	107	115	END	shift	0	1	End		navigation/edit
+ksw	DOWN	108	116	DOWN	shift	0	1	Down		navigation/edit
+ksw	PGDN	109	117	PGDN	shift	0	1	Next		navigation/edit
+ksw	INS	110	118	INS	shift	0	1	Insert		navigation/edit
+ksw	DELE	111	119	DELE	shift	0	1	Delete	U+007F	control
+ksw	PAUS	119	127	PAUS	shift	0	1	Pause		action
+ksw	LWIN	125	133	LWIN	shift	0	1	Super_L		modifier/lock
+ksw	RWIN	126	134	RWIN	shift	0	1	Super_R		modifier/lock
+ksw	MENU	127	135	COMP	shift	0	1	Menu		action
+ksw	MUTE	113	121	MUTE	shift	0	1	XF86AudioMute		action
+ksw	VOL-	114	122	VOL-	shift	0	1	XF86AudioLowerVolume		action
+ksw	VOL+	115	123	VOL+	shift	0	1	XF86AudioRaiseVolume		action
+ksw	ESC	1	9	ESC	normal	1	1	Escape	U+001B	control
+ksw	AE01	2	10	AE01	normal	1	1	U1041	U+1041	text
+ksw	AE02	3	11	AE02	normal	1	1	U1042	U+1042	text
+ksw	AE03	4	12	AE03	normal	1	1	U1043	U+1043	text
+ksw	AE04	5	13	AE04	normal	1	1	U1044	U+1044	text
+ksw	AE05	6	14	AE05	normal	1	1	U1045	U+1045	text
+ksw	AE06	7	15	AE06	normal	1	1	U1046	U+1046	text
+ksw	AE07	8	16	AE07	normal	1	1	U1047	U+1047	text
+ksw	AE08	9	17	AE08	normal	1	1	U1048	U+1048	text
+ksw	AE09	10	18	AE09	normal	1	1	U1049	U+1049	text
+ksw	AE10	11	19	AE10	normal	1	1	U1040	U+1040	text
+ksw	AE11	12	20	AE11	normal	1	1	minus	U+002D	text
+ksw	AE12	13	21	AE12	normal	1	1	equal	U+003D	text
+ksw	BKSP	14	22	BKSP	normal	1	1	BackSpace	U+0008	control
+ksw	TAB	15	23	TAB	normal	1	1	Tab	U+0009	control
+ksw	AD01	16	24	AD01	normal	1	1	U1006	U+1006	text
+ksw	AD02	17	25	AD02	normal	1	1	U1010	U+1010	text
+ksw	AD03	18	26	AD03	normal	1	1	U1014	U+1014	text
+ksw	AD04	19	27	AD04	normal	1	1	U1019	U+1019	text
+ksw	AD05	20	28	AD05	normal	1	1	U1021	U+1021	text
+ksw	AD06	21	29	AD06	normal	1	1	U1015	U+1015	text
+ksw	AD07	22	30	AD07	normal	1	1	U1000	U+1000	text
+ksw	AD08	23	31	AD08	normal	1	1	U1004	U+1004	text
+ksw	AD09	24	32	AD09	normal	1	1	U101E	U+101E	text
+ksw	AD10	25	33	AD10	normal	1	1	U1005	U+1005	text
+ksw	AD11	26	34	AD11	normal	1	1	U101F	U+101F	text
+ksw	AD12	27	35	AD12	normal	1	1	U105C	U+105C	text
+ksw	RTRN	28	36	RTRN	normal	1	1	Return	U+000D	control
+ksw	LCTL	29	37	LCTL	normal	1	1	Control_L		modifier/lock
+ksw	AC01	30	38	AC01	normal	1	1	U1012	U+1012	text
+ksw	AC02	31	39	AC02	normal	1	1	U103B	U+103B	text
+ksw	AC03	32	40	AC03	normal	1	1	U102D	U+102D	text
+ksw	AC04	33	41	AC04	normal	1	1	U103A	U+103A	text
+ksw	AC05	34	42	AC05	normal	1	1	U102B	U+102B	text
+ksw	AC06	35	43	AC06	normal	1	1	U1037	U+1037	text
+ksw	AC07	36	44	AC07	normal	1	1	U103C	U+103C	text
+ksw	AC08	37	45	AC08	normal	1	1	U102F	U+102F	text
+ksw	AC09	38	46	AC09	normal	1	1	U1030	U+1030	text
+ksw	AC10	39	47	AC10	normal	1	1	U1038	U+1038	text
+ksw	AC11	40	48	AC11	normal	1	1	U104A	U+104A	text
+ksw	TLDE	41	49	TLDE	normal	1	1	grave	U+0060	text
+ksw	LFSH	42	50	LFSH	normal	1	1	Shift_L		modifier/lock
+ksw	BKSL	43	51	BKSL	normal	1	1	apostrophe	U+0027	text
+ksw	AB01	44	52	AB01	normal	1	1	U1016	U+1016	text
+ksw	AB02	45	53	AB02	normal	1	1	U1011	U+1011	text
+ksw	AB03	46	54	AB03	normal	1	1	U1001	U+1001	text
+ksw	AB04	47	55	AB04	normal	1	1	U101C	U+101C	text
+ksw	AB05	48	56	AB05	normal	1	1	U1018	U+1018	text
+ksw	AB06	49	57	AB06	normal	1	1	U100A	U+100A	text
+ksw	AB07	50	58	AB07	normal	1	1	U1065	U+1065	text
+ksw	AB08	51	59	AB08	normal	1	1	U101A	U+101A	text
+ksw	AB09	52	60	AB09	normal	1	1	U1063	U+1063	text
+ksw	AB10	53	61	AB10	normal	1	1	slash	U+002F	text
+ksw	RTSH	54	62	RTSH	normal	1	1	Shift_R		modifier/lock
+ksw	KPMU	55	63	KPMU	normal	1	1	KP_Multiply	U+002A	text
+ksw	LALT	56	64	LALT	normal	1	1	Alt_L		modifier/lock
+ksw	SPCE	57	65	SPCE	normal	1	1	space	U+0020	text
+ksw	CAPS	58	66	CAPS	normal	1	1	Caps_Lock		modifier/lock
+ksw	FK01	59	67	FK01	normal	1	1	F1		function
+ksw	FK02	60	68	FK02	normal	1	1	F2		function
+ksw	FK03	61	69	FK03	normal	1	1	F3		function
+ksw	FK04	62	70	FK04	normal	1	1	F4		function
+ksw	FK05	63	71	FK05	normal	1	1	F5		function
+ksw	FK06	64	72	FK06	normal	1	1	F6		function
+ksw	FK07	65	73	FK07	normal	1	1	F7		function
+ksw	FK08	66	74	FK08	normal	1	1	F8		function
+ksw	FK09	67	75	FK09	normal	1	1	F9		function
+ksw	FK10	68	76	FK10	normal	1	1	F10		function
+ksw	NMLK	69	77	NMLK	normal	1	1	Num_Lock		modifier/lock
+ksw	SCLK	70	78	SCLK	normal	1	1	Scroll_Lock		action
+ksw	KP7	71	79	KP7	normal	1	2	KP_7	U+0037	text
+ksw	KP8	72	80	KP8	normal	1	2	KP_8	U+0038	text
+ksw	KP9	73	81	KP9	normal	1	2	KP_9	U+0039	text
+ksw	KPSU	74	82	KPSU	normal	1	1	KP_Subtract	U+002D	text
+ksw	KP4	75	83	KP4	normal	1	2	KP_4	U+0034	text
+ksw	KP5	76	84	KP5	normal	1	2	KP_5	U+0035	text
+ksw	KP6	77	85	KP6	normal	1	2	KP_6	U+0036	text
+ksw	KPAD	78	86	KPAD	normal	1	1	KP_Add	U+002B	text
+ksw	KP1	79	87	KP1	normal	1	2	KP_1	U+0031	text
+ksw	KP2	80	88	KP2	normal	1	2	KP_2	U+0032	text
+ksw	KP3	81	89	KP3	normal	1	2	KP_3	U+0033	text
+ksw	KP0	82	90	KP0	normal	1	2	KP_0	U+0030	text
+ksw	KPDL	83	91	KPDL	normal	1	2	KP_Decimal	U+002E	text
+ksw	LSGT	86	94	LSGT	normal	1	1	less	U+003C	text
+ksw	FK11	87	95	FK11	normal	1	1	F11		function
+ksw	FK12	88	96	FK12	normal	1	1	F12		function
+ksw	KPEN	96	104	KPEN	normal	1	1	KP_Enter	U+000D	control
+ksw	RCTL	97	105	RCTL	normal	1	1	Control_R		modifier/lock
+ksw	KPDV	98	106	KPDV	normal	1	1	KP_Divide	U+002F	text
+ksw	PRSC	99	107	PRSC	normal	1	1	Print		action
+ksw	RALT	100	108	RALT	normal	1	1	Alt_R		modifier/lock
+ksw	HOME	102	110	HOME	normal	1	1	Home		navigation/edit
+ksw	UP	103	111	UP	normal	1	1	Up		navigation/edit
+ksw	PGUP	104	112	PGUP	normal	1	1	Prior		navigation/edit
+ksw	LEFT	105	113	LEFT	normal	1	1	Left		navigation/edit
+ksw	RGHT	106	114	RGHT	normal	1	1	Right		navigation/edit
+ksw	END	107	115	END	normal	1	1	End		navigation/edit
+ksw	DOWN	108	116	DOWN	normal	1	1	Down		navigation/edit
+ksw	PGDN	109	117	PGDN	normal	1	1	Next		navigation/edit
+ksw	INS	110	118	INS	normal	1	1	Insert		navigation/edit
+ksw	DELE	111	119	DELE	normal	1	1	Delete	U+007F	control
+ksw	PAUS	119	127	PAUS	normal	1	1	Pause		action
+ksw	LWIN	125	133	LWIN	normal	1	1	Super_L		modifier/lock
+ksw	RWIN	126	134	RWIN	normal	1	1	Super_R		modifier/lock
+ksw	MENU	127	135	COMP	normal	1	1	Menu		action
+ksw	MUTE	113	121	MUTE	normal	1	1	XF86AudioMute		action
+ksw	VOL-	114	122	VOL-	normal	1	1	XF86AudioLowerVolume		action
+ksw	VOL+	115	123	VOL+	normal	1	1	XF86AudioRaiseVolume		action
+ksw	ESC	1	9	ESC	shift	1	1	Escape	U+001B	control
+ksw	AE01	2	10	AE01	shift	1	2	exclam	U+0021	text
+ksw	AE02	3	11	AE02	shift	1	2	at	U+0040	text
+ksw	AE03	4	12	AE03	shift	1	2	numbersign	U+0023	text
+ksw	AE04	5	13	AE04	shift	1	2	dollar	U+0024	text
+ksw	AE05	6	14	AE05	shift	1	2	percent	U+0025	text
+ksw	AE06	7	15	AE06	shift	1	2	asciicircum	U+005E	text
+ksw	AE07	8	16	AE07	shift	1	2	U101B	U+101B	text
+ksw	AE08	9	17	AE08	shift	1	2	U1002	U+1002	text
+ksw	AE09	10	18	AE09	shift	1	2	parenleft	U+0028	text
+ksw	AE10	11	19	AE10	shift	1	2	parenright	U+0029	text
+ksw	AE11	12	20	AE11	shift	1	2	underscore	U+005F	text
+ksw	AE12	13	21	AE12	shift	1	2	plus	U+002B	text
+ksw	BKSP	14	22	BKSP	shift	1	2	BackSpace	U+0008	control
+ksw	TAB	15	23	TAB	shift	1	2	ISO_Left_Tab		action
+ksw	AD01	16	24	AD01	shift	1	2	U1061	U+1061	text
+ksw	AD02	17	25	AD02	shift	1	2	U101D	U+101D	text
+ksw	AD03	18	26	AD03	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AD04	19	27	AD04	shift	1	2	U1064	U+1064	text
+ksw	AD05	20	28	AD05	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AD06	21	29	AD06	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AD07	22	30	AD07	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AD08	23	31	AD08	shift	1	2	period	U+002E	text
+ksw	AD09	24	32	AD09	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AD10	25	33	AD10	shift	1	2	U1066	U+1066	text
+ksw	AD11	26	34	AD11	shift	1	2	U1027	U+1027	text
+ksw	AD12	27	35	AD12	shift	1	2	U2606	U+2606	text
+ksw	RTRN	28	36	RTRN	shift	1	1	Return	U+000D	control
+ksw	LCTL	29	37	LCTL	shift	1	1	Control_L		modifier/lock
+ksw	AC01	30	38	AC01	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AC02	31	39	AC02	shift	1	2	U103E	U+103E	text
+ksw	AC03	32	40	AC03	shift	1	2	U102E	U+102E	text
+ksw	AC04	33	41	AC04	shift	1	2	U1060	U+1060	text
+ksw	AC05	34	42	AC05	shift	1	2	U103D	U+103D	text
+ksw	AC06	35	43	AC06	shift	1	2	U1036	U+1036	text
+ksw	AC07	36	44	AC07	shift	1	2	U1032	U+1032	text
+ksw	AC08	37	45	AC08	shift	1	2	U1012	U+1012	text
+ksw	AC09	38	46	AC09	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AC10	39	47	AC10	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AC11	40	48	AC11	shift	1	2	U104B	U+104B	text
+ksw	TLDE	41	49	TLDE	shift	1	2	asciitilde	U+007E	text
+ksw	LFSH	42	50	LFSH	shift	1	1	Shift_L		modifier/lock
+ksw	BKSL	43	51	BKSL	shift	1	2	bar	U+007C	text
+ksw	AB01	44	52	AB01	shift	1	2	U1007	U+1007	text
+ksw	AB02	45	53	AB02	shift	1	2	U1062	U+1062	text
+ksw	AB03	46	54	AB03	shift	1	2	U1003	U+1003	text
+ksw	AB04	47	55	AB04	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AB05	48	56	AB05	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AB06	49	57	AB06	shift	1	2	U1065	U+1065	text
+ksw	AB07	50	58	AB07	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AB08	51	59	AB08	shift	1	2	comma	U+002C	text
+ksw	AB09	52	60	AB09	shift	1	2	VoidSymbol		VoidSymbol
+ksw	AB10	53	61	AB10	shift	1	2	question	U+003F	text
+ksw	RTSH	54	62	RTSH	shift	1	1	Shift_R		modifier/lock
+ksw	KPMU	55	63	KPMU	shift	1	2	KP_Multiply	U+002A	text
+ksw	LALT	56	64	LALT	shift	1	1	Alt_L		modifier/lock
+ksw	SPCE	57	65	SPCE	shift	1	1	space	U+0020	text
+ksw	CAPS	58	66	CAPS	shift	1	1	Caps_Lock		modifier/lock
+ksw	FK01	59	67	FK01	shift	1	2	F1		function
+ksw	FK02	60	68	FK02	shift	1	2	F2		function
+ksw	FK03	61	69	FK03	shift	1	2	F3		function
+ksw	FK04	62	70	FK04	shift	1	2	F4		function
+ksw	FK05	63	71	FK05	shift	1	2	F5		function
+ksw	FK06	64	72	FK06	shift	1	2	F6		function
+ksw	FK07	65	73	FK07	shift	1	2	F7		function
+ksw	FK08	66	74	FK08	shift	1	2	F8		function
+ksw	FK09	67	75	FK09	shift	1	2	F9		function
+ksw	FK10	68	76	FK10	shift	1	2	F10		function
+ksw	NMLK	69	77	NMLK	shift	1	1	Num_Lock		modifier/lock
+ksw	SCLK	70	78	SCLK	shift	1	1	Scroll_Lock		action
+ksw	KP7	71	79	KP7	shift	1	1	KP_Home		navigation/edit
+ksw	KP8	72	80	KP8	shift	1	1	KP_Up		navigation/edit
+ksw	KP9	73	81	KP9	shift	1	1	KP_Prior		navigation/edit
+ksw	KPSU	74	82	KPSU	shift	1	2	KP_Subtract	U+002D	text
+ksw	KP4	75	83	KP4	shift	1	1	KP_Left		navigation/edit
+ksw	KP5	76	84	KP5	shift	1	1	KP_Begin		navigation/edit
+ksw	KP6	77	85	KP6	shift	1	1	KP_Right		navigation/edit
+ksw	KPAD	78	86	KPAD	shift	1	2	KP_Add	U+002B	text
+ksw	KP1	79	87	KP1	shift	1	1	KP_End		navigation/edit
+ksw	KP2	80	88	KP2	shift	1	1	KP_Down		navigation/edit
+ksw	KP3	81	89	KP3	shift	1	1	KP_Next		navigation/edit
+ksw	KP0	82	90	KP0	shift	1	1	KP_Insert		navigation/edit
+ksw	KPDL	83	91	KPDL	shift	1	1	KP_Delete		navigation/edit
+ksw	LSGT	86	94	LSGT	shift	1	2	greater	U+003E	text
+ksw	FK11	87	95	FK11	shift	1	2	F11		function
+ksw	FK12	88	96	FK12	shift	1	2	F12		function
+ksw	KPEN	96	104	KPEN	shift	1	1	KP_Enter	U+000D	control
+ksw	RCTL	97	105	RCTL	shift	1	1	Control_R		modifier/lock
+ksw	KPDV	98	106	KPDV	shift	1	2	KP_Divide	U+002F	text
+ksw	PRSC	99	107	PRSC	shift	1	1	Print		action
+ksw	RALT	100	108	RALT	shift	1	1	Alt_R		modifier/lock
+ksw	HOME	102	110	HOME	shift	1	1	Home		navigation/edit
+ksw	UP	103	111	UP	shift	1	1	Up		navigation/edit
+ksw	PGUP	104	112	PGUP	shift	1	1	Prior		navigation/edit
+ksw	LEFT	105	113	LEFT	shift	1	1	Left		navigation/edit
+ksw	RGHT	106	114	RGHT	shift	1	1	Right		navigation/edit
+ksw	END	107	115	END	shift	1	1	End		navigation/edit
+ksw	DOWN	108	116	DOWN	shift	1	1	Down		navigation/edit
+ksw	PGDN	109	117	PGDN	shift	1	1	Next		navigation/edit
+ksw	INS	110	118	INS	shift	1	1	Insert		navigation/edit
+ksw	DELE	111	119	DELE	shift	1	1	Delete	U+007F	control
+ksw	PAUS	119	127	PAUS	shift	1	1	Pause		action
+ksw	LWIN	125	133	LWIN	shift	1	1	Super_L		modifier/lock
+ksw	RWIN	126	134	RWIN	shift	1	1	Super_R		modifier/lock
+ksw	MENU	127	135	COMP	shift	1	1	Menu		action
+ksw	MUTE	113	121	MUTE	shift	1	1	XF86AudioMute		action
+ksw	VOL-	114	122	VOL-	shift	1	1	XF86AudioLowerVolume		action
+ksw	VOL+	115	123	VOL+	shift	1	1	XF86AudioRaiseVolume		action
+pwo	ESC	1	9	ESC	normal	0	1	Escape	U+001B	control
+pwo	AE01	2	10	AE01	normal	0	1	U1041	U+1041	text
+pwo	AE02	3	11	AE02	normal	0	1	U1042	U+1042	text
+pwo	AE03	4	12	AE03	normal	0	1	U1043	U+1043	text
+pwo	AE04	5	13	AE04	normal	0	1	U1044	U+1044	text
+pwo	AE05	6	14	AE05	normal	0	1	U1045	U+1045	text
+pwo	AE06	7	15	AE06	normal	0	1	U1046	U+1046	text
+pwo	AE07	8	16	AE07	normal	0	1	U1047	U+1047	text
+pwo	AE08	9	17	AE08	normal	0	1	U1048	U+1048	text
+pwo	AE09	10	18	AE09	normal	0	1	U1049	U+1049	text
+pwo	AE10	11	19	AE10	normal	0	1	U1040	U+1040	text
+pwo	AE11	12	20	AE11	normal	0	1	minus	U+002D	text
+pwo	AE12	13	21	AE12	normal	0	1	equal	U+003D	text
+pwo	BKSP	14	22	BKSP	normal	0	1	BackSpace	U+0008	control
+pwo	TAB	15	23	TAB	normal	0	1	Tab	U+0009	control
+pwo	AD01	16	24	AD01	normal	0	1	U1006	U+1006	text
+pwo	AD02	17	25	AD02	normal	0	1	U1010	U+1010	text
+pwo	AD03	18	26	AD03	normal	0	1	U1014	U+1014	text
+pwo	AD04	19	27	AD04	normal	0	1	U1019	U+1019	text
+pwo	AD05	20	28	AD05	normal	0	1	U1021	U+1021	text
+pwo	AD06	21	29	AD06	normal	0	1	U1015	U+1015	text
+pwo	AD07	22	30	AD07	normal	0	1	U1000	U+1000	text
+pwo	AD08	23	31	AD08	normal	0	1	U1004	U+1004	text
+pwo	AD09	24	32	AD09	normal	0	1	U1065	U+1065	text
+pwo	AD10	25	33	AD10	normal	0	1	U1005	U+1005	text
+pwo	AD11	26	34	AD11	normal	0	1	U101F	U+101F	text
+pwo	AD12	27	35	AD12	normal	0	1	U103E	U+103E	text
+pwo	RTRN	28	36	RTRN	normal	0	1	Return	U+000D	control
+pwo	LCTL	29	37	LCTL	normal	0	1	Control_L		modifier/lock
+pwo	AC01	30	38	AC01	normal	0	1	U1066	U+1066	text
+pwo	AC02	31	39	AC02	normal	0	1	U103B	U+103B	text
+pwo	AC03	32	40	AC03	normal	0	1	U102D	U+102D	text
+pwo	AC04	33	41	AC04	normal	0	1	U103D	U+103D	text
+pwo	AC05	34	42	AC05	normal	0	1	U102B	U+102B	text
+pwo	AC06	35	43	AC06	normal	0	1	U1037	U+1037	text
+pwo	AC07	36	44	AC07	normal	0	1	U103C	U+103C	text
+pwo	AC08	37	45	AC08	normal	0	1	U102F	U+102F	text
+pwo	AC09	38	46	AC09	normal	0	1	U1030	U+1030	text
+pwo	AC10	39	47	AC10	normal	0	1	U1038	U+1038	text
+pwo	AC11	40	48	AC11	normal	0	1	apostrophe	U+0027	text
+pwo	TLDE	41	49	TLDE	normal	0	1	grave	U+0060	text
+pwo	LFSH	42	50	LFSH	normal	0	1	Shift_L		modifier/lock
+pwo	BKSL	43	51	BKSL	normal	0	1	backslash	U+005C	text
+pwo	AB01	44	52	AB01	normal	0	1	U1016	U+1016	text
+pwo	AB02	45	53	AB02	normal	0	1	U1011	U+1011	text
+pwo	AB03	46	54	AB03	normal	0	1	U1001	U+1001	text
+pwo	AB04	47	55	AB04	normal	0	1	U101C	U+101C	text
+pwo	AB05	48	56	AB05	normal	0	1	U1018	U+1018	text
+pwo	AB06	49	57	AB06	normal	0	1	U100A	U+100A	text
+pwo	AB07	50	58	AB07	normal	0	1	U103C	U+103C	text
+pwo	AB08	51	59	AB08	normal	0	1	comma	U+002C	text
+pwo	AB09	52	60	AB09	normal	0	1	period	U+002E	text
+pwo	AB10	53	61	AB10	normal	0	1	U104A	U+104A	text
+pwo	RTSH	54	62	RTSH	normal	0	1	Shift_R		modifier/lock
+pwo	KPMU	55	63	KPMU	normal	0	1	KP_Multiply	U+002A	text
+pwo	LALT	56	64	LALT	normal	0	1	Alt_L		modifier/lock
+pwo	SPCE	57	65	SPCE	normal	0	1	space	U+0020	text
+pwo	CAPS	58	66	CAPS	normal	0	1	Caps_Lock		modifier/lock
+pwo	FK01	59	67	FK01	normal	0	1	F1		function
+pwo	FK02	60	68	FK02	normal	0	1	F2		function
+pwo	FK03	61	69	FK03	normal	0	1	F3		function
+pwo	FK04	62	70	FK04	normal	0	1	F4		function
+pwo	FK05	63	71	FK05	normal	0	1	F5		function
+pwo	FK06	64	72	FK06	normal	0	1	F6		function
+pwo	FK07	65	73	FK07	normal	0	1	F7		function
+pwo	FK08	66	74	FK08	normal	0	1	F8		function
+pwo	FK09	67	75	FK09	normal	0	1	F9		function
+pwo	FK10	68	76	FK10	normal	0	1	F10		function
+pwo	NMLK	69	77	NMLK	normal	0	1	Num_Lock		modifier/lock
+pwo	SCLK	70	78	SCLK	normal	0	1	Scroll_Lock		action
+pwo	KP7	71	79	KP7	normal	0	1	KP_Home		navigation/edit
+pwo	KP8	72	80	KP8	normal	0	1	KP_Up		navigation/edit
+pwo	KP9	73	81	KP9	normal	0	1	KP_Prior		navigation/edit
+pwo	KPSU	74	82	KPSU	normal	0	1	KP_Subtract	U+002D	text
+pwo	KP4	75	83	KP4	normal	0	1	KP_Left		navigation/edit
+pwo	KP5	76	84	KP5	normal	0	1	KP_Begin		navigation/edit
+pwo	KP6	77	85	KP6	normal	0	1	KP_Right		navigation/edit
+pwo	KPAD	78	86	KPAD	normal	0	1	KP_Add	U+002B	text
+pwo	KP1	79	87	KP1	normal	0	1	KP_End		navigation/edit
+pwo	KP2	80	88	KP2	normal	0	1	KP_Down		navigation/edit
+pwo	KP3	81	89	KP3	normal	0	1	KP_Next		navigation/edit
+pwo	KP0	82	90	KP0	normal	0	1	KP_Insert		navigation/edit
+pwo	KPDL	83	91	KPDL	normal	0	1	KP_Delete		navigation/edit
+pwo	LSGT	86	94	LSGT	normal	0	1	less	U+003C	text
+pwo	FK11	87	95	FK11	normal	0	1	F11		function
+pwo	FK12	88	96	FK12	normal	0	1	F12		function
+pwo	KPEN	96	104	KPEN	normal	0	1	KP_Enter	U+000D	control
+pwo	RCTL	97	105	RCTL	normal	0	1	Control_R		modifier/lock
+pwo	KPDV	98	106	KPDV	normal	0	1	KP_Divide	U+002F	text
+pwo	PRSC	99	107	PRSC	normal	0	1	Print		action
+pwo	RALT	100	108	RALT	normal	0	1	Alt_R		modifier/lock
+pwo	HOME	102	110	HOME	normal	0	1	Home		navigation/edit
+pwo	UP	103	111	UP	normal	0	1	Up		navigation/edit
+pwo	PGUP	104	112	PGUP	normal	0	1	Prior		navigation/edit
+pwo	LEFT	105	113	LEFT	normal	0	1	Left		navigation/edit
+pwo	RGHT	106	114	RGHT	normal	0	1	Right		navigation/edit
+pwo	END	107	115	END	normal	0	1	End		navigation/edit
+pwo	DOWN	108	116	DOWN	normal	0	1	Down		navigation/edit
+pwo	PGDN	109	117	PGDN	normal	0	1	Next		navigation/edit
+pwo	INS	110	118	INS	normal	0	1	Insert		navigation/edit
+pwo	DELE	111	119	DELE	normal	0	1	Delete	U+007F	control
+pwo	PAUS	119	127	PAUS	normal	0	1	Pause		action
+pwo	LWIN	125	133	LWIN	normal	0	1	Super_L		modifier/lock
+pwo	RWIN	126	134	RWIN	normal	0	1	Super_R		modifier/lock
+pwo	MENU	127	135	COMP	normal	0	1	Menu		action
+pwo	MUTE	113	121	MUTE	normal	0	1	XF86AudioMute		action
+pwo	VOL-	114	122	VOL-	normal	0	1	XF86AudioLowerVolume		action
+pwo	VOL+	115	123	VOL+	normal	0	1	XF86AudioRaiseVolume		action
+pwo	ESC	1	9	ESC	shift	0	1	Escape	U+001B	control
+pwo	AE01	2	10	AE01	shift	0	2	bracketleft	U+005B	text
+pwo	AE02	3	11	AE02	shift	0	2	bracketright	U+005D	text
+pwo	AE03	4	12	AE03	shift	0	2	braceleft	U+007B	text
+pwo	AE04	5	13	AE04	shift	0	2	braceright	U+007D	text
+pwo	AE05	6	14	AE05	shift	0	2	percent	U+0025	text
+pwo	AE06	7	15	AE06	shift	0	2	asciicircum	U+005E	text
+pwo	AE07	8	16	AE07	shift	0	2	U101B	U+101B	text
+pwo	AE08	9	17	AE08	shift	0	2	asterisk	U+002A	text
+pwo	AE09	10	18	AE09	shift	0	2	parenleft	U+0028	text
+pwo	AE10	11	19	AE10	shift	0	2	parenright	U+0029	text
+pwo	AE11	12	20	AE11	shift	0	2	underscore	U+005F	text
+pwo	AE12	13	21	AE12	shift	0	2	plus	U+002B	text
+pwo	BKSP	14	22	BKSP	shift	0	2	BackSpace	U+0008	control
+pwo	TAB	15	23	TAB	shift	0	2	ISO_Left_Tab		action
+pwo	AD01	16	24	AD01	shift	0	2	U1012	U+1012	text
+pwo	AD02	17	25	AD02	shift	0	2	U101D	U+101D	text
+pwo	AD03	18	26	AD03	shift	0	2	U103A	U+103A	text
+pwo	AD04	19	27	AD04	shift	0	2	U1069	U+1069	text
+pwo	AD05	20	28	AD05	shift	0	2	U106A	U+106A	text
+pwo	AD06	21	29	AD06	shift	0	2	U106B	U+106B	text
+pwo	AD07	22	30	AD07	shift	0	2	U106C	U+106C	text
+pwo	AD08	23	31	AD08	shift	0	2	U106D	U+106D	text
+pwo	AD09	24	32	AD09	shift	0	2	U1067	U+1067	text
+pwo	AD10	25	33	AD10	shift	0	2	U1068	U+1068	text
+pwo	AD11	26	34	AD11	shift	0	2	U1027	U+1027	text
+pwo	AD12	27	35	AD12	shift	0	2	VoidSymbol		VoidSymbol
+pwo	RTRN	28	36	RTRN	shift	0	1	Return	U+000D	control
+pwo	LCTL	29	37	LCTL	shift	0	1	Control_L		modifier/lock
+pwo	AC01	30	38	AC01	shift	0	2	U1061	U+1061	text
+pwo	AC02	31	39	AC02	shift	0	2	U101B	U+101B	text
+pwo	AC03	32	40	AC03	shift	0	2	U102E	U+102E	text
+pwo	AC04	33	41	AC04	shift	0	2	U1060	U+1060	text
+pwo	AC05	34	42	AC05	shift	0	2	U103D	U+103D	text
+pwo	AC06	35	43	AC06	shift	0	2	U1036	U+1036	text
+pwo	AC07	36	44	AC07	shift	0	2	U1032	U+1032	text
+pwo	AC08	37	45	AC08	shift	0	2	U102F	U+102F	text
+pwo	AC09	38	46	AC09	shift	0	2	U1030	U+1030	text
+pwo	AC10	39	47	AC10	shift	0	2	U1002	U+1002	text
+pwo	AC11	40	48	AC11	shift	0	2	quotedbl	U+0022	text
+pwo	TLDE	41	49	TLDE	shift	0	2	asciitilde	U+007E	text
+pwo	LFSH	42	50	LFSH	shift	0	1	Shift_L		modifier/lock
+pwo	BKSL	43	51	BKSL	shift	0	2	bar	U+007C	text
+pwo	AB01	44	52	AB01	shift	0	2	U1007	U+1007	text
+pwo	AB02	45	53	AB02	shift	0	2	U1037	U+1037	text
+pwo	AB03	46	54	AB03	shift	0	2	U100E	U+100E	text
+pwo	AB04	47	55	AB04	shift	0	2	U1037	U+1037	text
+pwo	AB05	48	56	AB05	shift	0	2	U101A	U+101A	text
+pwo	AB06	49	57	AB06	shift	0	2	VoidSymbol		VoidSymbol
+pwo	AB07	50	58	AB07	shift	0	2	VoidSymbol		VoidSymbol
+pwo	AB08	51	59	AB08	shift	0	2	VoidSymbol		VoidSymbol
+pwo	AB09	52	60	AB09	shift	0	2	VoidSymbol		VoidSymbol
+pwo	AB10	53	61	AB10	shift	0	2	U104B	U+104B	text
+pwo	RTSH	54	62	RTSH	shift	0	1	Shift_R		modifier/lock
+pwo	KPMU	55	63	KPMU	shift	0	2	KP_Multiply	U+002A	text
+pwo	LALT	56	64	LALT	shift	0	1	Alt_L		modifier/lock
+pwo	SPCE	57	65	SPCE	shift	0	1	space	U+0020	text
+pwo	CAPS	58	66	CAPS	shift	0	1	Caps_Lock		modifier/lock
+pwo	FK01	59	67	FK01	shift	0	2	F1		function
+pwo	FK02	60	68	FK02	shift	0	2	F2		function
+pwo	FK03	61	69	FK03	shift	0	2	F3		function
+pwo	FK04	62	70	FK04	shift	0	2	F4		function
+pwo	FK05	63	71	FK05	shift	0	2	F5		function
+pwo	FK06	64	72	FK06	shift	0	2	F6		function
+pwo	FK07	65	73	FK07	shift	0	2	F7		function
+pwo	FK08	66	74	FK08	shift	0	2	F8		function
+pwo	FK09	67	75	FK09	shift	0	2	F9		function
+pwo	FK10	68	76	FK10	shift	0	2	F10		function
+pwo	NMLK	69	77	NMLK	shift	0	1	Num_Lock		modifier/lock
+pwo	SCLK	70	78	SCLK	shift	0	1	Scroll_Lock		action
+pwo	KP7	71	79	KP7	shift	0	1	KP_Home		navigation/edit
+pwo	KP8	72	80	KP8	shift	0	1	KP_Up		navigation/edit
+pwo	KP9	73	81	KP9	shift	0	1	KP_Prior		navigation/edit
+pwo	KPSU	74	82	KPSU	shift	0	2	KP_Subtract	U+002D	text
+pwo	KP4	75	83	KP4	shift	0	1	KP_Left		navigation/edit
+pwo	KP5	76	84	KP5	shift	0	1	KP_Begin		navigation/edit
+pwo	KP6	77	85	KP6	shift	0	1	KP_Right		navigation/edit
+pwo	KPAD	78	86	KPAD	shift	0	2	KP_Add	U+002B	text
+pwo	KP1	79	87	KP1	shift	0	1	KP_End		navigation/edit
+pwo	KP2	80	88	KP2	shift	0	1	KP_Down		navigation/edit
+pwo	KP3	81	89	KP3	shift	0	1	KP_Next		navigation/edit
+pwo	KP0	82	90	KP0	shift	0	1	KP_Insert		navigation/edit
+pwo	KPDL	83	91	KPDL	shift	0	1	KP_Delete		navigation/edit
+pwo	LSGT	86	94	LSGT	shift	0	2	greater	U+003E	text
+pwo	FK11	87	95	FK11	shift	0	2	F11		function
+pwo	FK12	88	96	FK12	shift	0	2	F12		function
+pwo	KPEN	96	104	KPEN	shift	0	1	KP_Enter	U+000D	control
+pwo	RCTL	97	105	RCTL	shift	0	1	Control_R		modifier/lock
+pwo	KPDV	98	106	KPDV	shift	0	2	KP_Divide	U+002F	text
+pwo	PRSC	99	107	PRSC	shift	0	1	Print		action
+pwo	RALT	100	108	RALT	shift	0	1	Alt_R		modifier/lock
+pwo	HOME	102	110	HOME	shift	0	1	Home		navigation/edit
+pwo	UP	103	111	UP	shift	0	1	Up		navigation/edit
+pwo	PGUP	104	112	PGUP	shift	0	1	Prior		navigation/edit
+pwo	LEFT	105	113	LEFT	shift	0	1	Left		navigation/edit
+pwo	RGHT	106	114	RGHT	shift	0	1	Right		navigation/edit
+pwo	END	107	115	END	shift	0	1	End		navigation/edit
+pwo	DOWN	108	116	DOWN	shift	0	1	Down		navigation/edit
+pwo	PGDN	109	117	PGDN	shift	0	1	Next		navigation/edit
+pwo	INS	110	118	INS	shift	0	1	Insert		navigation/edit
+pwo	DELE	111	119	DELE	shift	0	1	Delete	U+007F	control
+pwo	PAUS	119	127	PAUS	shift	0	1	Pause		action
+pwo	LWIN	125	133	LWIN	shift	0	1	Super_L		modifier/lock
+pwo	RWIN	126	134	RWIN	shift	0	1	Super_R		modifier/lock
+pwo	MENU	127	135	COMP	shift	0	1	Menu		action
+pwo	MUTE	113	121	MUTE	shift	0	1	XF86AudioMute		action
+pwo	VOL-	114	122	VOL-	shift	0	1	XF86AudioLowerVolume		action
+pwo	VOL+	115	123	VOL+	shift	0	1	XF86AudioRaiseVolume		action
+pwo	ESC	1	9	ESC	normal	1	1	Escape	U+001B	control
+pwo	AE01	2	10	AE01	normal	1	1	U1041	U+1041	text
+pwo	AE02	3	11	AE02	normal	1	1	U1042	U+1042	text
+pwo	AE03	4	12	AE03	normal	1	1	U1043	U+1043	text
+pwo	AE04	5	13	AE04	normal	1	1	U1044	U+1044	text
+pwo	AE05	6	14	AE05	normal	1	1	U1045	U+1045	text
+pwo	AE06	7	15	AE06	normal	1	1	U1046	U+1046	text
+pwo	AE07	8	16	AE07	normal	1	1	U1047	U+1047	text
+pwo	AE08	9	17	AE08	normal	1	1	U1048	U+1048	text
+pwo	AE09	10	18	AE09	normal	1	1	U1049	U+1049	text
+pwo	AE10	11	19	AE10	normal	1	1	U1040	U+1040	text
+pwo	AE11	12	20	AE11	normal	1	1	minus	U+002D	text
+pwo	AE12	13	21	AE12	normal	1	1	equal	U+003D	text
+pwo	BKSP	14	22	BKSP	normal	1	1	BackSpace	U+0008	control
+pwo	TAB	15	23	TAB	normal	1	1	Tab	U+0009	control
+pwo	AD01	16	24	AD01	normal	1	1	U1006	U+1006	text
+pwo	AD02	17	25	AD02	normal	1	1	U1010	U+1010	text
+pwo	AD03	18	26	AD03	normal	1	1	U1014	U+1014	text
+pwo	AD04	19	27	AD04	normal	1	1	U1019	U+1019	text
+pwo	AD05	20	28	AD05	normal	1	1	U1021	U+1021	text
+pwo	AD06	21	29	AD06	normal	1	1	U1015	U+1015	text
+pwo	AD07	22	30	AD07	normal	1	1	U1000	U+1000	text
+pwo	AD08	23	31	AD08	normal	1	1	U1004	U+1004	text
+pwo	AD09	24	32	AD09	normal	1	1	U1065	U+1065	text
+pwo	AD10	25	33	AD10	normal	1	1	U1005	U+1005	text
+pwo	AD11	26	34	AD11	normal	1	1	U101F	U+101F	text
+pwo	AD12	27	35	AD12	normal	1	1	U103E	U+103E	text
+pwo	RTRN	28	36	RTRN	normal	1	1	Return	U+000D	control
+pwo	LCTL	29	37	LCTL	normal	1	1	Control_L		modifier/lock
+pwo	AC01	30	38	AC01	normal	1	1	U1066	U+1066	text
+pwo	AC02	31	39	AC02	normal	1	1	U103B	U+103B	text
+pwo	AC03	32	40	AC03	normal	1	1	U102D	U+102D	text
+pwo	AC04	33	41	AC04	normal	1	1	U103D	U+103D	text
+pwo	AC05	34	42	AC05	normal	1	1	U102B	U+102B	text
+pwo	AC06	35	43	AC06	normal	1	1	U1037	U+1037	text
+pwo	AC07	36	44	AC07	normal	1	1	U103C	U+103C	text
+pwo	AC08	37	45	AC08	normal	1	1	U102F	U+102F	text
+pwo	AC09	38	46	AC09	normal	1	1	U1030	U+1030	text
+pwo	AC10	39	47	AC10	normal	1	1	U1038	U+1038	text
+pwo	AC11	40	48	AC11	normal	1	1	apostrophe	U+0027	text
+pwo	TLDE	41	49	TLDE	normal	1	1	grave	U+0060	text
+pwo	LFSH	42	50	LFSH	normal	1	1	Shift_L		modifier/lock
+pwo	BKSL	43	51	BKSL	normal	1	1	backslash	U+005C	text
+pwo	AB01	44	52	AB01	normal	1	1	U1016	U+1016	text
+pwo	AB02	45	53	AB02	normal	1	1	U1011	U+1011	text
+pwo	AB03	46	54	AB03	normal	1	1	U1001	U+1001	text
+pwo	AB04	47	55	AB04	normal	1	1	U101C	U+101C	text
+pwo	AB05	48	56	AB05	normal	1	1	U1018	U+1018	text
+pwo	AB06	49	57	AB06	normal	1	1	U100A	U+100A	text
+pwo	AB07	50	58	AB07	normal	1	1	U103C	U+103C	text
+pwo	AB08	51	59	AB08	normal	1	1	comma	U+002C	text
+pwo	AB09	52	60	AB09	normal	1	1	period	U+002E	text
+pwo	AB10	53	61	AB10	normal	1	1	U104A	U+104A	text
+pwo	RTSH	54	62	RTSH	normal	1	1	Shift_R		modifier/lock
+pwo	KPMU	55	63	KPMU	normal	1	1	KP_Multiply	U+002A	text
+pwo	LALT	56	64	LALT	normal	1	1	Alt_L		modifier/lock
+pwo	SPCE	57	65	SPCE	normal	1	1	space	U+0020	text
+pwo	CAPS	58	66	CAPS	normal	1	1	Caps_Lock		modifier/lock
+pwo	FK01	59	67	FK01	normal	1	1	F1		function
+pwo	FK02	60	68	FK02	normal	1	1	F2		function
+pwo	FK03	61	69	FK03	normal	1	1	F3		function
+pwo	FK04	62	70	FK04	normal	1	1	F4		function
+pwo	FK05	63	71	FK05	normal	1	1	F5		function
+pwo	FK06	64	72	FK06	normal	1	1	F6		function
+pwo	FK07	65	73	FK07	normal	1	1	F7		function
+pwo	FK08	66	74	FK08	normal	1	1	F8		function
+pwo	FK09	67	75	FK09	normal	1	1	F9		function
+pwo	FK10	68	76	FK10	normal	1	1	F10		function
+pwo	NMLK	69	77	NMLK	normal	1	1	Num_Lock		modifier/lock
+pwo	SCLK	70	78	SCLK	normal	1	1	Scroll_Lock		action
+pwo	KP7	71	79	KP7	normal	1	2	KP_7	U+0037	text
+pwo	KP8	72	80	KP8	normal	1	2	KP_8	U+0038	text
+pwo	KP9	73	81	KP9	normal	1	2	KP_9	U+0039	text
+pwo	KPSU	74	82	KPSU	normal	1	1	KP_Subtract	U+002D	text
+pwo	KP4	75	83	KP4	normal	1	2	KP_4	U+0034	text
+pwo	KP5	76	84	KP5	normal	1	2	KP_5	U+0035	text
+pwo	KP6	77	85	KP6	normal	1	2	KP_6	U+0036	text
+pwo	KPAD	78	86	KPAD	normal	1	1	KP_Add	U+002B	text
+pwo	KP1	79	87	KP1	normal	1	2	KP_1	U+0031	text
+pwo	KP2	80	88	KP2	normal	1	2	KP_2	U+0032	text
+pwo	KP3	81	89	KP3	normal	1	2	KP_3	U+0033	text
+pwo	KP0	82	90	KP0	normal	1	2	KP_0	U+0030	text
+pwo	KPDL	83	91	KPDL	normal	1	2	KP_Decimal	U+002E	text
+pwo	LSGT	86	94	LSGT	normal	1	1	less	U+003C	text
+pwo	FK11	87	95	FK11	normal	1	1	F11		function
+pwo	FK12	88	96	FK12	normal	1	1	F12		function
+pwo	KPEN	96	104	KPEN	normal	1	1	KP_Enter	U+000D	control
+pwo	RCTL	97	105	RCTL	normal	1	1	Control_R		modifier/lock
+pwo	KPDV	98	106	KPDV	normal	1	1	KP_Divide	U+002F	text
+pwo	PRSC	99	107	PRSC	normal	1	1	Print		action
+pwo	RALT	100	108	RALT	normal	1	1	Alt_R		modifier/lock
+pwo	HOME	102	110	HOME	normal	1	1	Home		navigation/edit
+pwo	UP	103	111	UP	normal	1	1	Up		navigation/edit
+pwo	PGUP	104	112	PGUP	normal	1	1	Prior		navigation/edit
+pwo	LEFT	105	113	LEFT	normal	1	1	Left		navigation/edit
+pwo	RGHT	106	114	RGHT	normal	1	1	Right		navigation/edit
+pwo	END	107	115	END	normal	1	1	End		navigation/edit
+pwo	DOWN	108	116	DOWN	normal	1	1	Down		navigation/edit
+pwo	PGDN	109	117	PGDN	normal	1	1	Next		navigation/edit
+pwo	INS	110	118	INS	normal	1	1	Insert		navigation/edit
+pwo	DELE	111	119	DELE	normal	1	1	Delete	U+007F	control
+pwo	PAUS	119	127	PAUS	normal	1	1	Pause		action
+pwo	LWIN	125	133	LWIN	normal	1	1	Super_L		modifier/lock
+pwo	RWIN	126	134	RWIN	normal	1	1	Super_R		modifier/lock
+pwo	MENU	127	135	COMP	normal	1	1	Menu		action
+pwo	MUTE	113	121	MUTE	normal	1	1	XF86AudioMute		action
+pwo	VOL-	114	122	VOL-	normal	1	1	XF86AudioLowerVolume		action
+pwo	VOL+	115	123	VOL+	normal	1	1	XF86AudioRaiseVolume		action
+pwo	ESC	1	9	ESC	shift	1	1	Escape	U+001B	control
+pwo	AE01	2	10	AE01	shift	1	2	bracketleft	U+005B	text
+pwo	AE02	3	11	AE02	shift	1	2	bracketright	U+005D	text
+pwo	AE03	4	12	AE03	shift	1	2	braceleft	U+007B	text
+pwo	AE04	5	13	AE04	shift	1	2	braceright	U+007D	text
+pwo	AE05	6	14	AE05	shift	1	2	percent	U+0025	text
+pwo	AE06	7	15	AE06	shift	1	2	asciicircum	U+005E	text
+pwo	AE07	8	16	AE07	shift	1	2	U101B	U+101B	text
+pwo	AE08	9	17	AE08	shift	1	2	asterisk	U+002A	text
+pwo	AE09	10	18	AE09	shift	1	2	parenleft	U+0028	text
+pwo	AE10	11	19	AE10	shift	1	2	parenright	U+0029	text
+pwo	AE11	12	20	AE11	shift	1	2	underscore	U+005F	text
+pwo	AE12	13	21	AE12	shift	1	2	plus	U+002B	text
+pwo	BKSP	14	22	BKSP	shift	1	2	BackSpace	U+0008	control
+pwo	TAB	15	23	TAB	shift	1	2	ISO_Left_Tab		action
+pwo	AD01	16	24	AD01	shift	1	2	U1012	U+1012	text
+pwo	AD02	17	25	AD02	shift	1	2	U101D	U+101D	text
+pwo	AD03	18	26	AD03	shift	1	2	U103A	U+103A	text
+pwo	AD04	19	27	AD04	shift	1	2	U1069	U+1069	text
+pwo	AD05	20	28	AD05	shift	1	2	U106A	U+106A	text
+pwo	AD06	21	29	AD06	shift	1	2	U106B	U+106B	text
+pwo	AD07	22	30	AD07	shift	1	2	U106C	U+106C	text
+pwo	AD08	23	31	AD08	shift	1	2	U106D	U+106D	text
+pwo	AD09	24	32	AD09	shift	1	2	U1067	U+1067	text
+pwo	AD10	25	33	AD10	shift	1	2	U1068	U+1068	text
+pwo	AD11	26	34	AD11	shift	1	2	U1027	U+1027	text
+pwo	AD12	27	35	AD12	shift	1	2	VoidSymbol		VoidSymbol
+pwo	RTRN	28	36	RTRN	shift	1	1	Return	U+000D	control
+pwo	LCTL	29	37	LCTL	shift	1	1	Control_L		modifier/lock
+pwo	AC01	30	38	AC01	shift	1	2	U1061	U+1061	text
+pwo	AC02	31	39	AC02	shift	1	2	U101B	U+101B	text
+pwo	AC03	32	40	AC03	shift	1	2	U102E	U+102E	text
+pwo	AC04	33	41	AC04	shift	1	2	U1060	U+1060	text
+pwo	AC05	34	42	AC05	shift	1	2	U103D	U+103D	text
+pwo	AC06	35	43	AC06	shift	1	2	U1036	U+1036	text
+pwo	AC07	36	44	AC07	shift	1	2	U1032	U+1032	text
+pwo	AC08	37	45	AC08	shift	1	2	U102F	U+102F	text
+pwo	AC09	38	46	AC09	shift	1	2	U1030	U+1030	text
+pwo	AC10	39	47	AC10	shift	1	2	U1002	U+1002	text
+pwo	AC11	40	48	AC11	shift	1	2	quotedbl	U+0022	text
+pwo	TLDE	41	49	TLDE	shift	1	2	asciitilde	U+007E	text
+pwo	LFSH	42	50	LFSH	shift	1	1	Shift_L		modifier/lock
+pwo	BKSL	43	51	BKSL	shift	1	2	bar	U+007C	text
+pwo	AB01	44	52	AB01	shift	1	2	U1007	U+1007	text
+pwo	AB02	45	53	AB02	shift	1	2	U1037	U+1037	text
+pwo	AB03	46	54	AB03	shift	1	2	U100E	U+100E	text
+pwo	AB04	47	55	AB04	shift	1	2	U1037	U+1037	text
+pwo	AB05	48	56	AB05	shift	1	2	U101A	U+101A	text
+pwo	AB06	49	57	AB06	shift	1	2	VoidSymbol		VoidSymbol
+pwo	AB07	50	58	AB07	shift	1	2	VoidSymbol		VoidSymbol
+pwo	AB08	51	59	AB08	shift	1	2	VoidSymbol		VoidSymbol
+pwo	AB09	52	60	AB09	shift	1	2	VoidSymbol		VoidSymbol
+pwo	AB10	53	61	AB10	shift	1	2	U104B	U+104B	text
+pwo	RTSH	54	62	RTSH	shift	1	1	Shift_R		modifier/lock
+pwo	KPMU	55	63	KPMU	shift	1	2	KP_Multiply	U+002A	text
+pwo	LALT	56	64	LALT	shift	1	1	Alt_L		modifier/lock
+pwo	SPCE	57	65	SPCE	shift	1	1	space	U+0020	text
+pwo	CAPS	58	66	CAPS	shift	1	1	Caps_Lock		modifier/lock
+pwo	FK01	59	67	FK01	shift	1	2	F1		function
+pwo	FK02	60	68	FK02	shift	1	2	F2		function
+pwo	FK03	61	69	FK03	shift	1	2	F3		function
+pwo	FK04	62	70	FK04	shift	1	2	F4		function
+pwo	FK05	63	71	FK05	shift	1	2	F5		function
+pwo	FK06	64	72	FK06	shift	1	2	F6		function
+pwo	FK07	65	73	FK07	shift	1	2	F7		function
+pwo	FK08	66	74	FK08	shift	1	2	F8		function
+pwo	FK09	67	75	FK09	shift	1	2	F9		function
+pwo	FK10	68	76	FK10	shift	1	2	F10		function
+pwo	NMLK	69	77	NMLK	shift	1	1	Num_Lock		modifier/lock
+pwo	SCLK	70	78	SCLK	shift	1	1	Scroll_Lock		action
+pwo	KP7	71	79	KP7	shift	1	1	KP_Home		navigation/edit
+pwo	KP8	72	80	KP8	shift	1	1	KP_Up		navigation/edit
+pwo	KP9	73	81	KP9	shift	1	1	KP_Prior		navigation/edit
+pwo	KPSU	74	82	KPSU	shift	1	2	KP_Subtract	U+002D	text
+pwo	KP4	75	83	KP4	shift	1	1	KP_Left		navigation/edit
+pwo	KP5	76	84	KP5	shift	1	1	KP_Begin		navigation/edit
+pwo	KP6	77	85	KP6	shift	1	1	KP_Right		navigation/edit
+pwo	KPAD	78	86	KPAD	shift	1	2	KP_Add	U+002B	text
+pwo	KP1	79	87	KP1	shift	1	1	KP_End		navigation/edit
+pwo	KP2	80	88	KP2	shift	1	1	KP_Down		navigation/edit
+pwo	KP3	81	89	KP3	shift	1	1	KP_Next		navigation/edit
+pwo	KP0	82	90	KP0	shift	1	1	KP_Insert		navigation/edit
+pwo	KPDL	83	91	KPDL	shift	1	1	KP_Delete		navigation/edit
+pwo	LSGT	86	94	LSGT	shift	1	2	greater	U+003E	text
+pwo	FK11	87	95	FK11	shift	1	2	F11		function
+pwo	FK12	88	96	FK12	shift	1	2	F12		function
+pwo	KPEN	96	104	KPEN	shift	1	1	KP_Enter	U+000D	control
+pwo	RCTL	97	105	RCTL	shift	1	1	Control_R		modifier/lock
+pwo	KPDV	98	106	KPDV	shift	1	2	KP_Divide	U+002F	text
+pwo	PRSC	99	107	PRSC	shift	1	1	Print		action
+pwo	RALT	100	108	RALT	shift	1	1	Alt_R		modifier/lock
+pwo	HOME	102	110	HOME	shift	1	1	Home		navigation/edit
+pwo	UP	103	111	UP	shift	1	1	Up		navigation/edit
+pwo	PGUP	104	112	PGUP	shift	1	1	Prior		navigation/edit
+pwo	LEFT	105	113	LEFT	shift	1	1	Left		navigation/edit
+pwo	RGHT	106	114	RGHT	shift	1	1	Right		navigation/edit
+pwo	END	107	115	END	shift	1	1	End		navigation/edit
+pwo	DOWN	108	116	DOWN	shift	1	1	Down		navigation/edit
+pwo	PGDN	109	117	PGDN	shift	1	1	Next		navigation/edit
+pwo	INS	110	118	INS	shift	1	1	Insert		navigation/edit
+pwo	DELE	111	119	DELE	shift	1	1	Delete	U+007F	control
+pwo	PAUS	119	127	PAUS	shift	1	1	Pause		action
+pwo	LWIN	125	133	LWIN	shift	1	1	Super_L		modifier/lock
+pwo	RWIN	126	134	RWIN	shift	1	1	Super_R		modifier/lock
+pwo	MENU	127	135	COMP	shift	1	1	Menu		action
+pwo	MUTE	113	121	MUTE	shift	1	1	XF86AudioMute		action
+pwo	VOL-	114	122	VOL-	shift	1	1	XF86AudioLowerVolume		action
+pwo	VOL+	115	123	VOL+	shift	1	1	XF86AudioRaiseVolume		action
+blk	ESC	1	9	ESC	normal	0	1	Escape	U+001B	control
+blk	AE01	2	10	AE01	normal	0	1	U1041	U+1041	text
+blk	AE02	3	11	AE02	normal	0	1	U1042	U+1042	text
+blk	AE03	4	12	AE03	normal	0	1	U1043	U+1043	text
+blk	AE04	5	13	AE04	normal	0	1	U1044	U+1044	text
+blk	AE05	6	14	AE05	normal	0	1	U1045	U+1045	text
+blk	AE06	7	15	AE06	normal	0	1	U1046	U+1046	text
+blk	AE07	8	16	AE07	normal	0	1	U1047	U+1047	text
+blk	AE08	9	17	AE08	normal	0	1	U1048	U+1048	text
+blk	AE09	10	18	AE09	normal	0	1	U1049	U+1049	text
+blk	AE10	11	19	AE10	normal	0	1	U1040	U+1040	text
+blk	AE11	12	20	AE11	normal	0	1	U2212	U+2212	text
+blk	AE12	13	21	AE12	normal	0	1	equal	U+003D	text
+blk	BKSP	14	22	BKSP	normal	0	1	BackSpace	U+0008	control
+blk	TAB	15	23	TAB	normal	0	1	Tab	U+0009	control
+blk	AD01	16	24	AD01	normal	0	1	U1006	U+1006	text
+blk	AD02	17	25	AD02	normal	0	1	U1010	U+1010	text
+blk	AD03	18	26	AD03	normal	0	1	U1014	U+1014	text
+blk	AD04	19	27	AD04	normal	0	1	U1019	U+1019	text
+blk	AD05	20	28	AD05	normal	0	1	U1021	U+1021	text
+blk	AD06	21	29	AD06	normal	0	1	U1015	U+1015	text
+blk	AD07	22	30	AD07	normal	0	1	U1000	U+1000	text
+blk	AD08	23	31	AD08	normal	0	1	U1004	U+1004	text
+blk	AD09	24	32	AD09	normal	0	1	U101E	U+101E	text
+blk	AD10	25	33	AD10	normal	0	1	U1005	U+1005	text
+blk	AD11	26	34	AD11	normal	0	1	U101F	U+101F	text
+blk	AD12	27	35	AD12	normal	0	1	U1029	U+1029	text
+blk	RTRN	28	36	RTRN	normal	0	1	Return	U+000D	control
+blk	LCTL	29	37	LCTL	normal	0	1	Control_L		modifier/lock
+blk	AC01	30	38	AC01	normal	0	1	U1031	U+1031	text
+blk	AC02	31	39	AC02	normal	0	1	U103B	U+103B	text
+blk	AC03	32	40	AC03	normal	0	1	U102D	U+102D	text
+blk	AC04	33	41	AC04	normal	0	1	U103A	U+103A	text
+blk	AC05	34	42	AC05	normal	0	1	U102B	U+102B	text
+blk	AC06	35	43	AC06	normal	0	1	U1037	U+1037	text
+blk	AC07	36	44	AC07	normal	0	1	U103C	U+103C	text
+blk	AC08	37	45	AC08	normal	0	1	U102F	U+102F	text
+blk	AC09	38	46	AC09	normal	0	1	U1030	U+1030	text
+blk	AC10	39	47	AC10	normal	0	1	U1038	U+1038	text
+blk	AC11	40	48	AC11	normal	0	1	apostrophe	U+0027	text
+blk	TLDE	41	49	TLDE	normal	0	1	U1050	U+1050	text
+blk	LFSH	42	50	LFSH	normal	0	1	Shift_L		modifier/lock
+blk	BKSL	43	51	BKSL	normal	0	1	U104F	U+104F	text
+blk	AB01	44	52	AB01	normal	0	1	U1016	U+1016	text
+blk	AB02	45	53	AB02	normal	0	1	U1011	U+1011	text
+blk	AB03	46	54	AB03	normal	0	1	U1001	U+1001	text
+blk	AB04	47	55	AB04	normal	0	1	U101C	U+101C	text
+blk	AB05	48	56	AB05	normal	0	1	U1018	U+1018	text
+blk	AB06	49	57	AB06	normal	0	1	U100A	U+100A	text
+blk	AB07	50	58	AB07	normal	0	1	U102C	U+102C	text
+blk	AB08	51	59	AB08	normal	0	1	UAA7B	U+AA7B	text
+blk	AB09	52	60	AB09	normal	0	1	U108F	U+108F	text
+blk	AB10	53	61	AB10	normal	0	1	VoidSymbol		VoidSymbol
+blk	RTSH	54	62	RTSH	normal	0	1	Shift_R		modifier/lock
+blk	KPMU	55	63	KPMU	normal	0	1	KP_Multiply	U+002A	text
+blk	LALT	56	64	LALT	normal	0	1	Alt_L		modifier/lock
+blk	SPCE	57	65	SPCE	normal	0	1	space	U+0020	text
+blk	CAPS	58	66	CAPS	normal	0	1	Caps_Lock		modifier/lock
+blk	FK01	59	67	FK01	normal	0	1	F1		function
+blk	FK02	60	68	FK02	normal	0	1	F2		function
+blk	FK03	61	69	FK03	normal	0	1	F3		function
+blk	FK04	62	70	FK04	normal	0	1	F4		function
+blk	FK05	63	71	FK05	normal	0	1	F5		function
+blk	FK06	64	72	FK06	normal	0	1	F6		function
+blk	FK07	65	73	FK07	normal	0	1	F7		function
+blk	FK08	66	74	FK08	normal	0	1	F8		function
+blk	FK09	67	75	FK09	normal	0	1	F9		function
+blk	FK10	68	76	FK10	normal	0	1	F10		function
+blk	NMLK	69	77	NMLK	normal	0	1	Num_Lock		modifier/lock
+blk	SCLK	70	78	SCLK	normal	0	1	Scroll_Lock		action
+blk	KP7	71	79	KP7	normal	0	1	KP_Home		navigation/edit
+blk	KP8	72	80	KP8	normal	0	1	KP_Up		navigation/edit
+blk	KP9	73	81	KP9	normal	0	1	KP_Prior		navigation/edit
+blk	KPSU	74	82	KPSU	normal	0	1	KP_Subtract	U+002D	text
+blk	KP4	75	83	KP4	normal	0	1	KP_Left		navigation/edit
+blk	KP5	76	84	KP5	normal	0	1	KP_Begin		navigation/edit
+blk	KP6	77	85	KP6	normal	0	1	KP_Right		navigation/edit
+blk	KPAD	78	86	KPAD	normal	0	1	KP_Add	U+002B	text
+blk	KP1	79	87	KP1	normal	0	1	KP_End		navigation/edit
+blk	KP2	80	88	KP2	normal	0	1	KP_Down		navigation/edit
+blk	KP3	81	89	KP3	normal	0	1	KP_Next		navigation/edit
+blk	KP0	82	90	KP0	normal	0	1	KP_Insert		navigation/edit
+blk	KPDL	83	91	KPDL	normal	0	1	KP_Delete		navigation/edit
+blk	LSGT	86	94	LSGT	normal	0	1	less	U+003C	text
+blk	FK11	87	95	FK11	normal	0	1	F11		function
+blk	FK12	88	96	FK12	normal	0	1	F12		function
+blk	KPEN	96	104	KPEN	normal	0	1	KP_Enter	U+000D	control
+blk	RCTL	97	105	RCTL	normal	0	1	Control_R		modifier/lock
+blk	KPDV	98	106	KPDV	normal	0	1	KP_Divide	U+002F	text
+blk	PRSC	99	107	PRSC	normal	0	1	Print		action
+blk	RALT	100	108	RALT	normal	0	1	ISO_Level3_Shift		modifier/lock
+blk	HOME	102	110	HOME	normal	0	1	Home		navigation/edit
+blk	UP	103	111	UP	normal	0	1	Up		navigation/edit
+blk	PGUP	104	112	PGUP	normal	0	1	Prior		navigation/edit
+blk	LEFT	105	113	LEFT	normal	0	1	Left		navigation/edit
+blk	RGHT	106	114	RGHT	normal	0	1	Right		navigation/edit
+blk	END	107	115	END	normal	0	1	End		navigation/edit
+blk	DOWN	108	116	DOWN	normal	0	1	Down		navigation/edit
+blk	PGDN	109	117	PGDN	normal	0	1	Next		navigation/edit
+blk	INS	110	118	INS	normal	0	1	Insert		navigation/edit
+blk	DELE	111	119	DELE	normal	0	1	Delete	U+007F	control
+blk	PAUS	119	127	PAUS	normal	0	1	Pause		action
+blk	LWIN	125	133	LWIN	normal	0	1	Super_L		modifier/lock
+blk	RWIN	126	134	RWIN	normal	0	1	Super_R		modifier/lock
+blk	MENU	127	135	COMP	normal	0	1	Menu		action
+blk	MUTE	113	121	MUTE	normal	0	1	XF86AudioMute		action
+blk	VOL-	114	122	VOL-	normal	0	1	XF86AudioLowerVolume		action
+blk	VOL+	115	123	VOL+	normal	0	1	XF86AudioRaiseVolume		action
+blk	ESC	1	9	ESC	shift	0	1	Escape	U+001B	control
+blk	AE01	2	10	AE01	shift	0	2	U100D	U+100D	text
+blk	AE02	3	11	AE02	shift	0	2	U1052	U+1052	text
+blk	AE03	4	12	AE03	shift	0	2	U100B	U+100B	text
+blk	AE04	5	13	AE04	shift	0	2	U1053	U+1053	text
+blk	AE05	6	14	AE05	shift	0	2	U1054	U+1054	text
+blk	AE06	7	15	AE06	shift	0	2	U1055	U+1055	text
+blk	AE07	8	16	AE07	shift	0	2	U101B	U+101B	text
+blk	AE08	9	17	AE08	shift	0	2	asterisk	U+002A	text
+blk	AE09	10	18	AE09	shift	0	2	parenleft	U+0028	text
+blk	AE10	11	19	AE10	shift	0	2	parenright	U+0029	text
+blk	AE11	12	20	AE11	shift	0	2	underscore	U+005F	text
+blk	AE12	13	21	AE12	shift	0	2	plus	U+002B	text
+blk	BKSP	14	22	BKSP	shift	0	2	BackSpace	U+0008	control
+blk	TAB	15	23	TAB	shift	0	2	ISO_Left_Tab		action
+blk	AD01	16	24	AD01	shift	0	2	U1008	U+1008	text
+blk	AD02	17	25	AD02	shift	0	2	U101D	U+101D	text
+blk	AD03	18	26	AD03	shift	0	2	U1023	U+1023	text
+blk	AD04	19	27	AD04	shift	0	2	VoidSymbol		VoidSymbol
+blk	AD05	20	28	AD05	shift	0	2	U1024	U+1024	text
+blk	AD06	21	29	AD06	shift	0	2	U104C	U+104C	text
+blk	AD07	22	30	AD07	shift	0	2	U1025	U+1025	text
+blk	AD08	23	31	AD08	shift	0	2	U104D	U+104D	text
+blk	AD09	24	32	AD09	shift	0	2	U103F	U+103F	text
+blk	AD10	25	33	AD10	shift	0	2	U100F	U+100F	text
+blk	AD11	26	34	AD11	shift	0	2	U1027	U+1027	text
+blk	AD12	27	35	AD12	shift	0	2	U102A	U+102A	text
+blk	RTRN	28	36	RTRN	shift	0	1	Return	U+000D	control
+blk	LCTL	29	37	LCTL	shift	0	1	Control_L		modifier/lock
+blk	AC01	30	38	AC01	shift	0	2	U1017	U+1017	text
+blk	AC02	31	39	AC02	shift	0	2	U103E	U+103E	text
+blk	AC03	32	40	AC03	shift	0	2	U102E	U+102E	text
+blk	AC04	33	41	AC04	shift	0	2	U1039	U+1039	text
+blk	AC05	34	42	AC05	shift	0	2	U103D	U+103D	text
+blk	AC06	35	43	AC06	shift	0	2	U1036	U+1036	text
+blk	AC07	36	44	AC07	shift	0	2	U1032	U+1032	text
+blk	AC08	37	45	AC08	shift	0	2	U1012	U+1012	text
+blk	AC09	38	46	AC09	shift	0	2	U1013	U+1013	text
+blk	AC10	39	47	AC10	shift	0	2	U1002	U+1002	text
+blk	AC11	40	48	AC11	shift	0	2	quotedbl	U+0022	text
+blk	TLDE	41	49	TLDE	shift	0	2	U100E	U+100E	text
+blk	LFSH	42	50	LFSH	shift	0	1	Shift_L		modifier/lock
+blk	BKSL	43	51	BKSL	shift	0	2	U1051	U+1051	text
+blk	AB01	44	52	AB01	shift	0	2	U1007	U+1007	text
+blk	AB02	45	53	AB02	shift	0	2	U100C	U+100C	text
+blk	AB03	46	54	AB03	shift	0	2	U1003	U+1003	text
+blk	AB04	47	55	AB04	shift	0	2	U1020	U+1020	text
+blk	AB05	48	56	AB05	shift	0	2	U101A	U+101A	text
+blk	AB06	49	57	AB06	shift	0	2	U1009	U+1009	text
+blk	AB07	50	58	AB07	shift	0	2	U1026	U+1026	text
+blk	AB08	51	59	AB08	shift	0	2	U104A	U+104A	text
+blk	AB09	52	60	AB09	shift	0	2	U104B	U+104B	text
+blk	AB10	53	61	AB10	shift	0	2	VoidSymbol		VoidSymbol
+blk	RTSH	54	62	RTSH	shift	0	1	Shift_R		modifier/lock
+blk	KPMU	55	63	KPMU	shift	0	2	KP_Multiply	U+002A	text
+blk	LALT	56	64	LALT	shift	0	1	Alt_L		modifier/lock
+blk	SPCE	57	65	SPCE	shift	0	2	VoidSymbol		VoidSymbol
+blk	CAPS	58	66	CAPS	shift	0	1	Caps_Lock		modifier/lock
+blk	FK01	59	67	FK01	shift	0	2	F1		function
+blk	FK02	60	68	FK02	shift	0	2	F2		function
+blk	FK03	61	69	FK03	shift	0	2	F3		function
+blk	FK04	62	70	FK04	shift	0	2	F4		function
+blk	FK05	63	71	FK05	shift	0	2	F5		function
+blk	FK06	64	72	FK06	shift	0	2	F6		function
+blk	FK07	65	73	FK07	shift	0	2	F7		function
+blk	FK08	66	74	FK08	shift	0	2	F8		function
+blk	FK09	67	75	FK09	shift	0	2	F9		function
+blk	FK10	68	76	FK10	shift	0	2	F10		function
+blk	NMLK	69	77	NMLK	shift	0	1	Num_Lock		modifier/lock
+blk	SCLK	70	78	SCLK	shift	0	1	Scroll_Lock		action
+blk	KP7	71	79	KP7	shift	0	1	KP_Home		navigation/edit
+blk	KP8	72	80	KP8	shift	0	1	KP_Up		navigation/edit
+blk	KP9	73	81	KP9	shift	0	1	KP_Prior		navigation/edit
+blk	KPSU	74	82	KPSU	shift	0	2	KP_Subtract	U+002D	text
+blk	KP4	75	83	KP4	shift	0	1	KP_Left		navigation/edit
+blk	KP5	76	84	KP5	shift	0	1	KP_Begin		navigation/edit
+blk	KP6	77	85	KP6	shift	0	1	KP_Right		navigation/edit
+blk	KPAD	78	86	KPAD	shift	0	2	KP_Add	U+002B	text
+blk	KP1	79	87	KP1	shift	0	1	KP_End		navigation/edit
+blk	KP2	80	88	KP2	shift	0	1	KP_Down		navigation/edit
+blk	KP3	81	89	KP3	shift	0	1	KP_Next		navigation/edit
+blk	KP0	82	90	KP0	shift	0	1	KP_Insert		navigation/edit
+blk	KPDL	83	91	KPDL	shift	0	1	KP_Delete		navigation/edit
+blk	LSGT	86	94	LSGT	shift	0	2	greater	U+003E	text
+blk	FK11	87	95	FK11	shift	0	2	F11		function
+blk	FK12	88	96	FK12	shift	0	2	F12		function
+blk	KPEN	96	104	KPEN	shift	0	1	KP_Enter	U+000D	control
+blk	RCTL	97	105	RCTL	shift	0	1	Control_R		modifier/lock
+blk	KPDV	98	106	KPDV	shift	0	2	KP_Divide	U+002F	text
+blk	PRSC	99	107	PRSC	shift	0	1	Print		action
+blk	RALT	100	108	RALT	shift	0	1	ISO_Level3_Shift		modifier/lock
+blk	HOME	102	110	HOME	shift	0	1	Home		navigation/edit
+blk	UP	103	111	UP	shift	0	1	Up		navigation/edit
+blk	PGUP	104	112	PGUP	shift	0	1	Prior		navigation/edit
+blk	LEFT	105	113	LEFT	shift	0	1	Left		navigation/edit
+blk	RGHT	106	114	RGHT	shift	0	1	Right		navigation/edit
+blk	END	107	115	END	shift	0	1	End		navigation/edit
+blk	DOWN	108	116	DOWN	shift	0	1	Down		navigation/edit
+blk	PGDN	109	117	PGDN	shift	0	1	Next		navigation/edit
+blk	INS	110	118	INS	shift	0	1	Insert		navigation/edit
+blk	DELE	111	119	DELE	shift	0	1	Delete	U+007F	control
+blk	PAUS	119	127	PAUS	shift	0	1	Pause		action
+blk	LWIN	125	133	LWIN	shift	0	1	Super_L		modifier/lock
+blk	RWIN	126	134	RWIN	shift	0	1	Super_R		modifier/lock
+blk	MENU	127	135	COMP	shift	0	1	Menu		action
+blk	MUTE	113	121	MUTE	shift	0	1	XF86AudioMute		action
+blk	VOL-	114	122	VOL-	shift	0	1	XF86AudioLowerVolume		action
+blk	VOL+	115	123	VOL+	shift	0	1	XF86AudioRaiseVolume		action
+blk	ESC	1	9	ESC	altgr	0	1	Escape	U+001B	control
+blk	AE01	2	10	AE01	altgr	0	3	U116D1	U+116D1	text
+blk	AE02	3	11	AE02	altgr	0	3	U116D2	U+116D2	text
+blk	AE03	4	12	AE03	altgr	0	3	U116D3	U+116D3	text
+blk	AE04	5	13	AE04	altgr	0	3	U116D4	U+116D4	text
+blk	AE05	6	14	AE05	altgr	0	3	U116D5	U+116D5	text
+blk	AE06	7	15	AE06	altgr	0	3	U116D6	U+116D6	text
+blk	AE07	8	16	AE07	altgr	0	3	U116D7	U+116D7	text
+blk	AE08	9	17	AE08	altgr	0	3	U116D8	U+116D8	text
+blk	AE09	10	18	AE09	altgr	0	3	U116D9	U+116D9	text
+blk	AE10	11	19	AE10	altgr	0	3	U116D0	U+116D0	text
+blk	AE11	12	20	AE11	altgr	0	1	U2212	U+2212	text
+blk	AE12	13	21	AE12	altgr	0	1	equal	U+003D	text
+blk	BKSP	14	22	BKSP	altgr	0	1	BackSpace	U+0008	control
+blk	TAB	15	23	TAB	altgr	0	1	Tab	U+0009	control
+blk	AD01	16	24	AD01	altgr	0	1	U1006	U+1006	text
+blk	AD02	17	25	AD02	altgr	0	1	U1010	U+1010	text
+blk	AD03	18	26	AD03	altgr	0	1	U1014	U+1014	text
+blk	AD04	19	27	AD04	altgr	0	1	U1019	U+1019	text
+blk	AD05	20	28	AD05	altgr	0	1	U1021	U+1021	text
+blk	AD06	21	29	AD06	altgr	0	1	U1015	U+1015	text
+blk	AD07	22	30	AD07	altgr	0	1	U1000	U+1000	text
+blk	AD08	23	31	AD08	altgr	0	1	U1004	U+1004	text
+blk	AD09	24	32	AD09	altgr	0	1	U101E	U+101E	text
+blk	AD10	25	33	AD10	altgr	0	1	U1005	U+1005	text
+blk	AD11	26	34	AD11	altgr	0	1	U101F	U+101F	text
+blk	AD12	27	35	AD12	altgr	0	1	U1029	U+1029	text
+blk	RTRN	28	36	RTRN	altgr	0	1	Return	U+000D	control
+blk	LCTL	29	37	LCTL	altgr	0	1	Control_L		modifier/lock
+blk	AC01	30	38	AC01	altgr	0	1	U1031	U+1031	text
+blk	AC02	31	39	AC02	altgr	0	1	U103B	U+103B	text
+blk	AC03	32	40	AC03	altgr	0	1	U102D	U+102D	text
+blk	AC04	33	41	AC04	altgr	0	1	U103A	U+103A	text
+blk	AC05	34	42	AC05	altgr	0	1	U102B	U+102B	text
+blk	AC06	35	43	AC06	altgr	0	1	U1037	U+1037	text
+blk	AC07	36	44	AC07	altgr	0	1	U103C	U+103C	text
+blk	AC08	37	45	AC08	altgr	0	1	U102F	U+102F	text
+blk	AC09	38	46	AC09	altgr	0	1	U1030	U+1030	text
+blk	AC10	39	47	AC10	altgr	0	1	U1038	U+1038	text
+blk	AC11	40	48	AC11	altgr	0	1	apostrophe	U+0027	text
+blk	TLDE	41	49	TLDE	altgr	0	1	U1050	U+1050	text
+blk	LFSH	42	50	LFSH	altgr	0	1	Shift_L		modifier/lock
+blk	BKSL	43	51	BKSL	altgr	0	1	U104F	U+104F	text
+blk	AB01	44	52	AB01	altgr	0	1	U1016	U+1016	text
+blk	AB02	45	53	AB02	altgr	0	1	U1011	U+1011	text
+blk	AB03	46	54	AB03	altgr	0	1	U1001	U+1001	text
+blk	AB04	47	55	AB04	altgr	0	1	U101C	U+101C	text
+blk	AB05	48	56	AB05	altgr	0	1	U1018	U+1018	text
+blk	AB06	49	57	AB06	altgr	0	1	U100A	U+100A	text
+blk	AB07	50	58	AB07	altgr	0	1	U102C	U+102C	text
+blk	AB08	51	59	AB08	altgr	0	1	UAA7B	U+AA7B	text
+blk	AB09	52	60	AB09	altgr	0	1	U108F	U+108F	text
+blk	AB10	53	61	AB10	altgr	0	1	VoidSymbol		VoidSymbol
+blk	RTSH	54	62	RTSH	altgr	0	1	Shift_R		modifier/lock
+blk	KPMU	55	63	KPMU	altgr	0	3	KP_Multiply	U+002A	text
+blk	LALT	56	64	LALT	altgr	0	1	Alt_L		modifier/lock
+blk	SPCE	57	65	SPCE	altgr	0	1	space	U+0020	text
+blk	CAPS	58	66	CAPS	altgr	0	1	Caps_Lock		modifier/lock
+blk	FK01	59	67	FK01	altgr	0	3	F1		function
+blk	FK02	60	68	FK02	altgr	0	3	F2		function
+blk	FK03	61	69	FK03	altgr	0	3	F3		function
+blk	FK04	62	70	FK04	altgr	0	3	F4		function
+blk	FK05	63	71	FK05	altgr	0	3	F5		function
+blk	FK06	64	72	FK06	altgr	0	3	F6		function
+blk	FK07	65	73	FK07	altgr	0	3	F7		function
+blk	FK08	66	74	FK08	altgr	0	3	F8		function
+blk	FK09	67	75	FK09	altgr	0	3	F9		function
+blk	FK10	68	76	FK10	altgr	0	3	F10		function
+blk	NMLK	69	77	NMLK	altgr	0	1	Num_Lock		modifier/lock
+blk	SCLK	70	78	SCLK	altgr	0	1	Scroll_Lock		action
+blk	KP7	71	79	KP7	altgr	0	1	KP_Home		navigation/edit
+blk	KP8	72	80	KP8	altgr	0	1	KP_Up		navigation/edit
+blk	KP9	73	81	KP9	altgr	0	1	KP_Prior		navigation/edit
+blk	KPSU	74	82	KPSU	altgr	0	3	KP_Subtract	U+002D	text
+blk	KP4	75	83	KP4	altgr	0	1	KP_Left		navigation/edit
+blk	KP5	76	84	KP5	altgr	0	1	KP_Begin		navigation/edit
+blk	KP6	77	85	KP6	altgr	0	1	KP_Right		navigation/edit
+blk	KPAD	78	86	KPAD	altgr	0	3	KP_Add	U+002B	text
+blk	KP1	79	87	KP1	altgr	0	1	KP_End		navigation/edit
+blk	KP2	80	88	KP2	altgr	0	1	KP_Down		navigation/edit
+blk	KP3	81	89	KP3	altgr	0	1	KP_Next		navigation/edit
+blk	KP0	82	90	KP0	altgr	0	1	KP_Insert		navigation/edit
+blk	KPDL	83	91	KPDL	altgr	0	1	KP_Delete		navigation/edit
+blk	LSGT	86	94	LSGT	altgr	0	3	bar	U+007C	text
+blk	FK11	87	95	FK11	altgr	0	3	F11		function
+blk	FK12	88	96	FK12	altgr	0	3	F12		function
+blk	KPEN	96	104	KPEN	altgr	0	1	KP_Enter	U+000D	control
+blk	RCTL	97	105	RCTL	altgr	0	1	Control_R		modifier/lock
+blk	KPDV	98	106	KPDV	altgr	0	3	KP_Divide	U+002F	text
+blk	PRSC	99	107	PRSC	altgr	0	1	Print		action
+blk	RALT	100	108	RALT	altgr	0	1	ISO_Level3_Shift		modifier/lock
+blk	HOME	102	110	HOME	altgr	0	1	Home		navigation/edit
+blk	UP	103	111	UP	altgr	0	1	Up		navigation/edit
+blk	PGUP	104	112	PGUP	altgr	0	1	Prior		navigation/edit
+blk	LEFT	105	113	LEFT	altgr	0	1	Left		navigation/edit
+blk	RGHT	106	114	RGHT	altgr	0	1	Right		navigation/edit
+blk	END	107	115	END	altgr	0	1	End		navigation/edit
+blk	DOWN	108	116	DOWN	altgr	0	1	Down		navigation/edit
+blk	PGDN	109	117	PGDN	altgr	0	1	Next		navigation/edit
+blk	INS	110	118	INS	altgr	0	1	Insert		navigation/edit
+blk	DELE	111	119	DELE	altgr	0	1	Delete	U+007F	control
+blk	PAUS	119	127	PAUS	altgr	0	1	Pause		action
+blk	LWIN	125	133	LWIN	altgr	0	1	Super_L		modifier/lock
+blk	RWIN	126	134	RWIN	altgr	0	1	Super_R		modifier/lock
+blk	MENU	127	135	COMP	altgr	0	1	Menu		action
+blk	MUTE	113	121	MUTE	altgr	0	1	XF86AudioMute		action
+blk	VOL-	114	122	VOL-	altgr	0	1	XF86AudioLowerVolume		action
+blk	VOL+	115	123	VOL+	altgr	0	1	XF86AudioRaiseVolume		action
+blk	ESC	1	9	ESC	shift+altgr	0	1	Escape	U+001B	control
+blk	AE01	2	10	AE01	shift+altgr	0	4	NoSymbol		NoSymbol
+blk	AE02	3	11	AE02	shift+altgr	0	4	NoSymbol		NoSymbol
+blk	AE03	4	12	AE03	shift+altgr	0	4	NoSymbol		NoSymbol
+blk	AE04	5	13	AE04	shift+altgr	0	4	NoSymbol		NoSymbol
+blk	AE05	6	14	AE05	shift+altgr	0	4	NoSymbol		NoSymbol
+blk	AE06	7	15	AE06	shift+altgr	0	4	NoSymbol		NoSymbol
+blk	AE07	8	16	AE07	shift+altgr	0	4	NoSymbol		NoSymbol
+blk	AE08	9	17	AE08	shift+altgr	0	4	NoSymbol		NoSymbol
+blk	AE09	10	18	AE09	shift+altgr	0	4	NoSymbol		NoSymbol
+blk	AE10	11	19	AE10	shift+altgr	0	4	NoSymbol		NoSymbol
+blk	AE11	12	20	AE11	shift+altgr	0	2	underscore	U+005F	text
+blk	AE12	13	21	AE12	shift+altgr	0	2	plus	U+002B	text
+blk	BKSP	14	22	BKSP	shift+altgr	0	2	BackSpace	U+0008	control
+blk	TAB	15	23	TAB	shift+altgr	0	2	ISO_Left_Tab		action
+blk	AD01	16	24	AD01	shift+altgr	0	2	U1008	U+1008	text
+blk	AD02	17	25	AD02	shift+altgr	0	2	U101D	U+101D	text
+blk	AD03	18	26	AD03	shift+altgr	0	2	U1023	U+1023	text
+blk	AD04	19	27	AD04	shift+altgr	0	2	VoidSymbol		VoidSymbol
+blk	AD05	20	28	AD05	shift+altgr	0	2	U1024	U+1024	text
+blk	AD06	21	29	AD06	shift+altgr	0	2	U104C	U+104C	text
+blk	AD07	22	30	AD07	shift+altgr	0	2	U1025	U+1025	text
+blk	AD08	23	31	AD08	shift+altgr	0	2	U104D	U+104D	text
+blk	AD09	24	32	AD09	shift+altgr	0	2	U103F	U+103F	text
+blk	AD10	25	33	AD10	shift+altgr	0	2	U100F	U+100F	text
+blk	AD11	26	34	AD11	shift+altgr	0	2	U1027	U+1027	text
+blk	AD12	27	35	AD12	shift+altgr	0	2	U102A	U+102A	text
+blk	RTRN	28	36	RTRN	shift+altgr	0	1	Return	U+000D	control
+blk	LCTL	29	37	LCTL	shift+altgr	0	1	Control_L		modifier/lock
+blk	AC01	30	38	AC01	shift+altgr	0	2	U1017	U+1017	text
+blk	AC02	31	39	AC02	shift+altgr	0	2	U103E	U+103E	text
+blk	AC03	32	40	AC03	shift+altgr	0	2	U102E	U+102E	text
+blk	AC04	33	41	AC04	shift+altgr	0	2	U1039	U+1039	text
+blk	AC05	34	42	AC05	shift+altgr	0	2	U103D	U+103D	text
+blk	AC06	35	43	AC06	shift+altgr	0	2	U1036	U+1036	text
+blk	AC07	36	44	AC07	shift+altgr	0	2	U1032	U+1032	text
+blk	AC08	37	45	AC08	shift+altgr	0	2	U1012	U+1012	text
+blk	AC09	38	46	AC09	shift+altgr	0	2	U1013	U+1013	text
+blk	AC10	39	47	AC10	shift+altgr	0	2	U1002	U+1002	text
+blk	AC11	40	48	AC11	shift+altgr	0	2	quotedbl	U+0022	text
+blk	TLDE	41	49	TLDE	shift+altgr	0	2	U100E	U+100E	text
+blk	LFSH	42	50	LFSH	shift+altgr	0	1	Shift_L		modifier/lock
+blk	BKSL	43	51	BKSL	shift+altgr	0	2	U1051	U+1051	text
+blk	AB01	44	52	AB01	shift+altgr	0	2	U1007	U+1007	text
+blk	AB02	45	53	AB02	shift+altgr	0	2	U100C	U+100C	text
+blk	AB03	46	54	AB03	shift+altgr	0	2	U1003	U+1003	text
+blk	AB04	47	55	AB04	shift+altgr	0	2	U1020	U+1020	text
+blk	AB05	48	56	AB05	shift+altgr	0	2	U101A	U+101A	text
+blk	AB06	49	57	AB06	shift+altgr	0	2	U1009	U+1009	text
+blk	AB07	50	58	AB07	shift+altgr	0	2	U1026	U+1026	text
+blk	AB08	51	59	AB08	shift+altgr	0	2	U104A	U+104A	text
+blk	AB09	52	60	AB09	shift+altgr	0	2	U104B	U+104B	text
+blk	AB10	53	61	AB10	shift+altgr	0	2	VoidSymbol		VoidSymbol
+blk	RTSH	54	62	RTSH	shift+altgr	0	1	Shift_R		modifier/lock
+blk	KPMU	55	63	KPMU	shift+altgr	0	4	KP_Multiply	U+002A	text
+blk	LALT	56	64	LALT	shift+altgr	0	1	Alt_L		modifier/lock
+blk	SPCE	57	65	SPCE	shift+altgr	0	2	VoidSymbol		VoidSymbol
+blk	CAPS	58	66	CAPS	shift+altgr	0	1	Caps_Lock		modifier/lock
+blk	FK01	59	67	FK01	shift+altgr	0	4	F1		function
+blk	FK02	60	68	FK02	shift+altgr	0	4	F2		function
+blk	FK03	61	69	FK03	shift+altgr	0	4	F3		function
+blk	FK04	62	70	FK04	shift+altgr	0	4	F4		function
+blk	FK05	63	71	FK05	shift+altgr	0	4	F5		function
+blk	FK06	64	72	FK06	shift+altgr	0	4	F6		function
+blk	FK07	65	73	FK07	shift+altgr	0	4	F7		function
+blk	FK08	66	74	FK08	shift+altgr	0	4	F8		function
+blk	FK09	67	75	FK09	shift+altgr	0	4	F9		function
+blk	FK10	68	76	FK10	shift+altgr	0	4	F10		function
+blk	NMLK	69	77	NMLK	shift+altgr	0	1	Num_Lock		modifier/lock
+blk	SCLK	70	78	SCLK	shift+altgr	0	1	Scroll_Lock		action
+blk	KP7	71	79	KP7	shift+altgr	0	1	KP_Home		navigation/edit
+blk	KP8	72	80	KP8	shift+altgr	0	1	KP_Up		navigation/edit
+blk	KP9	73	81	KP9	shift+altgr	0	1	KP_Prior		navigation/edit
+blk	KPSU	74	82	KPSU	shift+altgr	0	4	KP_Subtract	U+002D	text
+blk	KP4	75	83	KP4	shift+altgr	0	1	KP_Left		navigation/edit
+blk	KP5	76	84	KP5	shift+altgr	0	1	KP_Begin		navigation/edit
+blk	KP6	77	85	KP6	shift+altgr	0	1	KP_Right		navigation/edit
+blk	KPAD	78	86	KPAD	shift+altgr	0	4	KP_Add	U+002B	text
+blk	KP1	79	87	KP1	shift+altgr	0	1	KP_End		navigation/edit
+blk	KP2	80	88	KP2	shift+altgr	0	1	KP_Down		navigation/edit
+blk	KP3	81	89	KP3	shift+altgr	0	1	KP_Next		navigation/edit
+blk	KP0	82	90	KP0	shift+altgr	0	1	KP_Insert		navigation/edit
+blk	KPDL	83	91	KPDL	shift+altgr	0	1	KP_Delete		navigation/edit
+blk	LSGT	86	94	LSGT	shift+altgr	0	4	brokenbar	U+00A6	text
+blk	FK11	87	95	FK11	shift+altgr	0	4	F11		function
+blk	FK12	88	96	FK12	shift+altgr	0	4	F12		function
+blk	KPEN	96	104	KPEN	shift+altgr	0	1	KP_Enter	U+000D	control
+blk	RCTL	97	105	RCTL	shift+altgr	0	1	Control_R		modifier/lock
+blk	KPDV	98	106	KPDV	shift+altgr	0	4	KP_Divide	U+002F	text
+blk	PRSC	99	107	PRSC	shift+altgr	0	1	Print		action
+blk	RALT	100	108	RALT	shift+altgr	0	1	ISO_Level3_Shift		modifier/lock
+blk	HOME	102	110	HOME	shift+altgr	0	1	Home		navigation/edit
+blk	UP	103	111	UP	shift+altgr	0	1	Up		navigation/edit
+blk	PGUP	104	112	PGUP	shift+altgr	0	1	Prior		navigation/edit
+blk	LEFT	105	113	LEFT	shift+altgr	0	1	Left		navigation/edit
+blk	RGHT	106	114	RGHT	shift+altgr	0	1	Right		navigation/edit
+blk	END	107	115	END	shift+altgr	0	1	End		navigation/edit
+blk	DOWN	108	116	DOWN	shift+altgr	0	1	Down		navigation/edit
+blk	PGDN	109	117	PGDN	shift+altgr	0	1	Next		navigation/edit
+blk	INS	110	118	INS	shift+altgr	0	1	Insert		navigation/edit
+blk	DELE	111	119	DELE	shift+altgr	0	1	Delete	U+007F	control
+blk	PAUS	119	127	PAUS	shift+altgr	0	1	Pause		action
+blk	LWIN	125	133	LWIN	shift+altgr	0	1	Super_L		modifier/lock
+blk	RWIN	126	134	RWIN	shift+altgr	0	1	Super_R		modifier/lock
+blk	MENU	127	135	COMP	shift+altgr	0	1	Menu		action
+blk	MUTE	113	121	MUTE	shift+altgr	0	1	XF86AudioMute		action
+blk	VOL-	114	122	VOL-	shift+altgr	0	1	XF86AudioLowerVolume		action
+blk	VOL+	115	123	VOL+	shift+altgr	0	1	XF86AudioRaiseVolume		action
+blk	ESC	1	9	ESC	normal	1	1	Escape	U+001B	control
+blk	AE01	2	10	AE01	normal	1	1	U1041	U+1041	text
+blk	AE02	3	11	AE02	normal	1	1	U1042	U+1042	text
+blk	AE03	4	12	AE03	normal	1	1	U1043	U+1043	text
+blk	AE04	5	13	AE04	normal	1	1	U1044	U+1044	text
+blk	AE05	6	14	AE05	normal	1	1	U1045	U+1045	text
+blk	AE06	7	15	AE06	normal	1	1	U1046	U+1046	text
+blk	AE07	8	16	AE07	normal	1	1	U1047	U+1047	text
+blk	AE08	9	17	AE08	normal	1	1	U1048	U+1048	text
+blk	AE09	10	18	AE09	normal	1	1	U1049	U+1049	text
+blk	AE10	11	19	AE10	normal	1	1	U1040	U+1040	text
+blk	AE11	12	20	AE11	normal	1	1	U2212	U+2212	text
+blk	AE12	13	21	AE12	normal	1	1	equal	U+003D	text
+blk	BKSP	14	22	BKSP	normal	1	1	BackSpace	U+0008	control
+blk	TAB	15	23	TAB	normal	1	1	Tab	U+0009	control
+blk	AD01	16	24	AD01	normal	1	1	U1006	U+1006	text
+blk	AD02	17	25	AD02	normal	1	1	U1010	U+1010	text
+blk	AD03	18	26	AD03	normal	1	1	U1014	U+1014	text
+blk	AD04	19	27	AD04	normal	1	1	U1019	U+1019	text
+blk	AD05	20	28	AD05	normal	1	1	U1021	U+1021	text
+blk	AD06	21	29	AD06	normal	1	1	U1015	U+1015	text
+blk	AD07	22	30	AD07	normal	1	1	U1000	U+1000	text
+blk	AD08	23	31	AD08	normal	1	1	U1004	U+1004	text
+blk	AD09	24	32	AD09	normal	1	1	U101E	U+101E	text
+blk	AD10	25	33	AD10	normal	1	1	U1005	U+1005	text
+blk	AD11	26	34	AD11	normal	1	1	U101F	U+101F	text
+blk	AD12	27	35	AD12	normal	1	1	U1029	U+1029	text
+blk	RTRN	28	36	RTRN	normal	1	1	Return	U+000D	control
+blk	LCTL	29	37	LCTL	normal	1	1	Control_L		modifier/lock
+blk	AC01	30	38	AC01	normal	1	1	U1031	U+1031	text
+blk	AC02	31	39	AC02	normal	1	1	U103B	U+103B	text
+blk	AC03	32	40	AC03	normal	1	1	U102D	U+102D	text
+blk	AC04	33	41	AC04	normal	1	1	U103A	U+103A	text
+blk	AC05	34	42	AC05	normal	1	1	U102B	U+102B	text
+blk	AC06	35	43	AC06	normal	1	1	U1037	U+1037	text
+blk	AC07	36	44	AC07	normal	1	1	U103C	U+103C	text
+blk	AC08	37	45	AC08	normal	1	1	U102F	U+102F	text
+blk	AC09	38	46	AC09	normal	1	1	U1030	U+1030	text
+blk	AC10	39	47	AC10	normal	1	1	U1038	U+1038	text
+blk	AC11	40	48	AC11	normal	1	1	apostrophe	U+0027	text
+blk	TLDE	41	49	TLDE	normal	1	1	U1050	U+1050	text
+blk	LFSH	42	50	LFSH	normal	1	1	Shift_L		modifier/lock
+blk	BKSL	43	51	BKSL	normal	1	1	U104F	U+104F	text
+blk	AB01	44	52	AB01	normal	1	1	U1016	U+1016	text
+blk	AB02	45	53	AB02	normal	1	1	U1011	U+1011	text
+blk	AB03	46	54	AB03	normal	1	1	U1001	U+1001	text
+blk	AB04	47	55	AB04	normal	1	1	U101C	U+101C	text
+blk	AB05	48	56	AB05	normal	1	1	U1018	U+1018	text
+blk	AB06	49	57	AB06	normal	1	1	U100A	U+100A	text
+blk	AB07	50	58	AB07	normal	1	1	U102C	U+102C	text
+blk	AB08	51	59	AB08	normal	1	1	UAA7B	U+AA7B	text
+blk	AB09	52	60	AB09	normal	1	1	U108F	U+108F	text
+blk	AB10	53	61	AB10	normal	1	1	VoidSymbol		VoidSymbol
+blk	RTSH	54	62	RTSH	normal	1	1	Shift_R		modifier/lock
+blk	KPMU	55	63	KPMU	normal	1	1	KP_Multiply	U+002A	text
+blk	LALT	56	64	LALT	normal	1	1	Alt_L		modifier/lock
+blk	SPCE	57	65	SPCE	normal	1	1	space	U+0020	text
+blk	CAPS	58	66	CAPS	normal	1	1	Caps_Lock		modifier/lock
+blk	FK01	59	67	FK01	normal	1	1	F1		function
+blk	FK02	60	68	FK02	normal	1	1	F2		function
+blk	FK03	61	69	FK03	normal	1	1	F3		function
+blk	FK04	62	70	FK04	normal	1	1	F4		function
+blk	FK05	63	71	FK05	normal	1	1	F5		function
+blk	FK06	64	72	FK06	normal	1	1	F6		function
+blk	FK07	65	73	FK07	normal	1	1	F7		function
+blk	FK08	66	74	FK08	normal	1	1	F8		function
+blk	FK09	67	75	FK09	normal	1	1	F9		function
+blk	FK10	68	76	FK10	normal	1	1	F10		function
+blk	NMLK	69	77	NMLK	normal	1	1	Num_Lock		modifier/lock
+blk	SCLK	70	78	SCLK	normal	1	1	Scroll_Lock		action
+blk	KP7	71	79	KP7	normal	1	2	KP_7	U+0037	text
+blk	KP8	72	80	KP8	normal	1	2	KP_8	U+0038	text
+blk	KP9	73	81	KP9	normal	1	2	KP_9	U+0039	text
+blk	KPSU	74	82	KPSU	normal	1	1	KP_Subtract	U+002D	text
+blk	KP4	75	83	KP4	normal	1	2	KP_4	U+0034	text
+blk	KP5	76	84	KP5	normal	1	2	KP_5	U+0035	text
+blk	KP6	77	85	KP6	normal	1	2	KP_6	U+0036	text
+blk	KPAD	78	86	KPAD	normal	1	1	KP_Add	U+002B	text
+blk	KP1	79	87	KP1	normal	1	2	KP_1	U+0031	text
+blk	KP2	80	88	KP2	normal	1	2	KP_2	U+0032	text
+blk	KP3	81	89	KP3	normal	1	2	KP_3	U+0033	text
+blk	KP0	82	90	KP0	normal	1	2	KP_0	U+0030	text
+blk	KPDL	83	91	KPDL	normal	1	2	KP_Decimal	U+002E	text
+blk	LSGT	86	94	LSGT	normal	1	1	less	U+003C	text
+blk	FK11	87	95	FK11	normal	1	1	F11		function
+blk	FK12	88	96	FK12	normal	1	1	F12		function
+blk	KPEN	96	104	KPEN	normal	1	1	KP_Enter	U+000D	control
+blk	RCTL	97	105	RCTL	normal	1	1	Control_R		modifier/lock
+blk	KPDV	98	106	KPDV	normal	1	1	KP_Divide	U+002F	text
+blk	PRSC	99	107	PRSC	normal	1	1	Print		action
+blk	RALT	100	108	RALT	normal	1	1	ISO_Level3_Shift		modifier/lock
+blk	HOME	102	110	HOME	normal	1	1	Home		navigation/edit
+blk	UP	103	111	UP	normal	1	1	Up		navigation/edit
+blk	PGUP	104	112	PGUP	normal	1	1	Prior		navigation/edit
+blk	LEFT	105	113	LEFT	normal	1	1	Left		navigation/edit
+blk	RGHT	106	114	RGHT	normal	1	1	Right		navigation/edit
+blk	END	107	115	END	normal	1	1	End		navigation/edit
+blk	DOWN	108	116	DOWN	normal	1	1	Down		navigation/edit
+blk	PGDN	109	117	PGDN	normal	1	1	Next		navigation/edit
+blk	INS	110	118	INS	normal	1	1	Insert		navigation/edit
+blk	DELE	111	119	DELE	normal	1	1	Delete	U+007F	control
+blk	PAUS	119	127	PAUS	normal	1	1	Pause		action
+blk	LWIN	125	133	LWIN	normal	1	1	Super_L		modifier/lock
+blk	RWIN	126	134	RWIN	normal	1	1	Super_R		modifier/lock
+blk	MENU	127	135	COMP	normal	1	1	Menu		action
+blk	MUTE	113	121	MUTE	normal	1	1	XF86AudioMute		action
+blk	VOL-	114	122	VOL-	normal	1	1	XF86AudioLowerVolume		action
+blk	VOL+	115	123	VOL+	normal	1	1	XF86AudioRaiseVolume		action
+blk	ESC	1	9	ESC	shift	1	1	Escape	U+001B	control
+blk	AE01	2	10	AE01	shift	1	2	U100D	U+100D	text
+blk	AE02	3	11	AE02	shift	1	2	U1052	U+1052	text
+blk	AE03	4	12	AE03	shift	1	2	U100B	U+100B	text
+blk	AE04	5	13	AE04	shift	1	2	U1053	U+1053	text
+blk	AE05	6	14	AE05	shift	1	2	U1054	U+1054	text
+blk	AE06	7	15	AE06	shift	1	2	U1055	U+1055	text
+blk	AE07	8	16	AE07	shift	1	2	U101B	U+101B	text
+blk	AE08	9	17	AE08	shift	1	2	asterisk	U+002A	text
+blk	AE09	10	18	AE09	shift	1	2	parenleft	U+0028	text
+blk	AE10	11	19	AE10	shift	1	2	parenright	U+0029	text
+blk	AE11	12	20	AE11	shift	1	2	underscore	U+005F	text
+blk	AE12	13	21	AE12	shift	1	2	plus	U+002B	text
+blk	BKSP	14	22	BKSP	shift	1	2	BackSpace	U+0008	control
+blk	TAB	15	23	TAB	shift	1	2	ISO_Left_Tab		action
+blk	AD01	16	24	AD01	shift	1	2	U1008	U+1008	text
+blk	AD02	17	25	AD02	shift	1	2	U101D	U+101D	text
+blk	AD03	18	26	AD03	shift	1	2	U1023	U+1023	text
+blk	AD04	19	27	AD04	shift	1	2	VoidSymbol		VoidSymbol
+blk	AD05	20	28	AD05	shift	1	2	U1024	U+1024	text
+blk	AD06	21	29	AD06	shift	1	2	U104C	U+104C	text
+blk	AD07	22	30	AD07	shift	1	2	U1025	U+1025	text
+blk	AD08	23	31	AD08	shift	1	2	U104D	U+104D	text
+blk	AD09	24	32	AD09	shift	1	2	U103F	U+103F	text
+blk	AD10	25	33	AD10	shift	1	2	U100F	U+100F	text
+blk	AD11	26	34	AD11	shift	1	2	U1027	U+1027	text
+blk	AD12	27	35	AD12	shift	1	2	U102A	U+102A	text
+blk	RTRN	28	36	RTRN	shift	1	1	Return	U+000D	control
+blk	LCTL	29	37	LCTL	shift	1	1	Control_L		modifier/lock
+blk	AC01	30	38	AC01	shift	1	2	U1017	U+1017	text
+blk	AC02	31	39	AC02	shift	1	2	U103E	U+103E	text
+blk	AC03	32	40	AC03	shift	1	2	U102E	U+102E	text
+blk	AC04	33	41	AC04	shift	1	2	U1039	U+1039	text
+blk	AC05	34	42	AC05	shift	1	2	U103D	U+103D	text
+blk	AC06	35	43	AC06	shift	1	2	U1036	U+1036	text
+blk	AC07	36	44	AC07	shift	1	2	U1032	U+1032	text
+blk	AC08	37	45	AC08	shift	1	2	U1012	U+1012	text
+blk	AC09	38	46	AC09	shift	1	2	U1013	U+1013	text
+blk	AC10	39	47	AC10	shift	1	2	U1002	U+1002	text
+blk	AC11	40	48	AC11	shift	1	2	quotedbl	U+0022	text
+blk	TLDE	41	49	TLDE	shift	1	2	U100E	U+100E	text
+blk	LFSH	42	50	LFSH	shift	1	1	Shift_L		modifier/lock
+blk	BKSL	43	51	BKSL	shift	1	2	U1051	U+1051	text
+blk	AB01	44	52	AB01	shift	1	2	U1007	U+1007	text
+blk	AB02	45	53	AB02	shift	1	2	U100C	U+100C	text
+blk	AB03	46	54	AB03	shift	1	2	U1003	U+1003	text
+blk	AB04	47	55	AB04	shift	1	2	U1020	U+1020	text
+blk	AB05	48	56	AB05	shift	1	2	U101A	U+101A	text
+blk	AB06	49	57	AB06	shift	1	2	U1009	U+1009	text
+blk	AB07	50	58	AB07	shift	1	2	U1026	U+1026	text
+blk	AB08	51	59	AB08	shift	1	2	U104A	U+104A	text
+blk	AB09	52	60	AB09	shift	1	2	U104B	U+104B	text
+blk	AB10	53	61	AB10	shift	1	2	VoidSymbol		VoidSymbol
+blk	RTSH	54	62	RTSH	shift	1	1	Shift_R		modifier/lock
+blk	KPMU	55	63	KPMU	shift	1	2	KP_Multiply	U+002A	text
+blk	LALT	56	64	LALT	shift	1	1	Alt_L		modifier/lock
+blk	SPCE	57	65	SPCE	shift	1	2	VoidSymbol		VoidSymbol
+blk	CAPS	58	66	CAPS	shift	1	1	Caps_Lock		modifier/lock
+blk	FK01	59	67	FK01	shift	1	2	F1		function
+blk	FK02	60	68	FK02	shift	1	2	F2		function
+blk	FK03	61	69	FK03	shift	1	2	F3		function
+blk	FK04	62	70	FK04	shift	1	2	F4		function
+blk	FK05	63	71	FK05	shift	1	2	F5		function
+blk	FK06	64	72	FK06	shift	1	2	F6		function
+blk	FK07	65	73	FK07	shift	1	2	F7		function
+blk	FK08	66	74	FK08	shift	1	2	F8		function
+blk	FK09	67	75	FK09	shift	1	2	F9		function
+blk	FK10	68	76	FK10	shift	1	2	F10		function
+blk	NMLK	69	77	NMLK	shift	1	1	Num_Lock		modifier/lock
+blk	SCLK	70	78	SCLK	shift	1	1	Scroll_Lock		action
+blk	KP7	71	79	KP7	shift	1	1	KP_Home		navigation/edit
+blk	KP8	72	80	KP8	shift	1	1	KP_Up		navigation/edit
+blk	KP9	73	81	KP9	shift	1	1	KP_Prior		navigation/edit
+blk	KPSU	74	82	KPSU	shift	1	2	KP_Subtract	U+002D	text
+blk	KP4	75	83	KP4	shift	1	1	KP_Left		navigation/edit
+blk	KP5	76	84	KP5	shift	1	1	KP_Begin		navigation/edit
+blk	KP6	77	85	KP6	shift	1	1	KP_Right		navigation/edit
+blk	KPAD	78	86	KPAD	shift	1	2	KP_Add	U+002B	text
+blk	KP1	79	87	KP1	shift	1	1	KP_End		navigation/edit
+blk	KP2	80	88	KP2	shift	1	1	KP_Down		navigation/edit
+blk	KP3	81	89	KP3	shift	1	1	KP_Next		navigation/edit
+blk	KP0	82	90	KP0	shift	1	1	KP_Insert		navigation/edit
+blk	KPDL	83	91	KPDL	shift	1	1	KP_Delete		navigation/edit
+blk	LSGT	86	94	LSGT	shift	1	2	greater	U+003E	text
+blk	FK11	87	95	FK11	shift	1	2	F11		function
+blk	FK12	88	96	FK12	shift	1	2	F12		function
+blk	KPEN	96	104	KPEN	shift	1	1	KP_Enter	U+000D	control
+blk	RCTL	97	105	RCTL	shift	1	1	Control_R		modifier/lock
+blk	KPDV	98	106	KPDV	shift	1	2	KP_Divide	U+002F	text
+blk	PRSC	99	107	PRSC	shift	1	1	Print		action
+blk	RALT	100	108	RALT	shift	1	1	ISO_Level3_Shift		modifier/lock
+blk	HOME	102	110	HOME	shift	1	1	Home		navigation/edit
+blk	UP	103	111	UP	shift	1	1	Up		navigation/edit
+blk	PGUP	104	112	PGUP	shift	1	1	Prior		navigation/edit
+blk	LEFT	105	113	LEFT	shift	1	1	Left		navigation/edit
+blk	RGHT	106	114	RGHT	shift	1	1	Right		navigation/edit
+blk	END	107	115	END	shift	1	1	End		navigation/edit
+blk	DOWN	108	116	DOWN	shift	1	1	Down		navigation/edit
+blk	PGDN	109	117	PGDN	shift	1	1	Next		navigation/edit
+blk	INS	110	118	INS	shift	1	1	Insert		navigation/edit
+blk	DELE	111	119	DELE	shift	1	1	Delete	U+007F	control
+blk	PAUS	119	127	PAUS	shift	1	1	Pause		action
+blk	LWIN	125	133	LWIN	shift	1	1	Super_L		modifier/lock
+blk	RWIN	126	134	RWIN	shift	1	1	Super_R		modifier/lock
+blk	MENU	127	135	COMP	shift	1	1	Menu		action
+blk	MUTE	113	121	MUTE	shift	1	1	XF86AudioMute		action
+blk	VOL-	114	122	VOL-	shift	1	1	XF86AudioLowerVolume		action
+blk	VOL+	115	123	VOL+	shift	1	1	XF86AudioRaiseVolume		action
+blk	ESC	1	9	ESC	altgr	1	1	Escape	U+001B	control
+blk	AE01	2	10	AE01	altgr	1	3	U116D1	U+116D1	text
+blk	AE02	3	11	AE02	altgr	1	3	U116D2	U+116D2	text
+blk	AE03	4	12	AE03	altgr	1	3	U116D3	U+116D3	text
+blk	AE04	5	13	AE04	altgr	1	3	U116D4	U+116D4	text
+blk	AE05	6	14	AE05	altgr	1	3	U116D5	U+116D5	text
+blk	AE06	7	15	AE06	altgr	1	3	U116D6	U+116D6	text
+blk	AE07	8	16	AE07	altgr	1	3	U116D7	U+116D7	text
+blk	AE08	9	17	AE08	altgr	1	3	U116D8	U+116D8	text
+blk	AE09	10	18	AE09	altgr	1	3	U116D9	U+116D9	text
+blk	AE10	11	19	AE10	altgr	1	3	U116D0	U+116D0	text
+blk	AE11	12	20	AE11	altgr	1	1	U2212	U+2212	text
+blk	AE12	13	21	AE12	altgr	1	1	equal	U+003D	text
+blk	BKSP	14	22	BKSP	altgr	1	1	BackSpace	U+0008	control
+blk	TAB	15	23	TAB	altgr	1	1	Tab	U+0009	control
+blk	AD01	16	24	AD01	altgr	1	1	U1006	U+1006	text
+blk	AD02	17	25	AD02	altgr	1	1	U1010	U+1010	text
+blk	AD03	18	26	AD03	altgr	1	1	U1014	U+1014	text
+blk	AD04	19	27	AD04	altgr	1	1	U1019	U+1019	text
+blk	AD05	20	28	AD05	altgr	1	1	U1021	U+1021	text
+blk	AD06	21	29	AD06	altgr	1	1	U1015	U+1015	text
+blk	AD07	22	30	AD07	altgr	1	1	U1000	U+1000	text
+blk	AD08	23	31	AD08	altgr	1	1	U1004	U+1004	text
+blk	AD09	24	32	AD09	altgr	1	1	U101E	U+101E	text
+blk	AD10	25	33	AD10	altgr	1	1	U1005	U+1005	text
+blk	AD11	26	34	AD11	altgr	1	1	U101F	U+101F	text
+blk	AD12	27	35	AD12	altgr	1	1	U1029	U+1029	text
+blk	RTRN	28	36	RTRN	altgr	1	1	Return	U+000D	control
+blk	LCTL	29	37	LCTL	altgr	1	1	Control_L		modifier/lock
+blk	AC01	30	38	AC01	altgr	1	1	U1031	U+1031	text
+blk	AC02	31	39	AC02	altgr	1	1	U103B	U+103B	text
+blk	AC03	32	40	AC03	altgr	1	1	U102D	U+102D	text
+blk	AC04	33	41	AC04	altgr	1	1	U103A	U+103A	text
+blk	AC05	34	42	AC05	altgr	1	1	U102B	U+102B	text
+blk	AC06	35	43	AC06	altgr	1	1	U1037	U+1037	text
+blk	AC07	36	44	AC07	altgr	1	1	U103C	U+103C	text
+blk	AC08	37	45	AC08	altgr	1	1	U102F	U+102F	text
+blk	AC09	38	46	AC09	altgr	1	1	U1030	U+1030	text
+blk	AC10	39	47	AC10	altgr	1	1	U1038	U+1038	text
+blk	AC11	40	48	AC11	altgr	1	1	apostrophe	U+0027	text
+blk	TLDE	41	49	TLDE	altgr	1	1	U1050	U+1050	text
+blk	LFSH	42	50	LFSH	altgr	1	1	Shift_L		modifier/lock
+blk	BKSL	43	51	BKSL	altgr	1	1	U104F	U+104F	text
+blk	AB01	44	52	AB01	altgr	1	1	U1016	U+1016	text
+blk	AB02	45	53	AB02	altgr	1	1	U1011	U+1011	text
+blk	AB03	46	54	AB03	altgr	1	1	U1001	U+1001	text
+blk	AB04	47	55	AB04	altgr	1	1	U101C	U+101C	text
+blk	AB05	48	56	AB05	altgr	1	1	U1018	U+1018	text
+blk	AB06	49	57	AB06	altgr	1	1	U100A	U+100A	text
+blk	AB07	50	58	AB07	altgr	1	1	U102C	U+102C	text
+blk	AB08	51	59	AB08	altgr	1	1	UAA7B	U+AA7B	text
+blk	AB09	52	60	AB09	altgr	1	1	U108F	U+108F	text
+blk	AB10	53	61	AB10	altgr	1	1	VoidSymbol		VoidSymbol
+blk	RTSH	54	62	RTSH	altgr	1	1	Shift_R		modifier/lock
+blk	KPMU	55	63	KPMU	altgr	1	3	KP_Multiply	U+002A	text
+blk	LALT	56	64	LALT	altgr	1	1	Alt_L		modifier/lock
+blk	SPCE	57	65	SPCE	altgr	1	1	space	U+0020	text
+blk	CAPS	58	66	CAPS	altgr	1	1	Caps_Lock		modifier/lock
+blk	FK01	59	67	FK01	altgr	1	3	F1		function
+blk	FK02	60	68	FK02	altgr	1	3	F2		function
+blk	FK03	61	69	FK03	altgr	1	3	F3		function
+blk	FK04	62	70	FK04	altgr	1	3	F4		function
+blk	FK05	63	71	FK05	altgr	1	3	F5		function
+blk	FK06	64	72	FK06	altgr	1	3	F6		function
+blk	FK07	65	73	FK07	altgr	1	3	F7		function
+blk	FK08	66	74	FK08	altgr	1	3	F8		function
+blk	FK09	67	75	FK09	altgr	1	3	F9		function
+blk	FK10	68	76	FK10	altgr	1	3	F10		function
+blk	NMLK	69	77	NMLK	altgr	1	1	Num_Lock		modifier/lock
+blk	SCLK	70	78	SCLK	altgr	1	1	Scroll_Lock		action
+blk	KP7	71	79	KP7	altgr	1	2	KP_7	U+0037	text
+blk	KP8	72	80	KP8	altgr	1	2	KP_8	U+0038	text
+blk	KP9	73	81	KP9	altgr	1	2	KP_9	U+0039	text
+blk	KPSU	74	82	KPSU	altgr	1	3	KP_Subtract	U+002D	text
+blk	KP4	75	83	KP4	altgr	1	2	KP_4	U+0034	text
+blk	KP5	76	84	KP5	altgr	1	2	KP_5	U+0035	text
+blk	KP6	77	85	KP6	altgr	1	2	KP_6	U+0036	text
+blk	KPAD	78	86	KPAD	altgr	1	3	KP_Add	U+002B	text
+blk	KP1	79	87	KP1	altgr	1	2	KP_1	U+0031	text
+blk	KP2	80	88	KP2	altgr	1	2	KP_2	U+0032	text
+blk	KP3	81	89	KP3	altgr	1	2	KP_3	U+0033	text
+blk	KP0	82	90	KP0	altgr	1	2	KP_0	U+0030	text
+blk	KPDL	83	91	KPDL	altgr	1	2	KP_Decimal	U+002E	text
+blk	LSGT	86	94	LSGT	altgr	1	3	bar	U+007C	text
+blk	FK11	87	95	FK11	altgr	1	3	F11		function
+blk	FK12	88	96	FK12	altgr	1	3	F12		function
+blk	KPEN	96	104	KPEN	altgr	1	1	KP_Enter	U+000D	control
+blk	RCTL	97	105	RCTL	altgr	1	1	Control_R		modifier/lock
+blk	KPDV	98	106	KPDV	altgr	1	3	KP_Divide	U+002F	text
+blk	PRSC	99	107	PRSC	altgr	1	1	Print		action
+blk	RALT	100	108	RALT	altgr	1	1	ISO_Level3_Shift		modifier/lock
+blk	HOME	102	110	HOME	altgr	1	1	Home		navigation/edit
+blk	UP	103	111	UP	altgr	1	1	Up		navigation/edit
+blk	PGUP	104	112	PGUP	altgr	1	1	Prior		navigation/edit
+blk	LEFT	105	113	LEFT	altgr	1	1	Left		navigation/edit
+blk	RGHT	106	114	RGHT	altgr	1	1	Right		navigation/edit
+blk	END	107	115	END	altgr	1	1	End		navigation/edit
+blk	DOWN	108	116	DOWN	altgr	1	1	Down		navigation/edit
+blk	PGDN	109	117	PGDN	altgr	1	1	Next		navigation/edit
+blk	INS	110	118	INS	altgr	1	1	Insert		navigation/edit
+blk	DELE	111	119	DELE	altgr	1	1	Delete	U+007F	control
+blk	PAUS	119	127	PAUS	altgr	1	1	Pause		action
+blk	LWIN	125	133	LWIN	altgr	1	1	Super_L		modifier/lock
+blk	RWIN	126	134	RWIN	altgr	1	1	Super_R		modifier/lock
+blk	MENU	127	135	COMP	altgr	1	1	Menu		action
+blk	MUTE	113	121	MUTE	altgr	1	1	XF86AudioMute		action
+blk	VOL-	114	122	VOL-	altgr	1	1	XF86AudioLowerVolume		action
+blk	VOL+	115	123	VOL+	altgr	1	1	XF86AudioRaiseVolume		action
+blk	ESC	1	9	ESC	shift+altgr	1	1	Escape	U+001B	control
+blk	AE01	2	10	AE01	shift+altgr	1	4	NoSymbol		NoSymbol
+blk	AE02	3	11	AE02	shift+altgr	1	4	NoSymbol		NoSymbol
+blk	AE03	4	12	AE03	shift+altgr	1	4	NoSymbol		NoSymbol
+blk	AE04	5	13	AE04	shift+altgr	1	4	NoSymbol		NoSymbol
+blk	AE05	6	14	AE05	shift+altgr	1	4	NoSymbol		NoSymbol
+blk	AE06	7	15	AE06	shift+altgr	1	4	NoSymbol		NoSymbol
+blk	AE07	8	16	AE07	shift+altgr	1	4	NoSymbol		NoSymbol
+blk	AE08	9	17	AE08	shift+altgr	1	4	NoSymbol		NoSymbol
+blk	AE09	10	18	AE09	shift+altgr	1	4	NoSymbol		NoSymbol
+blk	AE10	11	19	AE10	shift+altgr	1	4	NoSymbol		NoSymbol
+blk	AE11	12	20	AE11	shift+altgr	1	2	underscore	U+005F	text
+blk	AE12	13	21	AE12	shift+altgr	1	2	plus	U+002B	text
+blk	BKSP	14	22	BKSP	shift+altgr	1	2	BackSpace	U+0008	control
+blk	TAB	15	23	TAB	shift+altgr	1	2	ISO_Left_Tab		action
+blk	AD01	16	24	AD01	shift+altgr	1	2	U1008	U+1008	text
+blk	AD02	17	25	AD02	shift+altgr	1	2	U101D	U+101D	text
+blk	AD03	18	26	AD03	shift+altgr	1	2	U1023	U+1023	text
+blk	AD04	19	27	AD04	shift+altgr	1	2	VoidSymbol		VoidSymbol
+blk	AD05	20	28	AD05	shift+altgr	1	2	U1024	U+1024	text
+blk	AD06	21	29	AD06	shift+altgr	1	2	U104C	U+104C	text
+blk	AD07	22	30	AD07	shift+altgr	1	2	U1025	U+1025	text
+blk	AD08	23	31	AD08	shift+altgr	1	2	U104D	U+104D	text
+blk	AD09	24	32	AD09	shift+altgr	1	2	U103F	U+103F	text
+blk	AD10	25	33	AD10	shift+altgr	1	2	U100F	U+100F	text
+blk	AD11	26	34	AD11	shift+altgr	1	2	U1027	U+1027	text
+blk	AD12	27	35	AD12	shift+altgr	1	2	U102A	U+102A	text
+blk	RTRN	28	36	RTRN	shift+altgr	1	1	Return	U+000D	control
+blk	LCTL	29	37	LCTL	shift+altgr	1	1	Control_L		modifier/lock
+blk	AC01	30	38	AC01	shift+altgr	1	2	U1017	U+1017	text
+blk	AC02	31	39	AC02	shift+altgr	1	2	U103E	U+103E	text
+blk	AC03	32	40	AC03	shift+altgr	1	2	U102E	U+102E	text
+blk	AC04	33	41	AC04	shift+altgr	1	2	U1039	U+1039	text
+blk	AC05	34	42	AC05	shift+altgr	1	2	U103D	U+103D	text
+blk	AC06	35	43	AC06	shift+altgr	1	2	U1036	U+1036	text
+blk	AC07	36	44	AC07	shift+altgr	1	2	U1032	U+1032	text
+blk	AC08	37	45	AC08	shift+altgr	1	2	U1012	U+1012	text
+blk	AC09	38	46	AC09	shift+altgr	1	2	U1013	U+1013	text
+blk	AC10	39	47	AC10	shift+altgr	1	2	U1002	U+1002	text
+blk	AC11	40	48	AC11	shift+altgr	1	2	quotedbl	U+0022	text
+blk	TLDE	41	49	TLDE	shift+altgr	1	2	U100E	U+100E	text
+blk	LFSH	42	50	LFSH	shift+altgr	1	1	Shift_L		modifier/lock
+blk	BKSL	43	51	BKSL	shift+altgr	1	2	U1051	U+1051	text
+blk	AB01	44	52	AB01	shift+altgr	1	2	U1007	U+1007	text
+blk	AB02	45	53	AB02	shift+altgr	1	2	U100C	U+100C	text
+blk	AB03	46	54	AB03	shift+altgr	1	2	U1003	U+1003	text
+blk	AB04	47	55	AB04	shift+altgr	1	2	U1020	U+1020	text
+blk	AB05	48	56	AB05	shift+altgr	1	2	U101A	U+101A	text
+blk	AB06	49	57	AB06	shift+altgr	1	2	U1009	U+1009	text
+blk	AB07	50	58	AB07	shift+altgr	1	2	U1026	U+1026	text
+blk	AB08	51	59	AB08	shift+altgr	1	2	U104A	U+104A	text
+blk	AB09	52	60	AB09	shift+altgr	1	2	U104B	U+104B	text
+blk	AB10	53	61	AB10	shift+altgr	1	2	VoidSymbol		VoidSymbol
+blk	RTSH	54	62	RTSH	shift+altgr	1	1	Shift_R		modifier/lock
+blk	KPMU	55	63	KPMU	shift+altgr	1	4	KP_Multiply	U+002A	text
+blk	LALT	56	64	LALT	shift+altgr	1	1	Alt_L		modifier/lock
+blk	SPCE	57	65	SPCE	shift+altgr	1	2	VoidSymbol		VoidSymbol
+blk	CAPS	58	66	CAPS	shift+altgr	1	1	Caps_Lock		modifier/lock
+blk	FK01	59	67	FK01	shift+altgr	1	4	F1		function
+blk	FK02	60	68	FK02	shift+altgr	1	4	F2		function
+blk	FK03	61	69	FK03	shift+altgr	1	4	F3		function
+blk	FK04	62	70	FK04	shift+altgr	1	4	F4		function
+blk	FK05	63	71	FK05	shift+altgr	1	4	F5		function
+blk	FK06	64	72	FK06	shift+altgr	1	4	F6		function
+blk	FK07	65	73	FK07	shift+altgr	1	4	F7		function
+blk	FK08	66	74	FK08	shift+altgr	1	4	F8		function
+blk	FK09	67	75	FK09	shift+altgr	1	4	F9		function
+blk	FK10	68	76	FK10	shift+altgr	1	4	F10		function
+blk	NMLK	69	77	NMLK	shift+altgr	1	1	Num_Lock		modifier/lock
+blk	SCLK	70	78	SCLK	shift+altgr	1	1	Scroll_Lock		action
+blk	KP7	71	79	KP7	shift+altgr	1	1	KP_Home		navigation/edit
+blk	KP8	72	80	KP8	shift+altgr	1	1	KP_Up		navigation/edit
+blk	KP9	73	81	KP9	shift+altgr	1	1	KP_Prior		navigation/edit
+blk	KPSU	74	82	KPSU	shift+altgr	1	4	KP_Subtract	U+002D	text
+blk	KP4	75	83	KP4	shift+altgr	1	1	KP_Left		navigation/edit
+blk	KP5	76	84	KP5	shift+altgr	1	1	KP_Begin		navigation/edit
+blk	KP6	77	85	KP6	shift+altgr	1	1	KP_Right		navigation/edit
+blk	KPAD	78	86	KPAD	shift+altgr	1	4	KP_Add	U+002B	text
+blk	KP1	79	87	KP1	shift+altgr	1	1	KP_End		navigation/edit
+blk	KP2	80	88	KP2	shift+altgr	1	1	KP_Down		navigation/edit
+blk	KP3	81	89	KP3	shift+altgr	1	1	KP_Next		navigation/edit
+blk	KP0	82	90	KP0	shift+altgr	1	1	KP_Insert		navigation/edit
+blk	KPDL	83	91	KPDL	shift+altgr	1	1	KP_Delete		navigation/edit
+blk	LSGT	86	94	LSGT	shift+altgr	1	4	brokenbar	U+00A6	text
+blk	FK11	87	95	FK11	shift+altgr	1	4	F11		function
+blk	FK12	88	96	FK12	shift+altgr	1	4	F12		function
+blk	KPEN	96	104	KPEN	shift+altgr	1	1	KP_Enter	U+000D	control
+blk	RCTL	97	105	RCTL	shift+altgr	1	1	Control_R		modifier/lock
+blk	KPDV	98	106	KPDV	shift+altgr	1	4	KP_Divide	U+002F	text
+blk	PRSC	99	107	PRSC	shift+altgr	1	1	Print		action
+blk	RALT	100	108	RALT	shift+altgr	1	1	ISO_Level3_Shift		modifier/lock
+blk	HOME	102	110	HOME	shift+altgr	1	1	Home		navigation/edit
+blk	UP	103	111	UP	shift+altgr	1	1	Up		navigation/edit
+blk	PGUP	104	112	PGUP	shift+altgr	1	1	Prior		navigation/edit
+blk	LEFT	105	113	LEFT	shift+altgr	1	1	Left		navigation/edit
+blk	RGHT	106	114	RGHT	shift+altgr	1	1	Right		navigation/edit
+blk	END	107	115	END	shift+altgr	1	1	End		navigation/edit
+blk	DOWN	108	116	DOWN	shift+altgr	1	1	Down		navigation/edit
+blk	PGDN	109	117	PGDN	shift+altgr	1	1	Next		navigation/edit
+blk	INS	110	118	INS	shift+altgr	1	1	Insert		navigation/edit
+blk	DELE	111	119	DELE	shift+altgr	1	1	Delete	U+007F	control
+blk	PAUS	119	127	PAUS	shift+altgr	1	1	Pause		action
+blk	LWIN	125	133	LWIN	shift+altgr	1	1	Super_L		modifier/lock
+blk	RWIN	126	134	RWIN	shift+altgr	1	1	Super_R		modifier/lock
+blk	MENU	127	135	COMP	shift+altgr	1	1	Menu		action
+blk	MUTE	113	121	MUTE	shift+altgr	1	1	XF86AudioMute		action
+blk	VOL-	114	122	VOL-	shift+altgr	1	1	XF86AudioLowerVolume		action
+blk	VOL+	115	123	VOL+	shift+altgr	1	1	XF86AudioRaiseVolume		action

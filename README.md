@@ -1,5 +1,20 @@
 # Myanmar Linux Keyboards
 
+## Pure XKB layouts
+
+The [standalone symbols](xkb/keymagic/symbols/) provide Eastern Pwo (`kjp`),
+Sgaw Kawthoolei (`ksw`), Western Pwo (`pwo`), and Pa'O (`blk`) without Compose
+or IBus. These are separate from the older `mm` variants used by the installers.
+To preview a standalone layout from this checkout without installing it:
+
+```sh
+XKB_CONFIG_EXTRA_PATH="$PWD/xkb/keymagic" tecla kjp
+```
+
+Replace `kjp` with `ksw`, `pwo`, or `blk`. See the [keyboard screenshots](exports/karen/README.md),
+[Karen mappings](xkb/keymagic/KAREN.md), [Pa'O levels](xkb/keymagic/PAO.md), and
+[108-key audit](exports/audit/README.md).
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub release](https://img.shields.io/github/release/kokoye2007/myanmar-linux-keyboards.svg)](https://github.com/kokoye2007/myanmar-linux-keyboards/releases)
 [![GitHub issues](https://img.shields.io/github/issues/kokoye2007/myanmar-linux-keyboards.svg)](https://github.com/kokoye2007/myanmar-linux-keyboards/issues)
