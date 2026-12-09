@@ -107,16 +107,30 @@ For advanced users who want to manually install specific components:
 cd installers/xkb
 sudo ./install-karen-xkb.sh
 
-# Or install the standalone layouts as separate layouts
+# Interactive: choose 1-4 (kjp/ksw/pwo/blk) or "a" for all
 sudo ./install-standalone-xkb.sh
+
+# Direct: install one or more layouts by code
+sudo ./install-standalone-xkb.sh ksw
+sudo ./install-standalone-xkb.sh kjp pwo blk
 ```
 
-The standalone installer copies `kjp`, `ksw`, `pwo` and `blk` into
+The standalone installer copies the selected layouts into
 `/usr/share/X11/xkb/symbols` without changing the `mm` layout or `evdev.xml`.
 Select one directly:
 
 ```bash
 setxkbmap -layout kjp   # also ksw, pwo or blk
+```
+
+Optional GNOME integration:
+
+```bash
+# Add installed layouts to the current input sources
+sudo ./install-standalone-xkb.sh --desktop kjp
+
+# Set the switch-input-source shortcut (asks nothing; pass the combination)
+sudo ./install-standalone-xkb.sh --shortcut '<Super>space' kjp
 ```
 
 These layouts may not appear in desktop layout pickers. Use the existing
