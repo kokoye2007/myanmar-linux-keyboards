@@ -7,6 +7,8 @@
 - [x] Add optional GNOME switch-input-source shortcut (`--shortcut KEYS`).
 - [ ] Add keycode inspection support.
 - [ ] Add a Zenity-based installer interface.
+- [ ] Add a "Show keyboard layout" preview menu (tecla); Zenity GUI and CLI
+      should both offer it after install.
 - [ ] Register standalone layouts in `evdev.xml` and `evdev.lst` while
       preserving existing comments and creating backups.
 - [ ] Confirm behavior on Wayland-only sessions.
