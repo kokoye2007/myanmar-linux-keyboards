@@ -2,18 +2,18 @@
 
 ## Pure XKB layouts
 
-The [standalone symbols](xkb/keymagic/symbols/) provide Eastern Pwo (`kjp`),
+The [standalone symbols](dev/xkb/symbols/) provide Eastern Pwo (`kjp`),
 Sgaw Kawthoolei (`ksw`), Western Pwo (`pwo`), and Pa'O (`blk`) without Compose
 or IBus. These are separate from the older `mm` variants used by the installers.
 To preview a standalone layout from this checkout without installing it:
 
 ```sh
-XKB_CONFIG_EXTRA_PATH="$PWD/xkb/keymagic" tecla kjp
+XKB_CONFIG_EXTRA_PATH="$PWD/dev/xkb" tecla kjp
 ```
 
-Replace `kjp` with `ksw`, `pwo`, or `blk`. See the [keyboard screenshots](exports/karen/README.md),
-[Karen mappings](xkb/keymagic/KAREN.md), [Pa'O levels](xkb/keymagic/PAO.md), and
-[108-key audit](exports/audit/README.md).
+Replace `kjp` with `ksw`, `pwo`, or `blk`. See the [keyboard guide index](dev/keyboards/README.md),
+[Karen layout notes](dev/keyboards/KAREN.md), and
+[108-key audit](dev/audit/README.md).
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![GitHub release](https://img.shields.io/github/release/kokoye2007/myanmar-linux-keyboards.svg)](https://github.com/kokoye2007/myanmar-linux-keyboards/releases)
@@ -253,7 +253,7 @@ ibus-daemon -drx
 ## 📚 Documentation
 
 - **[Installation Guide](docs/installation.md)** - Detailed setup instructions
-- **[Character Maps](docs/character-maps.md)** - Complete character reference
+- **[Keyboard Maps](dev/keyboards/README.md)** - Karen and Pa'O XKB layout previews and level details
 - **[User Guide](docs/user-guide.md)** - How to use each input method
 - **[Developer Guide](docs/developer-guide.md)** - Contributing and building
 - **[Troubleshooting](docs/troubleshooting.md)** - Common issues and solutions

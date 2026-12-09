@@ -1,0 +1,11 @@
+# Eastern Pwo Karen (`kjp`)
+
+![Eastern Pwo keyboard map. Each key is labelled by physical US position; center shows the unshifted output and upper right shows Shift.](one-page/kjp.png)
+
+[Open the JPG version](one-page/kjp.jpg).
+
+The map shows two levels: the center of each key is the unshifted output, and the upper-right value is the Shift output. For example, Shift+Y produces `ရ` (U+101B), while Shift+7 produces `&` (U+0026). Myanmar digits appear on the number row. The physical key labels identify US keyboard positions, not the characters produced.
+
+Blank cells indicate no text output. Unmapped positions retain their US output. The source KeyMagic sequence `U+102B U+1032` remains typeable with G followed by Shift+J, but XKB does not perform contextual reordering or autocorrection.
+
+Source: [`scripts/karen/eastern-pwo/xkb/kjp`](../../scripts/karen/eastern-pwo/xkb/kjp). XKB alias: [`dev/xkb/symbols/kjp`](../../dev/xkb/symbols/kjp). See [Eastern Pwo project notes](../../scripts/karen/eastern-pwo/README.md).
