@@ -1,0 +1,64 @@
+// PaOStandard.kms on US physical keys. Right Alt selects Pa'O digits.
+default partial alphanumeric_keys modifier_keys
+xkb_symbols "default" {
+    include "level3(ralt_switch)"
+    name[Group1] = "Pa'O (KeyMagic)";
+    key <TLDE> { [ U1050, U100E ] };
+    key <AE01> { [ U1041, U100D, U116D1 ] };
+    key <AE02> { [ U1042, U1052, U116D2 ] };
+    key <AE03> { [ U1043, U100B, U116D3 ] };
+    key <AE04> { [ U1044, U1053, U116D4 ] };
+    key <AE05> { [ U1045, U1054, U116D5 ] };
+    key <AE06> { [ U1046, U1055, U116D6 ] };
+    key <AE07> { [ U1047, U101B, U116D7 ] };
+    key <AE08> { [ U1048, asterisk, U116D8 ] };
+    key <AE09> { [ U1049, parenleft, U116D9 ] };
+    key <AE10> { [ U1040, parenright, U116D0 ] };
+    key <AE11> { [ U2212, underscore ] };
+    key <AE12> { [ equal, plus ] };
+
+    key <AD01> { [ U1006, U1008 ] };
+    key <AD02> { [ U1010, U101D ] };
+    key <AD03> { [ U1014, U1023 ] };
+    key <AD04> { [ U1019, VoidSymbol ] };
+    key <AD05> { [ U1021, U1024 ] };
+    key <AD06> { [ U1015, U104C ] };
+    key <AD07> { [ U1000, U1025 ] };
+    key <AD08> { [ U1004, U104D ] };
+    key <AD09> { [ U101E, U103F ] };
+    key <AD10> { [ U1005, U100F ] };
+    key <AD11> { [ U101F, U1027 ] };
+    key <AD12> { [ U1029, U102A ] };
+    key <BKSL> { [ U104F, U1051 ] };
+
+    key <AC01> { [ U1031, U1017 ] };
+    key <AC02> { [ U103B, U103E ] };
+    key <AC03> { [ U102D, U102E ] };
+    key <AC04> { [ U103A, U1039 ] };
+    key <AC05> { [ U102B, U103D ] };
+    key <AC06> { [ U1037, U1036 ] };
+    key <AC07> { [ U103C, U1032 ] };
+    key <AC08> { [ U102F, U1012 ] };
+    key <AC09> { [ U1030, U1013 ] };
+    key <AC10> { [ U1038, U1002 ] };
+    key <AC11> { [ apostrophe, quotedbl ] };
+
+    key <AB01> { [ U1016, U1007 ] };
+    key <AB02> { [ U1011, U100C ] };
+    key <AB03> { [ U1001, U1003 ] };
+    key <AB04> { [ U101C, U1020 ] };
+    key <AB05> { [ U1018, U101A ] };
+    key <AB06> { [ U100A, U1009 ] };
+    key <AB07> { [ U102C, U1026 ] };
+    key <AB08> { [ UAA7B, U104A ] };
+    key <AB09> { [ U108F, U104B ] };
+    // PaOStandard consumes these inputs without inserting text.
+    key <AB10> { [ VoidSymbol, VoidSymbol ] };
+    key <SPCE> { [ space, VoidSymbol ] };
+};
+
+partial alphanumeric_keys
+xkb_symbols "basic" { include "blk(default)" };
+
+partial alphanumeric_keys modifier_keys
+xkb_symbols "standard" { include "blk(default)" };

@@ -1,0 +1,33 @@
+// Sgaw Karen (Kawthoolei) KeyMagic port.
+partial default alphanumeric_keys
+xkb_symbols "ksw" {
+    include "us(basic)"
+    name[Group1] = "Sgaw Karen (Kawthoolei, KeyMagic)";
+
+    key <AE01> { [ U1041, exclam ] }; key <AE02> { [ U1042, at ] };
+    key <AE03> { [ U1043, numbersign ] }; key <AE04> { [ U1044, dollar ] };
+    key <AE05> { [ U1045, percent ] }; key <AE06> { [ U1046, asciicircum ] };
+    key <AE07> { [ U1047, U101B ] }; key <AE08> { [ U1048, U1002 ] };
+    key <AE09> { [ U1049, parenleft ] }; key <AE10> { [ U1040, parenright ] };
+
+    key <AD01> { [ U1006, U1061 ] }; key <AD02> { [ U1010, U101D ] };
+    key <AD03> { [ U1014, VoidSymbol ] }; key <AD04> { [ U1019, U1064 ] };
+    key <AD05> { [ U1021, VoidSymbol ] }; key <AD06> { [ U1015, VoidSymbol ] };
+    key <AD07> { [ U1000, VoidSymbol ] }; key <AD08> { [ U1004, period ] };
+    key <AD09> { [ U101E, VoidSymbol ] }; key <AD10> { [ U1005, U1066 ] };
+    key <AD11> { [ U101F, U1027 ] }; key <AD12> { [ U105C, U2606 ] };
+
+    key <AC01> { [ U1012, VoidSymbol ] }; key <AC02> { [ U103B, U103E ] };
+    key <AC03> { [ U102D, U102E ] }; key <AC04> { [ U103A, U1060 ] };
+    key <AC05> { [ U102B, U103D ] }; key <AC06> { [ U1037, U1036 ] };
+    key <AC07> { [ U103C, U1032 ] }; key <AC08> { [ U102F, U1012 ] };
+    key <AC09> { [ U1030, VoidSymbol ] }; key <AC10> { [ U1038, VoidSymbol ] };
+    key <AC11> { [ U104A, U104B ] };
+
+    key <AB01> { [ U1016, U1007 ] }; key <AB02> { [ U1011, U1062 ] };
+    key <AB03> { [ U1001, U1003 ] }; key <AB04> { [ U101C, VoidSymbol ] };
+    key <AB05> { [ U1018, VoidSymbol ] }; key <AB06> { [ U100A, U1065 ] };
+    key <AB07> { [ U1065, VoidSymbol ] }; key <AB08> { [ U101A, comma ] };
+    key <AB09> { [ U1063, VoidSymbol ] };
+    key <BKSL> { [ apostrophe, bar ] }; key <SPCE> { [ space ] };
+};

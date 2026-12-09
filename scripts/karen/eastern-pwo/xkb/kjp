@@ -1,0 +1,34 @@
+// Eastern Pwo Karen KeyMagic port.
+partial default alphanumeric_keys
+xkb_symbols "kjp" {
+    include "us(basic)"
+    name[Group1] = "Eastern Pwo Karen (KeyMagic)";
+
+    key <AE01> { [ U1041, U1020 ] }; key <AE02> { [ U1042, U100E ] };
+    key <AE03> { [ U1043, U100B ] }; key <AE04> { [ U1044, dollar ] };
+    key <AE05> { [ U1045, percent ] }; key <AE06> { [ U1046, asciicircum ] };
+    key <AE07> { [ U1047, ampersand ] }; key <AE08> { [ U1048, asterisk ] };
+    key <AE09> { [ U1049, parenleft ] }; key <AE10> { [ U1040, parenright ] };
+    key <AE11> { [ minus, underscore ] }; key <AE12> { [ equal, plus ] };
+
+    key <AD01> { [ U1006, U1008 ] }; key <AD02> { [ U1010, U101D ] };
+    key <AD03> { [ U1014, U105E ] }; key <AD04> { [ U1019, U105F ] };
+    key <AD05> { [ U1021, U100D ] }; key <AD06> { [ U1015, U101B ] };
+    key <AD07> { [ U1000, U1025 ] }; key <AD08> { [ U1004, U105A ] };
+    key <AD09> { [ U101E, U1034 ] }; key <AD10> { [ U1005, U106E ] };
+    key <AD11> { [ U101F, U106F ] }; key <AD12> { [ U2606, U1070 ] };
+
+    key <AC01> { [ U1031, U1017 ] }; key <AC02> { [ U103B, U103E ] };
+    key <AC03> { [ U102D, U102E ] }; key <AC04> { [ U103A, U1039 ] };
+    key <AC05> { [ U102B, U103D ] }; key <AC06> { [ U1037, U1036 ] };
+    key <AC07> { [ U103C, U1032 ] }; key <AC08> { [ U102F, U1012 ] };
+    key <AC09> { [ U1030, U1013 ] }; key <AC10> { [ U1038, U1002 ] };
+    key <AC11> { [ apostrophe, quotedbl ] };
+
+    key <AB01> { [ U1016, U1007 ] }; key <AB02> { [ U1011, U100C ] };
+    key <AB03> { [ U1001, U1003 ] }; key <AB04> { [ U101C, U1060 ] };
+    key <AB05> { [ U1018, U101A ] }; key <AB06> { [ U100A, U1009 ] };
+    key <AB07> { [ U102C, U105C ] }; key <AB08> { [ comma, U104A ] };
+    key <AB09> { [ U108B, U104B ] }; key <AB10> { [ slash, question ] };
+    key <BKSL> { [ backslash, bar ] }; key <SPCE> { [ space ] };
+};
