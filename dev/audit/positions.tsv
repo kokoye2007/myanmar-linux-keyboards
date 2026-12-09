@@ -131,7 +131,7 @@ kjp	AD06	21	29	AD06	shift	0	2	U101B	U+101B	text
 kjp	AD07	22	30	AD07	shift	0	2	U1025	U+1025	text
 kjp	AD08	23	31	AD08	shift	0	2	U105A	U+105A	text
 kjp	AD09	24	32	AD09	shift	0	2	U1034	U+1034	text
-kjp	AD10	25	33	AD10	shift	0	2	U106E	U+106E	text
+kjp	AD10	25	33	AD10	shift	0	2	U100F	U+100F	text
 kjp	AD11	26	34	AD11	shift	0	2	U106F	U+106F	text
 kjp	AD12	27	35	AD12	shift	0	2	U1070	U+1070	text
 kjp	RTRN	28	36	RTRN	shift	0	1	Return	U+000D	control
@@ -347,7 +347,7 @@ kjp	AD06	21	29	AD06	shift	1	2	U101B	U+101B	text
 kjp	AD07	22	30	AD07	shift	1	2	U1025	U+1025	text
 kjp	AD08	23	31	AD08	shift	1	2	U105A	U+105A	text
 kjp	AD09	24	32	AD09	shift	1	2	U1034	U+1034	text
-kjp	AD10	25	33	AD10	shift	1	2	U106E	U+106E	text
+kjp	AD10	25	33	AD10	shift	1	2	U100F	U+100F	text
 kjp	AD11	26	34	AD11	shift	1	2	U106F	U+106F	text
 kjp	AD12	27	35	AD12	shift	1	2	U1070	U+1070	text
 kjp	RTRN	28	36	RTRN	shift	1	1	Return	U+000D	control

@@ -4,6 +4,8 @@
 
 [Open the JPG version](one-page/kjp.jpg).
 
+In standalone XKB, P types `စ` (U+1005) and Shift+P types `ဏ` (U+100F).
+
 The map shows two levels: the center of each key is the unshifted output, and the upper-right value is the Shift output. For example, Shift+Y produces `ရ` (U+101B), while Shift+7 produces `&` (U+0026). Myanmar digits appear on the number row. The physical key labels identify US keyboard positions, not the characters produced.
 
 **KeyMagic comparison:** Shift+R (`AD04`) produces `ၟ` (`U+105F`), and Shift+`[` (`AD11`) produces `ၯ` (`U+106F`). The XKB map matches both. `U+1082` appears in a KeyMagic variable declaration, but it is not the active Shift+R output; the active rule explicitly emits `U+105F`.

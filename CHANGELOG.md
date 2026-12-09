@@ -14,6 +14,9 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Fixed
 
+- Eastern Pwo (`kjp`) Shift+P types `ဏ` (U+100F); unshifted P remains `စ` (U+1005).
+- Refreshed Tecla captures and printable layout sheets to use the current XKB group names.
+
 - Restored Pa'O Shift+R to `၎` (U+104E), slash to `/`, and Shift+slash to `?`,
   matching the original Pa'O XKB layout.
 

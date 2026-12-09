@@ -65,7 +65,7 @@ def svg_for(code, title):
     width, height = 1800, 900
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">', '<rect width="100%" height="100%" fill="#10151c"/>']
     out.append(f'<text x="70" y="68" fill="#f5f7fa" font-family="sans-serif" font-size="38" font-weight="700">{escape(title)}</text>')
-    out.append('<text x="70" y="108" fill="#9da9b6" font-family="sans-serif" font-size="18">KeyMagic XKB port · center = unshifted · upper right = Shift</text>')
+    out.append('<text x="70" y="108" fill="#9da9b6" font-family="sans-serif" font-size="18">XKB layout · center = unshifted · upper right = Shift</text>')
     y = 150
     for row_index, row in enumerate(ROWS):
         x = 70 + (30 if row_index in (1, 3) else 0)

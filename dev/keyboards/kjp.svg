@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900">
 <rect width="100%" height="100%" fill="#10151c"/>
 <text x="70" y="68" fill="#f5f7fa" font-family="sans-serif" font-size="38" font-weight="700">Eastern Pwo Karen</text>
-<text x="70" y="108" fill="#9da9b6" font-family="sans-serif" font-size="18">KeyMagic XKB port · center = unshifted · upper right = Shift</text>
+<text x="70" y="108" fill="#9da9b6" font-family="sans-serif" font-size="18">XKB layout · center = unshifted · upper right = Shift</text>
 <rect x="70" y="150" width="94" height="105" rx="10" fill="#1d2936" stroke="#3f5162" stroke-width="2"/>
 <text x="83" y="175" fill="#91a4b5" font-family="sans-serif" font-size="16">`</text>
 <text x="117.0" y="222" text-anchor="middle" fill="#f6f8fa" font-family="Noto Sans Myanmar" font-size="29">`</text>
@@ -97,7 +97,7 @@
 <rect x="1133" y="275" width="94" height="105" rx="10" fill="#1d2936" stroke="#3f5162" stroke-width="2"/>
 <text x="1146" y="300" fill="#91a4b5" font-family="sans-serif" font-size="16">p</text>
 <text x="1180.0" y="347" text-anchor="middle" fill="#f6f8fa" font-family="Noto Sans Myanmar" font-size="29">စ</text>
-<text x="1217" y="300" text-anchor="end" fill="#cfdae3" font-family="Noto Sans Myanmar" font-size="20">ၮ</text>
+<text x="1217" y="300" text-anchor="end" fill="#cfdae3" font-family="Noto Sans Myanmar" font-size="20">ဏ</text>
 <rect x="1235" y="275" width="94" height="105" rx="10" fill="#1d2936" stroke="#3f5162" stroke-width="2"/>
 <text x="1248" y="300" fill="#91a4b5" font-family="sans-serif" font-size="16">[</text>
 <text x="1282.0" y="347" text-anchor="middle" fill="#f6f8fa" font-family="Noto Sans Myanmar" font-size="29">ဟ</text>

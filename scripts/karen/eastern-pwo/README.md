@@ -9,7 +9,7 @@ Eastern Pwo Karen keyboard layouts and input methods.
 - **Myanmar digits**: ၀-၉
 
 ## Key Mappings
-- P → စ, Shift+P → ၮ (nna)
+- P → စ; Shift+P → ဏ (U+100F) in standalone XKB `kjp`, or ၮ (U+106E) in the legacy `mm(kjp)` variant.
 - [ → ဟ, Shift+[ → ၯ (ywa)
 - ] → ☆, Shift+] → ၰ (ghwa)
 
