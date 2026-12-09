@@ -11,7 +11,7 @@ set -euo pipefail
 #
 # Options:
 #   --desktop          Add installed layouts to the current GNOME input sources.
-#   --shortcut NAME    Set switch shortcut: super/alt/ctrl/custom.
+#   --shortcut NAME    Set switch shortcut: super/alt/ctrl.
 #   --test             Temporarily apply a selected layout with setxkbmap.
 #   --no-interactive   Install without prompting.
 #
@@ -42,7 +42,7 @@ Usage:
 
 Options:
   --desktop          Add installed layouts to the current GNOME input sources.
-  --shortcut NAME    Switch shortcut: super, alt, ctrl or custom.
+  --shortcut NAME    Switch shortcut: super, alt or ctrl.
   --test             Temporarily apply a selected layout with setxkbmap.
   --no-interactive   Install the named layouts without prompting.
 
@@ -213,18 +213,9 @@ set_shortcut() {
             set_xkb_option grp:ctrl_alt_toggle
             printf '%s\n' 'Shortcut set: Ctrl + Alt (XKB group toggle).'
             ;;
-        custom)
-            printf 'Enter a GNOME keybinding, e.g. <Super>space or <Control><Shift>k: '
-            if ! read -r value || [ -z "$value" ]; then
-                printf '%s\n' 'No value entered; shortcut unchanged.' >&2
-                return
-            fi
-            run_as_user gsettings set org.gnome.desktop.wm.keybindings switch-input-source "['$value']"
-            printf 'Shortcut set: %s\n' "$value"
-            ;;
         '') return ;;
         *)
-            printf 'Unknown shortcut: %s (use super, alt, ctrl or custom)\n' "$name" >&2
+            printf 'Unknown shortcut: %s (use super, alt or ctrl)\n' "$name" >&2
             return 2
             ;;
     esac
@@ -237,16 +228,17 @@ choose_shortcut() {
         '  1) Super (Win) + Space   [GNOME default, Windows 11 default]' \
         '  2) Alt + Shift           [classic Windows, common in KDE]' \
         '  3) Ctrl + Alt            [common on some Linux desktops]' \
-        '  4) Custom combination' \
-        '  5) Keep current'
+        '  4) Keep current' \
+        '  5) Skip / cancel'
     printf 'Choice [1-5]: '
     read -r pick || pick=5
     case "$pick" in
         1) set_shortcut super ;;
         2) set_shortcut alt ;;
         3) set_shortcut ctrl ;;
-        4) set_shortcut custom ;;
-        *) printf '%s\n' 'Keeping current shortcut.' ;;
+        4) printf '%s\n' 'Keeping current shortcut.' ;;
+        5|'') printf '%s\n' 'Skipped.' ;;
+        *) printf '%s\n' 'Invalid choice; keeping current shortcut.' ;;
     esac
 }
 

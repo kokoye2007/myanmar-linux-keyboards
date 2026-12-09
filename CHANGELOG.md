@@ -24,7 +24,7 @@ All notable changes to the standalone XKB layouts are recorded here.
 - Post-install prompt to set up the desktop now, test the layout now, or skip.
 - Optional GNOME integration: `--desktop` adds installed layouts to the current
   input sources, and `--shortcut` sets the switch key. Shortcut menu offers
-  Super+Space, Alt+Shift, Ctrl+Alt, custom, or keep current.
+  Super+Space, Alt+Shift, Ctrl+Alt, or keep current.
 - `--test` applies a layout immediately with `setxkbmap`.
 - Pure XKB layout sources for the four layouts, with no Compose dependency.
 - 108-position audit, printable layout sheets, and one-page Tecla previews in
