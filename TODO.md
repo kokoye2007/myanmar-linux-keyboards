@@ -1,5 +1,9 @@
 # TODO
 
+## Documentation
+
+- [x] Compare the old and new README and update the guides against the shipped installers and symbol files.
+
 ## Installer
 
 - [x] Add a layout selector for the terminal (interactive menu or layout codes).

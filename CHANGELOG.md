@@ -6,6 +6,8 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Changed
 
+- Restored the README layout comparison, previews, and typing examples. Rewrote the installation, user, troubleshooting, and developer guides for the shipped layouts.
+
 - Consolidated the installer on `main` and development assets on `dev`; updated the README with CLI and Zenity installation instructions.
 
 - Renamed layout group names to remove the `(KeyMagic)` suffix: Eastern Pwo
