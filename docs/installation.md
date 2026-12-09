@@ -103,12 +103,25 @@ For advanced users who want to manually install specific components:
 
 #### XKB Layouts
 ```bash
-# Navigate to the XKB installer directory
+# Install the existing mm variants (kjp, pwo, ksw)
 cd installers/xkb
-
-# Install specific language layouts
 sudo ./install-karen-xkb.sh
+
+# Or install the standalone layouts as separate layouts
+sudo ./install-standalone-xkb.sh
 ```
+
+The standalone installer copies `kjp`, `ksw`, `pwo` and `blk` into
+`/usr/share/X11/xkb/symbols` without changing the `mm` layout or `evdev.xml`.
+Select one directly:
+
+```bash
+setxkbmap -layout kjp   # also ksw, pwo or blk
+```
+
+These layouts may not appear in desktop layout pickers. Use the existing
+`install-karen-xkb.sh` installer if you need `mm` variants in the picker.
+Remove the standalone files with `sudo ./install-standalone-xkb.sh --uninstall`.
 
 #### IBus Tables
 ```bash
