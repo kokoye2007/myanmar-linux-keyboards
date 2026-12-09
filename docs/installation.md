@@ -137,15 +137,15 @@ your current input sources and choose a switch shortcut:
 #   1) Super (Win) + Space   GNOME default, Windows 11 default
 #   2) Alt + Shift           classic Windows, common in KDE
 #   3) Ctrl + Alt            common on some Linux desktops
-#   4) Custom combination
-#   5) Keep current
+#   4) Keep current
+#   5) Skip / cancel
 ```
 
 The same actions can be run non-interactively with flags:
 
 ```bash
 sudo ./install-standalone-xkb.sh --desktop kjp          # add to input sources
-sudo ./install-standalone-xkb.sh --shortcut super kjp   # super, alt, ctrl, custom
+sudo ./install-standalone-xkb.sh --shortcut super kjp   # super, alt or ctrl
 sudo ./install-standalone-xkb.sh --test kjp             # apply with setxkbmap
 ```
 
