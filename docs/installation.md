@@ -123,15 +123,35 @@ Select one directly:
 setxkbmap -layout kjp   # also ksw, pwo or blk
 ```
 
-Optional GNOME integration:
+Optional GNOME integration. After a normal install the script asks whether to
+**set up now**, **test now**, or skip. When you set up, it can add the layouts to
+your current input sources and choose a switch shortcut:
 
 ```bash
-# Add installed layouts to the current input sources
-sudo ./install-standalone-xkb.sh --desktop kjp
+# Post-install prompt:
+#   1) Set up now (add input source and choose shortcut)
+#   2) Test now (apply with setxkbmap)
+#   3) Skip
 
-# Set the switch-input-source shortcut (asks nothing; pass the combination)
-sudo ./install-standalone-xkb.sh --shortcut '<Super>space' kjp
+# Shortcut menu (most common first):
+#   1) Super (Win) + Space   GNOME default, Windows 11 default
+#   2) Alt + Shift           classic Windows, common in KDE
+#   3) Ctrl + Alt            common on some Linux desktops
+#   4) Custom combination
+#   5) Keep current
 ```
+
+The same actions can be run non-interactively with flags:
+
+```bash
+sudo ./install-standalone-xkb.sh --desktop kjp          # add to input sources
+sudo ./install-standalone-xkb.sh --shortcut super kjp   # super, alt, ctrl, custom
+sudo ./install-standalone-xkb.sh --test kjp             # apply with setxkbmap
+```
+
+`--desktop` appends to your current input sources and keeps the existing ones.
+`super` sets the GNOME `switch-input-source` keybinding; `alt` and `ctrl` set
+the XKB `grp:alt_shift_toggle` / `grp:ctrl_alt_toggle` option instead.
 
 These layouts may not appear in desktop layout pickers. Use the existing
 `install-karen-xkb.sh` installer if you need `mm` variants in the picker.
