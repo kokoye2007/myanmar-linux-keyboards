@@ -1,0 +1,18 @@
+# TODO
+
+## Installer
+
+- [ ] Add a layout selector for desktop and terminal use.
+- [ ] Add keycode inspection support.
+- [ ] Add a Zenity-based installer interface.
+- [ ] Register standalone layouts in `evdev.xml` and `evdev.lst` while
+      preserving existing comments and creating backups.
+- [ ] Confirm behavior on Wayland-only sessions.
+
+## Layouts
+
+- [ ] Decide whether Shift+Space should stay blank in Pa'O.
+- [ ] Decide whether Pa'O minus should stay `U+2212` or use ASCII `-`.
+- [ ] Decide whether to restore any of the old `mm` third/fourth levels.
+- [ ] Review Sgaw Shift positions that now produce no text.
+- [ ] Add Western Pwo credit to user-facing documentation as well as the source.

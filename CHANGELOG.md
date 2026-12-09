@@ -1,0 +1,24 @@
+# Changelog
+
+All notable changes to the standalone XKB layouts are recorded here.
+
+## Unreleased
+
+### Changed
+
+- Renamed layout group names to remove the `(KeyMagic)` suffix: Eastern Pwo
+  Karen, Sgaw Karen (Kawthoolei), Western Pwo Karen, and Pa'O.
+- Added layout credit for Khun Htetz Naing to the Western Pwo Karen XKB file.
+
+### Fixed
+
+- Restored Pa'O Shift+R to `၎` (U+104E), slash to `/`, and Shift+slash to `?`,
+  matching the original Pa'O XKB layout.
+
+### Added
+
+- Standalone installer for `kjp`, `ksw`, `pwo`, and `blk`, including
+  `--uninstall` and `DESTDIR` staging support.
+- Pure XKB layout sources for the four layouts, with no Compose dependency.
+- 108-position audit, printable layout sheets, and one-page Tecla previews in
+  PNG and JPG.

@@ -1,8 +1,8 @@
-// Eastern Pwo Karen KeyMagic port.
+// Eastern Pwo Karen XKB layout.
 partial default alphanumeric_keys
 xkb_symbols "kjp" {
     include "us(basic)"
-    name[Group1] = "Eastern Pwo Karen (KeyMagic)";
+    name[Group1] = "Eastern Pwo Karen";
 
     key <AE01> { [ U1041, U1020 ] }; key <AE02> { [ U1042, U100E ] };
     key <AE03> { [ U1043, U100B ] }; key <AE04> { [ U1044, dollar ] };

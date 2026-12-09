@@ -1,8 +1,8 @@
-// PaOStandard.kms on US physical keys. Right Alt selects Pa'O digits.
+// Pa'O XKB layout on US physical keys. Right Alt selects Pa'O digits.
 default partial alphanumeric_keys modifier_keys
 xkb_symbols "default" {
     include "level3(ralt_switch)"
-    name[Group1] = "Pa'O (KeyMagic)";
+    name[Group1] = "Pa'O";
     key <TLDE> { [ U1050, U100E ] };
     key <AE01> { [ U1041, U100D, U116D1 ] };
     key <AE02> { [ U1042, U1052, U116D2 ] };

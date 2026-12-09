@@ -1,8 +1,8 @@
-// Sgaw Karen (Kawthoolei) KeyMagic port.
+// Sgaw Karen (Kawthoolei) XKB layout.
 partial default alphanumeric_keys
 xkb_symbols "ksw" {
     include "us(basic)"
-    name[Group1] = "Sgaw Karen (Kawthoolei, KeyMagic)";
+    name[Group1] = "Sgaw Karen (Kawthoolei)";
 
     key <AE01> { [ U1041, exclam ] }; key <AE02> { [ U1042, at ] };
     key <AE03> { [ U1043, numbersign ] }; key <AE04> { [ U1044, dollar ] };
