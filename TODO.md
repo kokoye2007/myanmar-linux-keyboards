@@ -2,6 +2,8 @@
 
 ## Documentation
 
+- [x] Remove superseded keyboard exports and verify that the current one-page guides still rebuild.
+
 - [x] Compare the old and new README and update the guides against the shipped installers and symbol files.
 
 ## Installer

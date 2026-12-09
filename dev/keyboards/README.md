@@ -9,6 +9,6 @@ Four standalone XKB layouts are available for Karen and Pa'O. The one-page previ
 | Sgaw Karen / Kawthoolei | `ksw` | [Guide](ksw.md) | [PNG](one-page/ksw.png) | [JPG](one-page/ksw.jpg) |
 | Pa'O | `blk` | [Guide](PAO.md) | [PNG](one-page/blk.png) | [JPG](one-page/blk.jpg) |
 
-The upper-left label on each key identifies its physical US key. The large center character is the unshifted output and the upper-right character is the Shift output. Pa'O also uses Right Alt for a third level on the number row. Blank output cells mean that the key produces no text in that state. Keys not overridden by a layout retain the corresponding US output.
+Read the Tecla panels from top to bottom: Normal, Shift, and, for Pa'O, AltGr. The individual screenshots beside this README are the inputs to the one-page guides. Rebuild the PNG and JPG versions from the repository root with `python3 dev/tools/render-karen-layouts.py --one-page`.
 
 These pages document plain XKB output. They do not represent KeyMagic sequences, contextual reordering, autocorrection, or other input-method behavior. Source maps are linked from each guide under `scripts/karen/`; their XKB-visible aliases are in `dev/xkb/symbols/`.
