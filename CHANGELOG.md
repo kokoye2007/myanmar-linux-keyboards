@@ -7,6 +7,8 @@
 - Refreshed the Eastern Pwo IBus layout sheet and added a GTK screenshot of the corrected Shift keys producing `ရ & ဏ`.
 
 - Added the Eastern Pwo IBus layout image, typing guide, and KeyMagic comparison.
+||||||| 283c703
+- Recorded the local Sgaw IBus installation and recheck in `.knowledge/ibus/IBUS-SGAW.md`.
 
 - Western Pwo IBus direct table corrected against KeyMagic fixed bindings, with
   isolated IBus regression tests.
