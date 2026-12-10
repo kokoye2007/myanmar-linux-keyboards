@@ -4,6 +4,8 @@
 
 ### Added
 
+- Refreshed the Eastern Pwo IBus layout sheet and added a GTK screenshot of the corrected Shift keys producing `ရ & ဏ`.
+
 - Added the Eastern Pwo IBus layout image, typing guide, and KeyMagic comparison.
 
 - Western Pwo IBus direct table corrected against KeyMagic fixed bindings, with
@@ -15,7 +17,9 @@
 
 ### Fixed
 
-- Aligned Eastern Pwo IBus fixed outputs with KeyMagic, including Shift+Y's two-code-point output and Shift+R to U+105F.
+- Rebuilt the Eastern Pwo KeyMagic `.km2` so users loading the binary get the corrected Shift bindings, including Shift+R (`U+105F`).
+
+- Updated Eastern Pwo IBus and KeyMagic source: Shift+Y types ရ (U+101B), Shift+7 types `&` (U+0026), and Shift+P types ဏ (U+100F). Shift+R remains U+105F.
 
 - Sgaw unshifted `n` now emits `ဉ` (`U+1009`) as specified by its active
   KeyMagic rule.

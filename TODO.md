@@ -2,8 +2,12 @@
 
 ## IBus
 
+- [x] Verify the corrected Eastern Pwo Shift keys in GTK, capture the result, and update the layout sheet.
+
 - [x] Compare Eastern Pwo fixed mappings with KeyMagic and generate the layout and typing guide.
+- [x] Pin the expected Shift+Y, Shift+7, and Shift+P outputs in the private IBus regression test.
 - [ ] Test the Eastern Pwo table in a live desktop session.
+- [x] Read back the installed IBus database and check the rebuilt KeyMagic binary against the four verified Shift bindings.
 - [ ] Compare Eastern Pwo contextual rule revisions before adding reordering support.
 
 - [x] Compare Western Pwo fixed mappings against KeyMagic and verify compiled

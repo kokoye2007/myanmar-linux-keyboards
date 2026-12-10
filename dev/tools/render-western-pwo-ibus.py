@@ -38,7 +38,7 @@ def main():
 
     sequences = [k for rows in ROWS for row in rows for k in row if len(table.get(k, k)) > 1]
     extra_rows = max(0, (len(sequences) + 3) // 4 - 2)
-    height = 1380 + 120 * extra_rows
+    height = 1380 + 120 * extra_rows if sequences else 1060
     svg = ET.Element('svg', xmlns='http://www.w3.org/2000/svg', width='1600', height=str(height))
 
     def rect(x, y, w, h, color, radius=0):
@@ -76,7 +76,8 @@ def main():
         raise ValueError('Space no longer passes through')
     rect(318, 927, 845, 45, '#deded9', 6)
     text(740, 957, 'Space  /  pass-through on both layers', 22, **{'text-anchor': 'middle'})
-    text(48, 1033, 'Single keys with multi-code-point output', 30)
+    if sequences:
+        text(48, 1033, 'Single keys with multi-code-point output', 30)
     for i, key in enumerate(sequences):
         x, y = 48 + (i % 4) * 378, 1060 + (i // 4) * 120
         rect(x, y, 364, 105, '#e6ebe6', 6)

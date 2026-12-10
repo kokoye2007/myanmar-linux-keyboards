@@ -64,8 +64,10 @@ def exercise(layout):
     rules = fixed_rules(directory / 'keymagic' / (source + '.kms'))
     if rules.get(' ') != (False, ' ') or (layout in ('pwo', 'kjp') and not {'#', '='} <= rules.keys()):
         raise ValueError('Missing required fixed KMS bindings')
-    if layout == 'kjp' and rules.get('P') != (True, '\u106e'):
-        raise ValueError('Eastern Pwo KMS Shift+P must emit U+106E')
+    if layout == 'kjp':
+        for key, expected in {'Y': '\u101b', '&': '\u0026', 'P': '\u100f', 'R': '\u105f'}.items():
+            if rules.get(key) != (True, expected):
+                raise ValueError(f'Eastern Pwo shifted {key!r} must emit U+{ord(expected):04X}')
     # A unique engine name prevents a system-installed table shadowing this DB.
     db = Path.cwd() / (Path.cwd().name + '.db')
     subprocess.run(['ibus-table-createdb', '-n', db, '-s',
