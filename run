@@ -65,8 +65,7 @@ for code in "${codes[@]}"; do
         if [[ $backend == ibus ]]; then label+=' (direct table)'; fi
     fi
     case "$backend:$code" in
-        xkb:kjp) detail='Shift+P types ဏ; Shift+Y types ရ.' ;;
-        ibus:kjp) detail='Shift+P types ၮ; Shift+Y types the two signs ါဲ together.' ;;
+        xkb:kjp|ibus:kjp) detail='Shift+Y types ရ; Shift+7 types &; Shift+P types ဏ.' ;;
         xkb:ksw) detail='Period types the Sgaw tone mark ၣ (U+1063).' ;;
         ibus:ksw) detail='Shift+M types န့ၣ် in one press.' ;;
         xkb:pwo) detail='Press ] then unshifted k to type ှု.' ;;

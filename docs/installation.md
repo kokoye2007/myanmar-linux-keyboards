@@ -16,7 +16,9 @@ The launcher prepares the selected files before requesting authorization to inst
 
 **Activate IBus:** Start a new IBus-enabled desktop session, then add the installed engine in your input-method picker and switch to it. The direct tables are named `EasternPwoKaren`, `SgawKaren`, and `WestPwoKaren`. For the contextual engine select **Western Pwo Karen (contextual)** or run `ibus engine western-pwo-context` in that session. Test in an IBus-aware text field.
 
-**Eastern Pwo check:** Press Shift+P and Shift+Y separately. Standalone XKB `kjp` gives `ဏ` and `ရ`; the `kjp` IBus table gives `ၮ` and the two signs `ါဲ` (U+102B U+1032). Shift+P alone is ambiguous because legacy `mm(kjp)` also gives `ၮ`. For a Western Pwo context check, type `k`, `d`, then Space: the contextual engine commits U+102D U+102F before the space, while the direct table keeps U+102F U+102D. Only pending marks are reordered, never pasted or already committed text. See the [contextual engine notes](../scripts/karen/western-pwo/ibus-context/README.md) for editing and focus behavior.
+**Eastern Pwo check:** In standalone XKB `kjp` and the direct IBus table, Shift+Y types `ရ` (U+101B), Shift+7 types `&` (U+0026), and Shift+P types `ဏ` (U+100F). If Shift+P types `ၮ` (U+106E), check whether the legacy `mm(kjp)` layout is selected.
+
+For a Western Pwo context check, type `k`, `d`, then Space: the contextual engine commits U+102D U+102F before the space, while the direct table keeps U+102F U+102D. Only pending marks are reordered, never pasted or already committed text. See the [contextual engine notes](../scripts/karen/western-pwo/ibus-context/README.md) for editing and focus behavior.
 
 ## Standalone XKB prerequisites
 

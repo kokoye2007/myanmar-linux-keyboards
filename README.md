@@ -8,7 +8,7 @@ The examples and previews below are for standalone XKB on physical US key positi
 
 | Keyboard | Install code | Try this key | One-page preview |
 |---|---|---|---|
-| Eastern Pwo Karen | `kjp` | Shift+P → `ဏ`; Shift+Y → `ရ` | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/kjp.png) |
+| Eastern Pwo Karen | `kjp` | Shift+Y → `ရ`; Shift+7 → `&`; Shift+P → `ဏ` | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/kjp.png) |
 | Sgaw Karen (Kawthoolei) | `ksw` | Period → `ၣ` (Sgaw Karen tone mark Hathi) | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/ksw.png) |
 | Western Pwo Karen | `pwo` | Type `]` then `k` for `ှု` (medial Ha + vowel U) | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/pwo.png) |
 | Pa'O | `blk` | Right Alt+2 → Pa'O digit two (`U+116D2`); Shift+R → `၎` | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/blk.png) |
@@ -31,7 +31,7 @@ Run `./run` in a terminal or `./run -g` for Zenity. Both menus explain the same 
 |---|---|
 | **Standalone XKB** (`kjp`, `ksw`, `pwo`, `blk`) | Use the layouts pictured above. A key selects a symbol; XKB does not reorder earlier text or expand KeyMagic shortcuts. |
 | **Legacy XKB** (`mm` variants) | Keep an existing Karen layout under Burmese, such as `mm(kjp)`. Its bindings differ: for example, legacy Eastern Pwo Shift+P types `ၮ`, not `ဏ`. |
-| **Direct IBus tables** (`kjp`, `ksw`, `pwo`) | One key can produce several characters in a fixed order. Eastern Pwo Shift+P types `ၮ` and Shift+Y types `ါဲ`; Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`. |
+| **Direct IBus tables** (`kjp`, `ksw`, `pwo`) | Eastern Pwo matches the three `kjp` examples above. One key can produce several characters in other tables: Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`. |
 | **Contextual IBus** (`pwo-context`) | Uses the Western Pwo table keys but reorders certain pending vowel and medial marks. It does not rewrite committed text. |
 | **KeyMagic** | Separate sources remain in the [language folders](scripts/karen/); neither launcher backend installs KeyMagic. |
 

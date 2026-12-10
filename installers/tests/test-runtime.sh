@@ -38,6 +38,18 @@ for ui in cli gui; do
         else
             case $code in kjp) name=eastern-pwo-karen;; ksw) name=sgaw-karen;; pwo) name=western-pwo-karen;; esac
             expected=("ibus-table/tables/$name.db" "ibus-table/icons/$code.png")
+            if [[ $code == kjp ]]; then
+                python3 - "$share/${expected[0]}" <<'PY'
+import sqlite3
+import sys
+
+with sqlite3.connect(sys.argv[1]) as db:
+    rows = db.execute('SELECT tabkeys, phrase FROM phrases').fetchall()
+assert len(rows) == len(dict(rows)) == 92
+for key, value in {'Y': '\u101b', '&': '&', 'P': '\u100f', 'R': '\u105f'}.items():
+    assert dict(rows)[key] == value, (key, dict(rows)[key], value)
+PY
+            fi
         fi
         for file in "${expected[@]}"; do [[ -s $share/$file ]]; done
         [[ $(find "$share" -type f | wc -l) -eq ${#expected[@]} ]]
