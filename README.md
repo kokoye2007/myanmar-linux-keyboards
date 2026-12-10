@@ -27,6 +27,8 @@ Choose a keyboard by number or code. To skip the selection menu, pass one or mor
 
 ## Which input method?
 
+For Western Pwo **IBus** (fixed multi-character output or contextual mark ordering), use the [Western Pwo IBus installer](docs/installation.md#western-pwo-ibus). It is separate from the XKB installers above. See the [Western Pwo IBus typing guide](dev/keyboards/ibus/pwo/README.md).
+
 | Method | When to use it |
 |---|---|
 | **Standalone XKB** (`kjp`, `ksw`, `pwo`, `blk`) | Use the layouts pictured above. A key selects a symbol; XKB does not reorder earlier text or expand KeyMagic shortcuts. |
