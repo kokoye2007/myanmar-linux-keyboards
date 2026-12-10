@@ -17,6 +17,18 @@ Blue keys have table entries; gray keys pass through. A dotted circle supports c
 
 Press Shift+F once to enter both code points. The table follows OU-Shan on these keys. The digit row deliberately departs from both OU-Shan and XKB: `0`–`9` type Shan digits U+1090–U+1099.
 
+## Typing check
+
+![GTK text entry showing Shan digits 1-0, then u a, then Shift+F with Shan Standard IBus active.](typing.png)
+
+The screenshot shows a real GTK text entry with `table:shan-standard` active. Typing `1234567890`, Space, `ua`, Space, Shift+F produced `႑႒႓႔႕႖႗႘႙႐ ၵေ ႂ်` (`U+1091`–`U+1099`, `U+1090`, space, `U+1075 U+1031`, space, `U+1082 U+103A`). To reproduce it in an isolated Xvfb/IBus session, run:
+
+```sh
+/usr/bin/python3 dev/tools/render-shan-typing.py
+```
+
+The script compiles a private database, activates the engine, asserts the committed text, and then writes `typing.png`. It needs `/usr/bin/python3` with GI (IBus and GTK 3), `ibus-table`, `xvfb-run`, `xauth`, `dbus-run-session`, `xdotool`, a window manager (`metacity`), and ImageMagick. It does not install anything or touch the live desktop.
+
 ## Typing order
 
 Type `u`, then `a` for U+1075 U+1031. Typing `a`, then `u` produces U+1031 U+1075 instead: the table does not reorder vowels. Similarly, `u`, `s` produces U+1075 U+1084. Neither `a` nor `s` inserts OU-Shan's temporary U+200B marker.

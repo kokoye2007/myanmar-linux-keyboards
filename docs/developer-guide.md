@@ -52,7 +52,10 @@ Run these from the repository root. The installer suite needs Python 3.10+ and `
 /usr/bin/python3 dev/tools/test-shan-installer.py
 /usr/bin/python3 dev/tools/test-western-pwo-ibus.py --layout shn
 /usr/bin/python3 dev/tools/render-western-pwo-ibus.py --layout shn
+/usr/bin/python3 dev/tools/render-shan-typing.py
 bash installers/tests/test-runtime.sh
 ```
 
 The staging suite checks CLI codes, menu numbers, names, mixed selections and Zenity arguments using real compiled databases. It checks all 93 mappings and engine metadata and exercises cancellation, compiler failure and the existing Western Pwo contextual choice. The runtime test activates an isolated engine under temporary HOME/XDG directories and a private display and session bus. Neither test changes the active desktop keyboard.
+
+`render-shan-typing.py` captures the GTK typing screenshot used in the guide. It asserts the committed text before writing the image, so a failing mapping does not produce a misleading screenshot.
