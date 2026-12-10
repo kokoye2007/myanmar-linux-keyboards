@@ -14,19 +14,21 @@ Shan Standard is an immediate-commit IBus table. It follows the fixed one-key ru
 
 OU-Shan's unshifted and shifted letter bindings agree with `mm(shn)` except at Shift+F, Shift+H, and Shift+K. For those three keys, the fixed OU-Shan outputs are retained: `U+1082 U+103A`, `U+1036`, and `U+A9E6`. XKB instead emits `U+1082`, `U+1037`, and `U+1012` respectively. The independent expected fixture records this chosen policy.
 
+The digit row is a deliberate departure from both OU-Shan and XKB: `0` through `9` emit Shan digits `U+1090` through `U+1099`. OU-Shan keeps ASCII digits on the base layer and exposes Shan digits only through its grave-prefix state; XKB `mm(shn)` also keeps ASCII digits. The fixture records the requested direct digits, and the source comparator treats the ten digit keys as intentional overrides.
+
 OU-Shan maps `a` and `s` through temporary `U+200B` prefixes to support vowel-E reordering. The table emits `U+1031` and `U+1084` directly, avoiding invisible temporary characters. The comparator database differs substantially and also uses a temporary `U+200B` on `t`; it was inspected read-only and not used to populate the table.
 
 The grave/backtick prefix, special grave sequences, mark reordering, and context-sensitive backspace/autocorrection rules are deferred. This direct table has no prefix state and cannot implement those rules faithfully. Space and unmapped keys pass through to the application.
 
 ## Comparison method and counts
 
-The checked-in `dev/tools/shn_fixture.py` fixture uses explicit hexadecimal code points transcribed from the fixed one-key rules in OU-Shan.kms, independently of the table's glyph rows. It removes the two temporary `U+200B` prefixes from `a` and `s`, assumes US key positions, treats Space as pass-through, and excludes the grave state trigger. `test-western-pwo-ibus.py --layout shn` compares every compiled database row against it, then exercises normal and shifted keys in a private Xvfb/IBus session. Shifted letters use uppercase keysyms and shifted punctuation uses its actual symbol keysym, both with `SHIFT_MASK`. This tests engine events, not physical XKB translation, Caps Lock, AltGr or a desktop client.
+The checked-in `dev/tools/shn_fixture.py` fixture uses explicit hexadecimal code points transcribed from the fixed one-key rules in OU-Shan.kms, independently of the table's glyph rows. It removes the two temporary `U+200B` prefixes from `a` and `s`, applies the requested Shan digits `U+1090`–`U+1099` on `0`–`9`, assumes US key positions, treats Space as pass-through, and excludes the grave state trigger. `test-western-pwo-ibus.py --layout shn` compares every compiled database row against it, then exercises normal and shifted keys in a private Xvfb/IBus session. Shifted letters use uppercase keysyms and shifted punctuation uses its actual symbol keysym, both with `SHIFT_MASK`. This tests engine events, not physical XKB translation, Caps Lock, AltGr or a desktop client.
 
 Verified counts:
 
-- KMS: 97 Unicode direct-rule occurrences, 93 unique bindings, 4 identical duplicates. All 93 agree with the fixture after the two deliberate prefix omissions. The literal Space rule adds a 94th fixture binding. There is one multi-code-point output, Shift+F.
-- XKB: 94 Normal/Shift positions, 93 shared direct bindings, 90 exact matches and 3 differences (F, H, K). Grave is excluded from the direct fixture; Space is inherited by XKB.
-- Comparator DB: 203 rows, 76 unique single-key bindings, 74 exact matches and 2 differences (H emits U+1037 there; t emits U+200B U+1022). There are 18 fixture-only keys including Space. Its other 127 rows are outside the single-key comparison.
+- KMS: 97 Unicode direct-rule occurrences, 93 unique bindings, 4 identical duplicates. All 93 agree with the fixture after the two deliberate prefix omissions and the ten Shan-digit overrides. The literal Space rule adds a 94th fixture binding. There is one multi-code-point output, Shift+F.
+- XKB: 94 Normal/Shift positions, 93 shared direct bindings, 80 exact matches and 13 differences: F, H, K, and the digit row `0`–`9`. Grave is excluded from the direct fixture; Space is inherited by XKB.
+- Comparator DB: 203 rows, 76 unique single-key bindings, 64 exact matches and 12 differences: H (emits U+1037 there), t (emits U+200B U+1022), and the ten intentional digit overrides. There are 18 fixture-only keys including Space. Its other 127 rows are outside the single-key comparison.
 - Private runtime: 93/93 database rows exact, 93/93 mapped presses commit exact output; Space and grave pass through; 95/95 releases are unhandled with no commits. All 95 printable ASCII presses and releases are exercised.
 - Layout: generated PNG is 1600 by 1380 with the title **Shan Standard**; the renderer validates all 94 keycap labels plus the Shift+F detail against the table. Visual image review was unavailable in this session.
 

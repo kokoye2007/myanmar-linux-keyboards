@@ -2,11 +2,13 @@
 
 
 def fixed_outputs():
-    # The other direct punctuation and all digits are ASCII identity rules.
+    # Punctuation is ASCII identity. Digits use Shan digits U+1090-U+1099.
     # Space is passed through; grave starts a KMS state, not a direct rule.
     shifted = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ~!@#$%^&*()_+{}|:"<>?'
     rules = {chr(n): (chr(n) in shifted, chr(n)) for n in range(32, 127)
-             if chr(n) != '`'}
+             if chr(n) != '`' and not chr(n).isdigit()}
+    for digit in range(10):
+        rules[str(digit)] = False, chr(0x1090 + digit)
     for keys, points in (
         ('qwertyuiop', '1078 1010 107C 1019 1022 1015 1075 1004 101D 1081'),
         ('QWERTYUIOP', 'AA61 107B A9E3 109E 103C 107F 1077 101B 101E 1080'),

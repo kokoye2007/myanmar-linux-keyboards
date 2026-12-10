@@ -32,7 +32,7 @@ For Shan Standard, choose `2` (IBus), then `6`, `shn`, or `Shan Standard`. See t
 | Method | When to use it |
 |---|---|
 | **Standalone XKB** (`kjp`, `ksw`, `pwo`, `blk`) | Use the layouts pictured above. A key selects a symbol; XKB does not reorder earlier text or expand KeyMagic shortcuts. |
-| **Direct IBus tables** (`kjp`, `ksw`, `pwo`, `blk`, `shn`) | Fixed output per key, sometimes several characters. Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`; Pa'O Shift+R types `၎င်း`; Shan Shift+F types U+1082 U+103A. Pa'O direct input has no AltGr layer; use the XKB layout for Right Alt+digits. |
+| **Direct IBus tables** (`kjp`, `ksw`, `pwo`, `blk`, `shn`) | Fixed output per key, sometimes several characters. Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`; Pa'O Shift+R types `၎င်း`; Shan Shift+F types U+1082 U+103A and its digit row types U+1090–U+1099. Pa'O direct input has no AltGr layer; use the XKB layout for Right Alt+digits. |
 | **Contextual IBus** (`pwo-context`) | Uses the Western Pwo table keys but reorders certain pending vowel and medial marks. It does not rewrite committed text. |
 | **KeyMagic** | Separate sources remain in the [language folders](scripts/karen/); neither launcher backend installs [KeyMagic](https://keymagic.net). |
 

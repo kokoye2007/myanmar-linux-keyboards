@@ -41,6 +41,7 @@
 ## Shan Standard IBus
 
 - [x] Add the 93 OU-Shan direct mappings with Ours-Uni-Team credit and omit temporary U+200B from a/s.
+- [x] Map the Shan digit row `0`–`9` to U+1090–U+1099, overriding OU-Shan and XKB ASCII digits.
 - [x] Include Shan in the CLI and Zenity selector as choice 6; support its code and name and retain existing menu numbers.
 - [x] Route `install-specific.sh shan` and `shn` to the shared IBus installer.
 - [x] Include knowledge notes, source comparison, typing guide, tests, renderer and the Shan Standard PNG on `main`.

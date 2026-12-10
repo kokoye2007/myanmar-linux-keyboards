@@ -4,7 +4,7 @@
 
 ![Shan Standard Normal and Shift layers, with the Shift+F combined output.](layout.png)
 
-Blue keys have table entries; gray keys pass through. A dotted circle supports combining signs on the sheet only and is never typed. Space and backtick pass through; Shift+backtick emits a literal tilde. Digits remain ASCII `0` through `9`.
+Blue keys have table entries; gray keys pass through. A dotted circle supports combining signs on the sheet only and is never typed. Space and backtick pass through; Shift+backtick emits a literal tilde. The digit row types Shan digits: `0` through `9` produce U+1090 through U+1099.
 
 ## Key differences from XKB
 
@@ -13,8 +13,9 @@ Blue keys have table entries; gray keys pass through. A dotted circle supports c
 | Shift+F | U+1082 U+103A | U+1082 |
 | Shift+H | U+1036 | U+1037 |
 | Shift+K | U+A9E6 | U+1012 |
+| `0`–`9` | Shan digits U+1090–U+1099 | ASCII `0`–`9` |
 
-Press Shift+F once to enter both code points. The table follows OU-Shan on these keys.
+Press Shift+F once to enter both code points. The table follows OU-Shan on these keys. The digit row deliberately departs from both OU-Shan and XKB: `0`–`9` type Shan digits U+1090–U+1099.
 
 ## Typing order
 
