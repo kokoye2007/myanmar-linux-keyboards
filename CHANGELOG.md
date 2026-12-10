@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the standalone XKB layouts are recorded here.
+Notable changes to the keyboards and installers are recorded here.
 
 ## Unreleased
 
@@ -23,6 +23,8 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Added
 
+- `./run` and `./run -g` share input-method and keyboard menus with language-specific examples. They install selected standalone XKB layouts, direct Karen IBus tables, or the Western Pwo contextual engine without switching the active input source.
+- Added activation instructions and an Eastern Pwo Shift+P / Shift+Y check to distinguish standalone XKB from direct IBus.
 - Standalone installer for `kjp`, `ksw`, `pwo`, and `blk`, including
   `--uninstall` and `DESTDIR` staging support.
 - Interactive layout selection (`1-4` or `a`) and direct installation by code

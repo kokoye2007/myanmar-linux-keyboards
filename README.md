@@ -1,10 +1,10 @@
 # Myanmar Linux Keyboards
 
-Type Eastern Pwo Karen, Sgaw Karen, Western Pwo Karen, and Pa'O on a Linux desktop using standalone XKB layouts. Each layout works without IBus, KeyMagic, or a custom Compose file. You can install one without replacing the system's Burmese (`mm`) keyboard.
+Type Eastern Pwo Karen, Sgaw Karen, Western Pwo Karen, and Pa'O on Linux with standalone XKB layouts, or choose IBus for the three Karen languages. The XKB layouts work without IBus, KeyMagic, or a custom Compose file and leave the system's Burmese (`mm`) keyboard intact.
 
 ## Choose your keyboard
 
-The previews show the Normal and Shift layers on physical US key positions. Pa'O also has an AltGr layer for its digits.
+The examples and previews below are for standalone XKB on physical US key positions. Pa'O also has an AltGr layer for its digits.
 
 | Keyboard | Install code | Try this key | One-page preview |
 |---|---|---|---|
@@ -18,12 +18,12 @@ The previews show the Normal and Shift layers on physical US key positions. Pa'O
 ```sh
 git clone https://github.com/kokoye2007/myanmar-linux-keyboards.git
 cd myanmar-linux-keyboards
-sudo ./installers/xkb/install-standalone-xkb.sh
+./run
 ```
 
-Choose a keyboard by number or code. To skip the selection menu, pass one or more codes, for example `sudo ./installers/xkb/install-standalone-xkb.sh ksw blk`. For a graphical checklist, run `sudo ./installers/xkb/install-standalone-xkb-gui.sh` instead (requires Zenity).
+Run `./run` in a terminal or `./run -g` for Zenity. Both menus explain the same choices: select `xkb` or `ibus`, then one or more keyboard codes (space-separated in the terminal). Start as your desktop user; authorization is requested only to install system files.
 
-**Installing is not the same as switching.** After installing, you can add the selected layouts to your existing GNOME input sources, test on X11, or skip desktop changes. On X11, `setxkbmap -layout ksw` selects Sgaw for the current session. On native Wayland, use the compositor's input settings instead. The installer does not register entries in `evdev.xml`, so a desktop picker may not list the codes. See the [installation guide](docs/installation.md) for dependencies, desktop setup, and removal.
+**Installing does not switch keyboards.** For XKB, select the layout in your desktop session; for IBus, start a fresh IBus session and select the installed engine. The [installation guide](docs/installation.md) covers activation, picker limitations, and the separate XKB installer with its optional desktop setup prompt.
 
 ## Which input method?
 
@@ -31,7 +31,9 @@ Choose a keyboard by number or code. To skip the selection menu, pass one or mor
 |---|---|
 | **Standalone XKB** (`kjp`, `ksw`, `pwo`, `blk`) | Use the layouts pictured above. A key selects a symbol; XKB does not reorder earlier text or expand KeyMagic shortcuts. |
 | **Legacy XKB** (`mm` variants) | Keep an existing Karen layout under Burmese, such as `mm(kjp)`. Its bindings differ: for example, legacy Eastern Pwo Shift+P types `ၮ`, not `ဏ`. |
-| **IBus tables and KeyMagic sources** | The [language folders](scripts/karen/) contain separate input-method resources. They are not installed by the standalone XKB installer. |
+| **Direct IBus tables** (`kjp`, `ksw`, `pwo`) | One key can produce several characters in a fixed order. Eastern Pwo Shift+P types `ၮ` and Shift+Y types `ါဲ`; Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`. |
+| **Contextual IBus** (`pwo-context`) | Uses the Western Pwo table keys but reorders certain pending vowel and medial marks. It does not rewrite committed text. |
+| **KeyMagic** | Separate sources remain in the [language folders](scripts/karen/); neither launcher backend installs KeyMagic. |
 
 ## Guides and development
 

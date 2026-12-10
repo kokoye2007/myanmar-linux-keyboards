@@ -2,6 +2,8 @@
 
 ## Documentation
 
+- [x] Document the shared `./run` and `./run -g` menus, activation after install, and the Eastern Pwo typing check for XKB versus direct IBus.
+- [ ] Verify picker discovery and typing in a live IBus session for the three direct tables and the Western Pwo contextual engine.
 - [x] Compare the old and new README and update the guides against the shipped installers and symbol files.
 
 ## Installer

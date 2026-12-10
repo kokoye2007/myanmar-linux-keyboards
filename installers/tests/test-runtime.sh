@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo=$(realpath -- "$(dirname -- "$0")/../..")
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+export DESTDIR="$tmp/staged root" PATH="$tmp/bin:$PATH" CALLS="$tmp/forbidden"
+mkdir -p "$tmp/bin" "$tmp/temp files"
+export TMPDIR="$tmp/temp files"
+for cmd in pkexec sudo ibus ibus-daemon pkill gsettings setxkbmap; do
+    # shellcheck disable=SC2016 # CALLS is expanded by the stub.
+    printf '#!/bin/sh\ntouch "$CALLS"\nexit 99\n' > "$tmp/bin/$cmd"
+done
+cat > "$tmp/bin/zenity" <<'STUB'
+#!/usr/bin/env bash
+case " $* " in
+    *' --info '*|*' --error '*) exit 0 ;;
+esac
+IFS= read -r answer || exit 1
+[[ $answer != cancel ]] || exit 1
+printf '%s\n' "$answer"
+STUB
+chmod +x "$tmp/bin/"*
+ln -s "$repo" "$tmp/release tree"
+run="$tmp/release tree/run"
+for ui in cli gui; do
+    args=(); [[ $ui == cli ]] || args=(-g)
+    for choice in xkb:kjp xkb:ksw xkb:pwo xkb:blk ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context; do
+        backend=${choice%:*}; code=${choice#*:}
+        rm -rf -- "$DESTDIR"
+        printf '%s\n' "$backend" "$code" | "$run" "${args[@]}"
+        share=$DESTDIR/usr/share
+        if [[ $backend == xkb ]]; then
+            expected=("X11/xkb/symbols/$code")
+        elif [[ $code == pwo-context ]]; then
+            expected=(ibus/component/western-pwo-context.xml ibus-table/icons/pwo.png
+                myanmar-linux-keyboards/western-pwo/{ibus-context/western_pwo.py,ibus-table/western-pwo-karen.txt})
+            [[ -x $share/${expected[2]} ]]
+        else
+            case $code in kjp) name=eastern-pwo-karen;; ksw) name=sgaw-karen;; pwo) name=western-pwo-karen;; esac
+            expected=("ibus-table/tables/$name.db" "ibus-table/icons/$code.png")
+        fi
+        for file in "${expected[@]}"; do [[ -s $share/$file ]]; done
+        [[ $(find "$share" -type f | wc -l) -eq ${#expected[@]} ]]
+    done
+    rm -rf -- "$DESTDIR"
+    if printf 'ibus\nkjp blk\n' | "$run" "${args[@]}"; then exit 1; fi
+    printf 'ibus\ncancel\n' | "$run" "${args[@]}"
+    [[ ! -e $DESTDIR ]]
+    printf 'xkb\nkjp ksw\n' | "$run" "${args[@]}"
+    [[ -s $DESTDIR/usr/share/X11/xkb/symbols/kjp && -s $DESTDIR/usr/share/X11/xkb/symbols/ksw ]]
+done
+printf '#!/bin/sh\nexit 1\n' > "$tmp/bin/ibus-table-createdb"
+chmod +x "$tmp/bin/ibus-table-createdb"
+rm -rf -- "$DESTDIR"
+if printf 'ibus\nkjp\n' | "$run" --gui; then exit 1; fi
+[[ ! -e $DESTDIR ]]
+[[ ! -e $CALLS ]]
+printf '%s\n' 'Runtime installer regression passed.'
