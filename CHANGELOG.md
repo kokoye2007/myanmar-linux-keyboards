@@ -29,6 +29,8 @@ All notable changes to the standalone XKB layouts and IBus keyboards are recorde
 
 ### Changed
 
+- Standardized the Pa'O direct IBus display name and preview title as “Pa'O”.
+
 - Organized IBus research by keyboard under `.knowledge/<language>/` and linked research, regressions, and typing guides from the developer guide.
 - Removed superseded Karen PNG, SVG, and PDF diagrams from `dev/keyboards/`. Current one-page PNG/JPG guides and Tecla screenshot inputs remain available.
 - Restored the README layout comparison, previews, and typing examples. Rewrote installation, user, troubleshooting, and developer guides for the shipped layouts.

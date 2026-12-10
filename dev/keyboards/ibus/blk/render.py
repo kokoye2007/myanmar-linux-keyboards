@@ -35,7 +35,7 @@ def render() -> None:
     myanmar = ImageFont.truetype("NotoSansMyanmar-Regular.ttf", 36)
     image = Image.new("RGB", (1480, 1010), "#f4f6f5")
     draw = ImageDraw.Draw(image)
-    draw.text((32, 18), "Pa'O Karen  /  IBus direct table", font=latin.font_variant(size=36), fill="#163835")
+    draw.text((32, 18), "Pa'O  /  IBus direct table", font=latin.font_variant(size=36), fill="#163835")
     draw.text((32, 72), "Small: US input key     Large: output     Dotted circle: mark carrier only     Gray key: no table entry", font=latin, fill="#385854")
     for panel, (title, rows) in enumerate((("Base", BASE), ("Shift", SHIFT))):
         top = 125 + panel * 442

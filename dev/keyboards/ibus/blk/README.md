@@ -1,4 +1,4 @@
-# Pa'O Karen (`blk`): IBus direct table
+# Pa'O (`blk`): IBus direct table
 
 The [direct table](../../../../scripts/karen/pa-o/ibus-table/pao-karen.txt) follows the measured `PaOStandard.kms` empty-composition outputs across 47 US physical keys and their normal/Shift levels. Its 92 explicit rows use literal Unicode strings, including `#` → `ဋ` (U+100B). Fullwidth `？` and `＊` reserve wildcard behavior. Each mapped press commits its entire output immediately.
 
@@ -12,7 +12,7 @@ The [direct table](../../../../scripts/karen/pa-o/ibus-table/pao-karen.txt) foll
 | Shift+semicolon (`:`) | `ဂ` (U+1002). |
 | Shift+F | Virama `္` (U+1039). |
 | Shift+J | Vowel sign `ဲ` (U+1032). |
-| Comma | Pa'O Karen tone `ꩻ` (U+AA7B). Shift+comma types `၊` (U+104A). |
+| Comma | Pa'O tone `ꩻ` (U+AA7B). Shift+comma types `၊` (U+104A). |
 | Period | Rumai Palaung tone `ႏ` (U+108F), used in Pa'O. Shift+period types `။` (U+104B). |
 | Slash | `/` and Shift+slash (`?`) intentionally have no table rows and pass through as US punctuation. The KMS runtime consumes both without inserting text. Space also passes through. |
 

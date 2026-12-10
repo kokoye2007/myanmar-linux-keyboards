@@ -14,16 +14,16 @@ SERIAL_NUMBER = 20261210
 ICON = ibus-table.png
 
 ### The default name of this table
-NAME = PaOKaren
+NAME = Pa'O
 
 ### The local names of this table
-NAME.blk_MM = PaOKaren
-NAME.en_US = PaOKaren
+NAME.blk_MM = Pa'O
+NAME.en_US = Pa'O
 
 ### Description
-DESCRIPTION = Pa'O Karen keyboard
-DESCRIPTION.blk_MM = Pa'O Karen keyboard
-DESCRIPTION.en_US = Pa'O Karen keyboard
+DESCRIPTION = Pa'O keyboard
+DESCRIPTION.blk_MM = Pa'O keyboard
+DESCRIPTION.en_US = Pa'O keyboard
 
 ### Supported languages by this table
 LANGUAGES = blk
