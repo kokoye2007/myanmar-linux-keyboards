@@ -1,19 +1,12 @@
-# Sgaw Karen IBus mapping research
+# Sgaw Karen IBus
 
-Scope: direct IBus table and fixed-key comparison. Related fixed layout files
-live in `scripts/karen/sgaw/`; its guide is under `dev/keyboards/ibus/ksw/`.
+Scope: direct table and fixed-key comparison. Sources in `scripts/karen/sgaw/`; guide in `dev/keyboards/ibus/ksw/`.
 
-The Sgaw table is compared with the active fixed-key rules in `scripts/karen/sgaw/keymagic/Sgaw-Kawthoolei_ksw.kms`. The source defines 76 fixed bindings including Space: 61 single-code-point outputs and 15 outputs containing multiple code points.
+Compared with `scripts/karen/sgaw/keymagic/Sgaw-Kawthoolei_ksw.kms`: 76 fixed bindings including Space, of which 61 are single-code-point and 15 multi-code-point. The corrected table has 75 rows; Space passes through and every other fixed row matches the KMS output.
 
-The corrected table has 75 rows. Space passes through to the application. Every other fixed row matches the KMS output and the isolated IBus test commits it exactly. The table test covers physical US keysyms, not XKB translation or desktop settings:
+The 15 combined outputs:
 
-```sh
-/usr/bin/python3 dev/tools/test-western-pwo-ibus.py --layout ksw
-```
-
-The 15 combined outputs are:
-
-| Input | Unicode sequence |
+| Input | Unicode |
 |---|---|
 | `a` | `1012 103A` |
 | `m` | `1065 103A` |
@@ -31,12 +24,10 @@ The 15 combined outputs are:
 | `:` | `1012 102E 1038` |
 | `>` | `1062 103A` |
 
-The KMS also has 10 order-changing rules and 5 contextual `f` rules. The direct table does not rewrite earlier committed text. This branch does not add a Sgaw contextual engine yet. The table accepts `<` and `>` as input after adding them to `VALID_INPUT_CHARS`; `*` remains a literal Sgaw input and needs separate wildcard testing if the table configuration changes.
+The KMS also has 10 order-changing and 5 contextual `f` rules; the direct table does not rewrite committed text, and there is no Sgaw contextual engine. `<` and `>` were added to `VALID_INPUT_CHARS`; `*` remains a literal input and needs wildcard testing if that setting changes.
 
-## Local GTK test
+```sh
+/usr/bin/python3 dev/tools/test-western-pwo-ibus.py --layout ksw
+```
 
-Recheck: the installed database passed SQLite `quick_check` and contains `n` → `ဉ`, `<` → `,`, and `>` → `ၢ်`. GNOME still lists `table:sgaw-karen`. The isolated regression passed again with 75 exact commits and 20 pass-through keys. English was the active input source during the live-session check.
-
-The tested database was installed at `/usr/share/ibus-table/tables/sgaw-karen.db`. The previous database was backed up as `sgaw-karen.db.~1~` in the same directory. IBus lists `table:sgaw-karen` as `SgawKaren`, and GNOME Input Sources includes it. The live desktop test starts by selecting `SgawKaren` from the input menu.
-
-On the local system, commit `283c703` passed 100 checks in a GTK 3.24.52 text entry with IBus `1.5.34~rc2-1ubuntu0.1` and ibus-table `1.17.16-1build1`. A private X11 session with a US keymap exercised all 75 mappings, 20 printable passthroughs, and five typing and editing sequences. Unshifted `u k d` preserved `U+1000 U+102F U+102D`, while `u d k` preserved `U+1000 U+102D U+102F`. The test also verified combined outputs on Shift+M and Shift+L, cursor movement, Backspace, Escape, and Return.
+Verified: 75 exact commits, 20 passthrough keys. Installed database passed `quick_check`, contains `n` → `ဉ`, `<` → `,`, `>` → `ၢ်`, and is listed as `table:sgaw-karen` (`SgawKaren`). A GTK 3.24.52 test on commit `283c703` passed 100 checks, including combined Shift+M/Shift+L, cursor movement, Backspace, Escape, and Return.
