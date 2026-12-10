@@ -4,6 +4,9 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ## Unreleased
 
+- Added a Pa'O Standard direct IBus table, layout guide, and private-session regression test. Shift+R emits the full KeyMagic sequence without requiring Compose.
+- The direct table maps `a` to U+1031 without KeyMagic's temporary U+200A filler; `/` and `?` pass through and Pa'O digits remain XKB-only.
+
 ### Changed
 
 - Removed the superseded Karen PNG, SVG, and PDF diagrams from `dev/keyboards/`. The current one-page PNG/JPG guides and their Tecla screenshot inputs remain available.

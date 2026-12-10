@@ -1,5 +1,7 @@
 # Keyboard Guides
 
+For Pa'O IBus (direct table), see the [typing guide and layout sheet](ibus/blk/README.md).
+
 Four standalone XKB layouts are available for Karen and Pa'O. The one-page previews show the direct output for each physical key across the layout's levels.
 
 | Language | Code | Guide | Preview PNG | JPG |

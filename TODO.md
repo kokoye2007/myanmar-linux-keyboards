@@ -1,5 +1,12 @@
 # TODO
 
+## Pa'O IBus
+
+- [x] Compare PaOStandard with the digits-only table and test base and Shift mappings.
+- [x] Compare the table and compiled database with KeyMagic runtime outputs, including Shift+R, U+200A filler and punctuation behavior.
+- [x] Add Pa'O IBus research notes and document direct-table scope.
+- [ ] Validate typing with native speakers and decide whether to add contextual editing and Alt+digit support before installer integration.
+
 ## Documentation
 
 - [x] Remove superseded keyboard exports and verify that the current one-page guides still rebuild.

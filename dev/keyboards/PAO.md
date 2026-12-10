@@ -8,6 +8,6 @@ Read the panels from top to bottom. Physical `2` produces Myanmar digit two (U+1
 
 Shift+R types `၎` (U+104E). The slash key types `/`, and Shift+slash types `?`, matching the [original Pa'O XKB layout](https://github.com/KhunHtetzNaing/Ubuntu-PaOh-Keyboard/blob/main/pao). Shift+Space produces no text. Plain minus produces U+2212 and Shift+minus produces underscore. Context-sensitive reordering, double-tap conversions and smart backspace require an input method.
 
-Shift+R restores the original XKB single-character output, not the full KeyMagic `၎င်း` sequence. The former sequence is still typeable as Shift+R, I, F, semicolon.
+To type `၎င်း` in XKB, press Shift+R, I, F, then semicolon. The separate [IBus direct table](ibus/blk/README.md) commits that full sequence with Shift+R alone.
 
 Source: [`scripts/karen/pa-o/xkb/blk`](../../scripts/karen/pa-o/xkb/blk). XKB alias: [`dev/xkb/symbols/blk`](../../dev/xkb/symbols/blk).
