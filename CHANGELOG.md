@@ -4,6 +4,8 @@
 
 ### Added
 
+- Recorded the local Sgaw IBus installation and recheck in `.knowledge/ibus/IBUS-SGAW.md`.
+
 - Western Pwo IBus direct table corrected against KeyMagic fixed bindings, with
   isolated IBus regression tests.
 - Optional Western Pwo contextual IBus engine for pending-mark ordering, with
