@@ -6,7 +6,7 @@ source "$repo/installers/xkb/lib-xkb-common.sh"
 usage() {
     printf '%s\n' 'Usage: ./run [-g | --gui]' \
         'Choose an input method, then keyboards by menu number, code, or name.' \
-        'XKB: kjp ksw pwo blk. IBus: kjp ksw pwo blk shn (direct), pwo-context (contextual).' \
+        'XKB: kjp ksw pwo blk shn. IBus: kjp ksw pwo blk shn (direct), pwo-context (contextual).' \
         'Set DESTDIR to install under a staging directory without elevation.'
 }
 gui=false
@@ -84,7 +84,8 @@ esac
 rows=()
 for code in "${codes[@]}"; do
     if [[ $code == pwo-context ]]; then label='Western Pwo Karen (contextual engine)'
-    elif [[ $code == shn ]]; then label='Shan Standard (direct table)'
+    elif [[ $code == shn && $backend == ibus ]]; then label='Shan Standard (direct table)'
+    elif [[ $code == shn ]]; then label='Shan Standard'
     else
         label=${xkb_names[$code]}
         if [[ $backend == ibus ]]; then label+=' (direct table)'; fi
@@ -97,6 +98,7 @@ for code in "${codes[@]}"; do
         ibus:pwo) detail='Shift+] types ှု in one press. Text stays in typed order.' ;;
         ibus:pwo-context) detail='Same Western Pwo keys; reorders pending vowel and medial marks.' ;;
         xkb:blk) detail="Right Alt + number types Pa'O digits." ;;
+        xkb:shn) detail='Digit row types Shan digits U+1090-U+1099.' ;;
         ibus:blk) detail="Direct key output, no AltGr layer; use XKB for Right Alt + number Pa'O digits." ;;
         ibus:shn) detail='OU-Shan fixed outputs; Shift+F types U+1082 U+103A. No contextual reordering.' ;;
     esac

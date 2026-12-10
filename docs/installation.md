@@ -22,6 +22,18 @@ The launcher prepares the selected files before requesting authorization to inst
 
 For a Western Pwo context check, type `k`, `d`, then Space: the contextual engine commits U+102D U+102F before the space, while the direct table keeps U+102F U+102D. Only pending marks are reordered, never pasted or already committed text. See the [contextual engine notes](../scripts/karen/western-pwo/ibus-context/README.md) for editing and focus behavior.
 
+## Shan Standard XKB
+
+The repository ships a standalone Shan layout, `shn`, ported from the system xkb-config `mm(shn)` variant. It needs no IBus and leaves `symbols/mm` untouched. The digit row types Shan digits U+1090 through U+1099, unlike `mm(shn)`, which keeps ASCII digits.
+
+```sh
+sudo ./installers/xkb/install-standalone-xkb.sh shn            # Shan only
+sudo ./installers/xkb/install-standalone-xkb.sh --no-interactive shn
+setxkbmap -layout shn                                          # X11 test
+```
+
+In `./run`, choose `1` (XKB), then `5`, `shn`, or `Shan Standard`. Activate it in your desktop input settings or with `setxkbmap`. Remove it with `sudo ./installers/xkb/install-standalone-xkb.sh --uninstall shn`.
+
 ## Shan Standard IBus
 
 Run `./run` and choose `2` (IBus), then `6`, `shn`, or `Shan Standard`. The same keyboard is available in `./run -g`. To install Shan directly from the repository root, run `bash installers/install-specific.sh shan` (`shn` is also accepted). The compiled database is installed at `/usr/share/ibus-table/tables/shan-standard.db`. Prefix the command with `DESTDIR="$stage"` to stage it without changing system files.
@@ -65,7 +77,7 @@ For the XKB-only installer (including its optional post-install setup prompt), c
 ```sh
 sudo ./installers/xkb/install-standalone-xkb.sh                          # terminal menu
 sudo ./installers/xkb/install-standalone-xkb.sh --no-interactive ksw blk # files only
-sudo ./installers/xkb/install-standalone-xkb.sh --no-interactive --all   # all four
+sudo ./installers/xkb/install-standalone-xkb.sh --no-interactive --all   # all five
 sudo ./installers/xkb/install-standalone-xkb-gui.sh                      # Zenity checklist
 ```
 
@@ -92,7 +104,7 @@ Switch to a working layout first. Remove the unwanted source in GNOME Settings o
 sudo ./installers/xkb/install-standalone-xkb.sh --uninstall ksw
 ```
 
-With no codes, `--uninstall` removes all four named files. It does not undo desktop settings or restore overwritten files or shortcuts.
+With no codes, `--uninstall` removes all five named files. It does not undo desktop settings or restore overwritten files or shortcuts.
 
 ## Stage without installing
 
@@ -105,4 +117,4 @@ ls "$stage/usr/share/X11/xkb/symbols"
 DESTDIR="$stage" ./installers/xkb/install-standalone-xkb.sh --uninstall
 ```
 
-Expect `blk`, `kjp`, `ksw` and `pwo` before removal. See [Troubleshooting](troubleshooting.md) if installed files are not usable in your session.
+Expect `blk`, `kjp`, `ksw`, `pwo` and `shn` before removal. See [Troubleshooting](troubleshooting.md) if installed files are not usable in your session.

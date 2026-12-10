@@ -2,18 +2,20 @@
 # Shared logic for the standalone XKB installers (CLI and Zenity GUI).
 # Source this file; do not execute it directly.
 
-xkb_codes=(kjp ksw pwo blk)
+xkb_codes=(kjp ksw pwo blk shn)
 declare -gA xkb_names=(
     [kjp]='Eastern Pwo Karen'
     [ksw]='Sgaw Karen (Kawthoolei)'
     [pwo]='Western Pwo Karen'
     [blk]="Pa'O"
+    [shn]='Shan Standard'
 )
 declare -gA xkb_sources=(
-    [kjp]='eastern-pwo/xkb/kjp'
-    [ksw]='sgaw/xkb/ksw'
-    [pwo]='western-pwo/xkb/pwo'
-    [blk]='pa-o/xkb/blk'
+    [kjp]='karen/eastern-pwo/xkb/kjp'
+    [ksw]='karen/sgaw/xkb/ksw'
+    [pwo]='karen/western-pwo/xkb/pwo'
+    [blk]='karen/pa-o/xkb/blk'
+    [shn]='shn/xkb/shn'
 )
 XKB_SRC=''
 XKB_SYMBOLS=''
@@ -21,7 +23,7 @@ XKB_SYMBOLS=''
 # xkb_compute_paths <script-path>  -> sets XKB_SRC and XKB_SYMBOLS.
 xkb_compute_paths() {
     local script=$1 root=${DESTDIR:-}
-    XKB_SRC=$(dirname -- "$(realpath -- "$script")")/../../scripts/karen
+    XKB_SRC=$(dirname -- "$(realpath -- "$script")")/../../scripts
     XKB_SYMBOLS=$root/usr/share/X11/xkb/symbols
 }
 

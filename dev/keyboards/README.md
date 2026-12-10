@@ -2,7 +2,7 @@
 
 IBus guides are available for [Eastern Pwo Karen](ibus/kjp/README.md), [Western Pwo Karen](ibus/pwo/README.md), [Sgaw Karen (Kawthoolei)](ibus/ksw/README.md), [Pa'O](ibus/blk/README.md), and [Shan Standard](ibus/shn/README.md).
 
-Four standalone XKB layouts are available for Karen and Pa'O. The one-page previews show the direct output for each physical key across the layout's levels. Shan Standard is IBus-only and has its own two-layer preview in `ibus/shn/`.
+Five standalone XKB layouts are available for Karen, Pa'O and Shan. The one-page previews show the direct output for each physical key across the layout's levels. Shan Standard also has an IBus table and its own two-layer preview in `ibus/shn/`.
 
 | Language | Code | Guide | Preview PNG | JPG |
 |---|---|---|---|---|

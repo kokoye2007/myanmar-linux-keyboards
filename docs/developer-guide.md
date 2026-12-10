@@ -2,7 +2,7 @@
 
 ## Choose the source
 
-Work from the `myanmar-linux-keyboards` repository root, not the enclosing keyboard collection. The standalone installer ships these four files:
+Work from the `myanmar-linux-keyboards` repository root, not the enclosing keyboard collection. The standalone installer ships these five files:
 
 | Layout | Runtime source |
 | --- | --- |
@@ -10,13 +10,14 @@ Work from the `myanmar-linux-keyboards` repository root, not the enclosing keybo
 | Sgaw Karen / Kawthoolei | [`ksw`](../scripts/karen/sgaw/xkb/ksw) |
 | Western Pwo Karen | [`pwo`](../scripts/karen/western-pwo/xkb/pwo) |
 | Pa'O | [`blk`](../scripts/karen/pa-o/xkb/blk) |
+| Shan Standard | [`shn`](../scripts/shn/xkb/shn) |
 
 Scope a mapping fix to the affected language's `xkb/<code>` file. `ibus-table/` definitions and `keymagic/` rules serve separate input methods. For an installation change, start with the [shared XKB installer functions](../installers/xkb/lib-xkb-common.sh) used by the [CLI](../installers/xkb/install-standalone-xkb.sh) and [Zenity frontend](../installers/xkb/install-standalone-xkb-gui.sh).
 
 ## Verify a mapping
 
 1. Identify the physical key, modifier and expected Unicode code point. For example, standalone Eastern Pwo `<AD10>` must retain U+1005 on level 1 and produce U+100F on Shift.
-2. From the repository root, run `python3 dev/tools/audit-108.py --check`. It compiles all four layouts through `dev/xkb/symbols/` and compares the two [audit exports](../dev/audit). It needs Python 3.10+, libxkbcommon and system XKB data, not a running desktop.
+2. From the repository root, run `python3 dev/tools/audit-108.py --check`. It compiles all five layouts through `dev/xkb/symbols/` and compares the two [audit exports](../dev/audit). It needs Python 3.10+, libxkbcommon and system XKB data, not a running desktop.
 3. For an intentional output change, run `python3 dev/tools/audit-108.py` to regenerate the exports. Inspect the affected rows in `positions.tsv` and the direct-stroke coverage in `reachability.tsv`, then rerun `--check`. Update the affected [keyboard preview](../dev/keyboards) and have a language reviewer confirm the mapping.
 4. Reviewed runtime files and installer or documentation changes are promoted to `main`, which also carries the language guides, previews, `dev/xkb/` aliases, audit exports, knowledge notes and supporting tools. Keep experimental work on `dev` until it has been reviewed.
 

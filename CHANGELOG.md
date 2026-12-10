@@ -8,6 +8,7 @@ Notable changes to the keyboards and installers are recorded here.
 - Shan Standard (`shn`) is available in the CLI and Zenity IBus selectors as choice 6, with 93 OU-Shan fixed mappings. The language installer accepts `shan` and `shn`; contextual KeyMagic rules are not implemented.
 - The Shan digit row now types Shan digits U+1090–U+1099 on `0`–`9`, a deliberate departure from OU-Shan and XKB, which keep ASCII digits.
 - Added a verified GTK typing screenshot and capture script for Shan Standard.
+- Added a standalone Shan XKB layout (`shn`), ported from system `mm(shn)` with Shan digits U+1090–U+1099, to the shared and XKB-only installers, the 108-key audit, and `./run`.
 - Included Shan knowledge notes, source comparison, typing guide, regression tests, rendering tools and the **Shan Standard** keyboard PNG on `main`.
 - `main` now includes the complete `dev/` asset set for all languages: keyboard guides and previews, XKB audit exports and aliases, IBus regression and rendering tools, and per-language knowledge notes. Shan is included in the guides and knowledge index.
 

@@ -1,4 +1,4 @@
-# Shan Standard IBus research
+# Shan Standard research
 
 ## Scope
 
@@ -31,6 +31,12 @@ Verified counts:
 - Comparator DB: 203 rows, 76 unique single-key bindings, 64 exact matches and 12 differences: H (emits U+1037 there), t (emits U+200B U+1022), and the ten intentional digit overrides. There are 18 fixture-only keys including Space. Its other 127 rows are outside the single-key comparison.
 - Private runtime: 93/93 database rows exact, 93/93 mapped presses commit exact output; Space and grave pass through; 95/95 releases are unhandled with no commits. All 95 printable ASCII presses and releases are exercised.
 - Layout: generated PNG is 1600 by 1380 with the title **Shan Standard**; the renderer validates all 94 keycap labels plus the Shift+F detail against the table. Visual image review was unavailable in this session.
+
+## Standalone XKB port
+
+The repository also ships `scripts/shn/xkb/shn`, a standalone layout ported from the system xkb-config `mm(shn)` variant. It keeps the system letter and Shift mappings and changes the digit row to Shan digits U+1090-U+1099, matching the IBus table. `dev/xkb/symbols/shn` links to it, and `dev/tools/audit-108.py` includes `shn` alongside the four Karen and Pa'O layouts.
+
+Because the source is the system `mm(shn)` variant rather than Ours-Uni-Team's `OU-Shan.kms`, three Shift keys differ from the IBus table: XKB Shift+F is U+1082 (IBus U+1082 U+103A), Shift+H is U+1037 (IBus U+1036), and Shift+K is U+1012 (IBus U+A9E6). These differences are deliberate and recorded in the audit exports.
 
 ## Reproduce
 

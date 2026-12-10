@@ -1,6 +1,6 @@
 # Plain XKB 108-position audit
 
-From the repository root, run `python3 dev/tools/audit-108.py --check` to compile the four layouts through `dev/xkb/symbols`, print per-state counts, and compare both TSVs byte for byte. Omit `--check` to regenerate the files in `dev/audit/`. Requires Python 3.10+ and Linux libxkbcommon; system XKB includes come from `/usr/share/X11/xkb`, after the repository's `dev/xkb`. Versions reported by pkg-config for this run: xkbcommon 1.13.1, xkeyboard-config 2.34. No layout installation, X server, hardware access, or desktop settings required.
+From the repository root, run `python3 dev/tools/audit-108.py --check` to compile the five layouts through `dev/xkb/symbols`, print per-state counts, and compare both TSVs byte for byte. Omit `--check` to regenerate the files in `dev/audit/`. Requires Python 3.10+ and Linux libxkbcommon; system XKB includes come from `/usr/share/X11/xkb`, after the repository's `dev/xkb`. Versions reported by pkg-config for this run: xkbcommon 1.13.1, xkeyboard-config 2.34. No layout installation, X server, hardware access, or desktop settings required.
 
 ## Reference
 

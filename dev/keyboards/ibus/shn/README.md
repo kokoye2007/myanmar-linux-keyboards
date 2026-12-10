@@ -6,6 +6,10 @@
 
 Blue keys have table entries; gray keys pass through. A dotted circle supports combining signs on the sheet only and is never typed. Space and backtick pass through; Shift+backtick emits a literal tilde. The digit row types Shan digits: `0` through `9` produce U+1090 through U+1099.
 
+## Standalone XKB
+
+A standalone XKB layout is also available as `shn`; install it with `sudo ./installers/xkb/install-standalone-xkb.sh shn` or select `1` (XKB) then `5` in `./run`. It is ported from the system `mm(shn)` variant with the digit row changed to Shan digits U+1090–U+1099.
+
 ## Key differences from XKB
 
 | US key | This IBus table | Installed XKB mm(shn) |

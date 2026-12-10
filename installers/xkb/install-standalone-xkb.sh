@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Install standalone Karen and Pa'O XKB layouts.
+# Install standalone Karen, Pa'O, and Shan XKB layouts.
 # Usage:
 #   sudo ./install-standalone-xkb.sh                # interactive selection
 #   sudo ./install-standalone-xkb.sh ksw            # install one layout
 #   sudo ./install-standalone-xkb.sh kjp pwo blk    # install several
-#   sudo ./install-standalone-xkb.sh --all          # install all four
+#   sudo ./install-standalone-xkb.sh --all          # install all five
 #   sudo ./install-standalone-xkb.sh --uninstall [code...]
 #
 # Options:
@@ -31,7 +31,7 @@ Usage:
   sudo ./install-standalone-xkb.sh                # interactive selection
   sudo ./install-standalone-xkb.sh ksw            # install one layout
   sudo ./install-standalone-xkb.sh kjp pwo blk    # install several
-  sudo ./install-standalone-xkb.sh --all          # install all four
+  sudo ./install-standalone-xkb.sh --all          # install all five
   sudo ./install-standalone-xkb.sh --uninstall [code...]
 
 Options:
@@ -40,7 +40,7 @@ Options:
   --test             Temporarily apply a selected layout with setxkbmap.
   --no-interactive   Install the named layouts without prompting.
 
-Layouts: kjp, ksw, pwo, blk
+Layouts: kjp, ksw, pwo, blk, shn
 DESTDIR=/staging/root stages the symbol files for packaging tests.
 EOF
 }
@@ -95,13 +95,19 @@ if [ "${#select_codes[@]}" -eq 0 ]; then
         printf '  %d) %s (%s)\n' "$((i + 1))" "${names[${codes[$i]}]}" "${codes[$i]}"
     done
     printf '  a) all\n'
-    printf 'Choice [1-4/a]: '
+    printf 'Choice [1-%d/a]: ' "${#codes[@]}"
     read -r choice
     case "$choice" in
         a|A|all) select_codes=("${codes[@]}") ;;
-        1|2|3|4) select_codes=("${codes[$((choice - 1))]}") ;;
-        kjp|ksw|pwo|blk) select_codes=("$choice") ;;
-        *) printf 'Invalid choice: %s\n' "$choice" >&2; exit 2 ;;
+        *)
+            if [[ $choice =~ ^[0-9]+$ ]] && (( choice >= 1 && choice <= ${#codes[@]} )); then
+                select_codes=("${codes[$((choice - 1))]}")
+            elif xkb_valid_code "$choice"; then
+                select_codes=("$choice")
+            else
+                printf 'Invalid choice: %s\n' "$choice" >&2; exit 2
+            fi
+            ;;
     esac
 fi
 

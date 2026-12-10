@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'dev/audit'
-LAYOUTS = ('kjp', 'ksw', 'pwo', 'blk')
+LAYOUTS = ('kjp', 'ksw', 'pwo', 'blk', 'shn')
 # Linux input-event codes, NOT XKB keycodes. Enumerate in kernel code order.
 KEYS = '''ESC AE01 AE02 AE03 AE04 AE05 AE06 AE07 AE08 AE09 AE10 AE11 AE12 BKSP
 TAB AD01 AD02 AD03 AD04 AD05 AD06 AD07 AD08 AD09 AD10 AD11 AD12 RTRN LCTL
@@ -98,7 +98,7 @@ def main():
              'level', 'keysym', 'utf32', 'kind']]
     reach = defaultdict(dict)
     for layout in LAYOUTS:
-        variant = 'default' if layout == 'blk' else layout
+        variant = 'default' if layout in ('blk', 'shn') else layout
         source = f'''xkb_keymap {{ xkb_keycodes {{ include "evdev+aliases(qwerty)" }};
             xkb_types {{ include "complete" }}; xkb_compat {{ include "complete" }};
             xkb_symbols {{ include "pc(pc105)+{layout}({variant})+inet(evdev)" }}; }};'''
@@ -133,7 +133,7 @@ def main():
     matrix = [['text', *LAYOUTS], *([p, *(reach[p].get(l, '-') for l in LAYOUTS)]
                                      for p in sorted(reach))]
     print('Distinct text outputs:', {l: sum(l in d for d in reach.values()) for l in LAYOUTS},
-          'union', len(reach), 'intersection', sum(len(d) == 4 for d in reach.values()))
+          'union', len(reach), 'intersection', sum(len(d) == len(LAYOUTS) for d in reach.values()))
     for filename, table in [('positions.tsv', rows), ('reachability.tsv', matrix)]:
         stream = io.StringIO()
         csv.writer(stream, delimiter='\t', lineterminator='\n').writerows(table)

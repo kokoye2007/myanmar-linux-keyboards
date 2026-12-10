@@ -109,9 +109,22 @@ elif '--info' not in sys.argv:
         self.invoke('run', answer='ibus\ncancel\n')
         self.assertFalse(self.stage.exists())
 
-    def test_shan_is_not_offered_as_standalone_xkb(self):
-        self.invoke('run', answer='xkb\nshn\n', success=False)
-        self.assertFalse(self.stage.exists())
+    def test_shan_is_offered_as_standalone_xkb(self):
+        result = self.invoke('run', answer='xkb\nshn\n')
+        symbols = self.stage / 'usr/share/X11/xkb/symbols/shn'
+        self.assertTrue(symbols.is_file(), 'Shan XKB symbols were not installed')
+        self.assertIn('5) shn', result.stdout)
+        text = symbols.read_text(encoding='utf-8')
+        self.assertIn('name[Group1] = "Shan Standard"', text)
+        rows = {}
+        for line in text.splitlines():
+            if line.strip().startswith('key <AE') or line.strip().startswith('key <AC04'):
+                position = line.split('<')[1].split('>')[0]
+                rows[position] = line
+        for key, position in [('1', 'AE01'), ('2', 'AE02'), ('9', 'AE09'), ('0', 'AE10')]:
+            expected = f'U{0x1090 + int(key):04X}'
+            self.assertIn(expected, rows[position], (key, rows[position]))
+        self.assertIn('U1082', rows['AC04'])
 
     def test_failed_compilation_does_not_install(self):
         compiler = self.bin / 'ibus-table-createdb'

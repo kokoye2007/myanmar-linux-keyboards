@@ -1,160 +1,200 @@
-text	kjp	ksw	pwo	blk
-U+0020	SPCE:normal:num0	SPCE:normal:num0	SPCE:normal:num0	SPCE:normal:num0
-U+0021	-	AE01:shift:num0	-	-
-U+0022	AC11:shift:num0	-	AC11:shift:num0	AC11:shift:num0
-U+0023	-	AE03:shift:num0	-	-
-U+0024	AE04:shift:num0	AE04:shift:num0	-	-
-U+0025	AE05:shift:num0	AE05:shift:num0	AE05:shift:num0	-
-U+0026	AE07:shift:num0	-	-	-
-U+0027	AC11:normal:num0	BKSL:normal:num0	AC11:normal:num0	AC11:normal:num0
-U+0028	AE09:shift:num0	AE09:shift:num0	AE09:shift:num0	AE09:shift:num0
-U+0029	AE10:shift:num0	AE10:shift:num0	AE10:shift:num0	AE10:shift:num0
-U+002A	KPMU:normal:num0	KPMU:normal:num0	KPMU:normal:num0	KPMU:normal:num0
-U+002B	KPAD:normal:num0	KPAD:normal:num0	KPAD:normal:num0	KPAD:normal:num0
-U+002C	AB08:normal:num0	AB08:shift:num0	AB08:normal:num0	-
-U+002D	AE11:normal:num0	AE11:normal:num0	AE11:normal:num0	KPSU:normal:num0
-U+002E	KPDL:normal:num1	AD08:shift:num0	AB09:normal:num0	KPDL:normal:num1
-U+002F	AB10:normal:num0	AB10:normal:num0	KPDV:normal:num0	AB10:normal:num0
-U+0030	KP0:normal:num1	KP0:normal:num1	KP0:normal:num1	KP0:normal:num1
-U+0031	KP1:normal:num1	KP1:normal:num1	KP1:normal:num1	KP1:normal:num1
-U+0032	KP2:normal:num1	KP2:normal:num1	KP2:normal:num1	KP2:normal:num1
-U+0033	KP3:normal:num1	KP3:normal:num1	KP3:normal:num1	KP3:normal:num1
-U+0034	KP4:normal:num1	KP4:normal:num1	KP4:normal:num1	KP4:normal:num1
-U+0035	KP5:normal:num1	KP5:normal:num1	KP5:normal:num1	KP5:normal:num1
-U+0036	KP6:normal:num1	KP6:normal:num1	KP6:normal:num1	KP6:normal:num1
-U+0037	KP7:normal:num1	KP7:normal:num1	KP7:normal:num1	KP7:normal:num1
-U+0038	KP8:normal:num1	KP8:normal:num1	KP8:normal:num1	KP8:normal:num1
-U+0039	KP9:normal:num1	KP9:normal:num1	KP9:normal:num1	KP9:normal:num1
-U+003C	LSGT:normal:num0	LSGT:normal:num0	LSGT:normal:num0	LSGT:normal:num0
-U+003D	AE12:normal:num0	AE12:normal:num0	AE12:normal:num0	AE12:normal:num0
-U+003E	LSGT:shift:num0	LSGT:shift:num0	LSGT:shift:num0	LSGT:shift:num0
-U+003F	AB10:shift:num0	AB10:shift:num0	-	AB10:shift:num0
-U+0040	-	AE02:shift:num0	-	-
-U+005B	-	-	AE01:shift:num0	-
-U+005C	BKSL:normal:num0	-	BKSL:normal:num0	-
-U+005D	-	-	AE02:shift:num0	-
-U+005E	AE06:shift:num0	AE06:shift:num0	AE06:shift:num0	-
-U+005F	AE11:shift:num0	AE11:shift:num0	AE11:shift:num0	AE11:shift:num0
-U+0060	TLDE:normal:num0	TLDE:normal:num0	TLDE:normal:num0	-
-U+007B	-	-	AE03:shift:num0	-
-U+007C	BKSL:shift:num0	BKSL:shift:num0	BKSL:shift:num0	LSGT:altgr:num0
-U+007D	-	-	AE04:shift:num0	-
-U+007E	TLDE:shift:num0	TLDE:shift:num0	TLDE:shift:num0	-
-U+00A6	-	-	-	LSGT:shift+altgr:num0
-U+1000	AD07:normal:num0	AD07:normal:num0	AD07:normal:num0	AD07:normal:num0
-U+1001	AB03:normal:num0	AB03:normal:num0	AB03:normal:num0	AB03:normal:num0
-U+1002	AC10:shift:num0	AE08:shift:num0	AC10:shift:num0	AC10:shift:num0
-U+1003	AB03:shift:num0	AB03:shift:num0	-	AB03:shift:num0
-U+1004	AD08:normal:num0	AD08:normal:num0	AD08:normal:num0	AD08:normal:num0
-U+1005	AD10:normal:num0	AD10:normal:num0	AD10:normal:num0	AD10:normal:num0
-U+1006	AD01:normal:num0	AD01:normal:num0	AD01:normal:num0	AD01:normal:num0
-U+1007	AB01:shift:num0	AB01:shift:num0	AB01:shift:num0	AB01:shift:num0
-U+1008	AD01:shift:num0	-	-	AD01:shift:num0
-U+1009	AB06:shift:num0	-	-	AB06:shift:num0
-U+100A	AB06:normal:num0	AB06:normal:num0	AB06:normal:num0	AB06:normal:num0
-U+100B	AE03:shift:num0	-	-	AE03:shift:num0
-U+100C	AB02:shift:num0	-	-	AB02:shift:num0
-U+100D	AD05:shift:num0	-	-	AE01:shift:num0
-U+100E	AE02:shift:num0	-	AB03:shift:num0	TLDE:shift:num0
-U+100F	AD10:shift:num0	-	-	AD10:shift:num0
-U+1010	AD02:normal:num0	AD02:normal:num0	AD02:normal:num0	AD02:normal:num0
-U+1011	AB02:normal:num0	AB02:normal:num0	AB02:normal:num0	AB02:normal:num0
-U+1012	AC08:shift:num0	AC01:normal:num0	AD01:shift:num0	AC08:shift:num0
-U+1013	AC09:shift:num0	-	-	AC09:shift:num0
-U+1014	AD03:normal:num0	AD03:normal:num0	AD03:normal:num0	AD03:normal:num0
-U+1015	AD06:normal:num0	AD06:normal:num0	AD06:normal:num0	AD06:normal:num0
-U+1016	AB01:normal:num0	AB01:normal:num0	AB01:normal:num0	AB01:normal:num0
-U+1017	AC01:shift:num0	-	-	AC01:shift:num0
-U+1018	AB05:normal:num0	AB05:normal:num0	AB05:normal:num0	AB05:normal:num0
-U+1019	AD04:normal:num0	AD04:normal:num0	AD04:normal:num0	AD04:normal:num0
-U+101A	AB05:shift:num0	AB08:normal:num0	AB05:shift:num0	AB05:shift:num0
-U+101B	AD06:shift:num0	AE07:shift:num0	AE07:shift:num0	AE07:shift:num0
-U+101C	AB04:normal:num0	AB04:normal:num0	AB04:normal:num0	AB04:normal:num0
-U+101D	AD02:shift:num0	AD02:shift:num0	AD02:shift:num0	AD02:shift:num0
-U+101E	AD09:normal:num0	AD09:normal:num0	-	AD09:normal:num0
-U+101F	AD11:normal:num0	AD11:normal:num0	AD11:normal:num0	AD11:normal:num0
-U+1020	AE01:shift:num0	-	-	AB04:shift:num0
-U+1021	AD05:normal:num0	AD05:normal:num0	AD05:normal:num0	AD05:normal:num0
-U+1023	-	-	-	AD03:shift:num0
-U+1024	-	-	-	AD05:shift:num0
-U+1025	AD07:shift:num0	-	-	AD07:shift:num0
-U+1026	-	-	-	AB07:shift:num0
-U+1027	-	AD11:shift:num0	AD11:shift:num0	AD11:shift:num0
-U+1029	-	-	-	AD12:normal:num0
-U+102A	-	-	-	AD12:shift:num0
-U+102B	AC05:normal:num0	AC05:normal:num0	AC05:normal:num0	AC05:normal:num0
-U+102C	AB07:normal:num0	-	-	AB07:normal:num0
-U+102D	AC03:normal:num0	AC03:normal:num0	AC03:normal:num0	AC03:normal:num0
-U+102E	AC03:shift:num0	AC03:shift:num0	AC03:shift:num0	AC03:shift:num0
-U+102F	AC08:normal:num0	AC08:normal:num0	AC08:normal:num0	AC08:normal:num0
-U+1030	AC09:normal:num0	AC09:normal:num0	AC09:normal:num0	AC09:normal:num0
-U+1031	AC01:normal:num0	-	-	AC01:normal:num0
-U+1032	AC07:shift:num0	AC07:shift:num0	AC07:shift:num0	AC07:shift:num0
-U+1034	AD09:shift:num0	-	-	-
-U+1036	AC06:shift:num0	AC06:shift:num0	AC06:shift:num0	AC06:shift:num0
-U+1037	AC06:normal:num0	AC06:normal:num0	AC06:normal:num0	AC06:normal:num0
-U+1038	AC10:normal:num0	AC10:normal:num0	AC10:normal:num0	AC10:normal:num0
-U+1039	AC04:shift:num0	-	-	AC04:shift:num0
-U+103A	AC04:normal:num0	AC04:normal:num0	AD03:shift:num0	AC04:normal:num0
-U+103B	AC02:normal:num0	AC02:normal:num0	AC02:normal:num0	AC02:normal:num0
-U+103C	AC07:normal:num0	AC07:normal:num0	AC07:normal:num0	AC07:normal:num0
-U+103D	AC05:shift:num0	AC05:shift:num0	AC04:normal:num0	AC05:shift:num0
-U+103E	AC02:shift:num0	AC02:shift:num0	AD12:normal:num0	AC02:shift:num0
-U+103F	-	-	-	AD09:shift:num0
-U+1040	AE10:normal:num0	AE10:normal:num0	AE10:normal:num0	AE10:normal:num0
-U+1041	AE01:normal:num0	AE01:normal:num0	AE01:normal:num0	AE01:normal:num0
-U+1042	AE02:normal:num0	AE02:normal:num0	AE02:normal:num0	AE02:normal:num0
-U+1043	AE03:normal:num0	AE03:normal:num0	AE03:normal:num0	AE03:normal:num0
-U+1044	AE04:normal:num0	AE04:normal:num0	AE04:normal:num0	AE04:normal:num0
-U+1045	AE05:normal:num0	AE05:normal:num0	AE05:normal:num0	AE05:normal:num0
-U+1046	AE06:normal:num0	AE06:normal:num0	AE06:normal:num0	AE06:normal:num0
-U+1047	AE07:normal:num0	AE07:normal:num0	AE07:normal:num0	AE07:normal:num0
-U+1048	AE08:normal:num0	AE08:normal:num0	AE08:normal:num0	AE08:normal:num0
-U+1049	AE09:normal:num0	AE09:normal:num0	AE09:normal:num0	AE09:normal:num0
-U+104A	AB08:shift:num0	AC11:normal:num0	AB10:normal:num0	AB08:shift:num0
-U+104B	AB09:shift:num0	AC11:shift:num0	AB10:shift:num0	AB09:shift:num0
-U+104C	-	-	-	AD06:shift:num0
-U+104D	-	-	-	AD08:shift:num0
-U+104E	-	-	-	AD04:shift:num0
-U+104F	-	-	-	BKSL:normal:num0
-U+1050	-	-	-	TLDE:normal:num0
-U+1051	-	-	-	BKSL:shift:num0
-U+1052	-	-	-	AE02:shift:num0
-U+1053	-	-	-	AE04:shift:num0
-U+1054	-	-	-	AE05:shift:num0
-U+1055	-	-	-	AE06:shift:num0
-U+105A	AD08:shift:num0	-	-	-
-U+105C	AB07:shift:num0	AD12:normal:num0	-	-
-U+105E	AD03:shift:num0	-	-	-
-U+105F	AD04:shift:num0	-	-	-
-U+1060	AB04:shift:num0	AC04:shift:num0	AC04:shift:num0	-
-U+1061	-	AD01:shift:num0	AC01:shift:num0	-
-U+1062	-	AB02:shift:num0	-	-
-U+1063	-	AB09:normal:num0	-	-
-U+1064	-	AD04:shift:num0	-	-
-U+1065	-	AB07:normal:num0	AD09:normal:num0	-
-U+1066	-	AD10:shift:num0	AC01:normal:num0	-
-U+1067	-	-	AD09:shift:num0	-
-U+1068	-	-	AD10:shift:num0	-
-U+1069	-	-	AD04:shift:num0	-
-U+106A	-	-	AD05:shift:num0	-
-U+106B	-	-	AD06:shift:num0	-
-U+106C	-	-	AD07:shift:num0	-
-U+106D	-	-	AD08:shift:num0	-
-U+106F	AD11:shift:num0	-	-	-
-U+1070	AD12:shift:num0	-	-	-
-U+108B	AB09:normal:num0	-	-	-
-U+108F	-	-	-	AB09:normal:num0
-U+116D0	-	-	-	AE10:altgr:num0
-U+116D1	-	-	-	AE01:altgr:num0
-U+116D2	-	-	-	AE02:altgr:num0
-U+116D3	-	-	-	AE03:altgr:num0
-U+116D4	-	-	-	AE04:altgr:num0
-U+116D5	-	-	-	AE05:altgr:num0
-U+116D6	-	-	-	AE06:altgr:num0
-U+116D7	-	-	-	AE07:altgr:num0
-U+116D8	-	-	-	AE08:altgr:num0
-U+116D9	-	-	-	AE09:altgr:num0
-U+2212	-	-	-	AE11:normal:num0
-U+2606	AD12:normal:num0	AD12:shift:num0	-	-
-U+AA7B	-	-	-	AB08:normal:num0
+text	kjp	ksw	pwo	blk	shn
+U+0020	SPCE:normal:num0	SPCE:normal:num0	SPCE:normal:num0	SPCE:normal:num0	SPCE:normal:num0
+U+0021	-	AE01:shift:num0	-	-	AE01:shift:num0
+U+0022	AC11:shift:num0	-	AC11:shift:num0	AC11:shift:num0	AC11:shift:num0
+U+0023	-	AE03:shift:num0	-	-	AE03:shift:num0
+U+0024	AE04:shift:num0	AE04:shift:num0	-	-	AE04:shift:num0
+U+0025	AE05:shift:num0	AE05:shift:num0	AE05:shift:num0	-	AE05:shift:num0
+U+0026	AE07:shift:num0	-	-	-	AE07:shift:num0
+U+0027	AC11:normal:num0	BKSL:normal:num0	AC11:normal:num0	AC11:normal:num0	AC11:normal:num0
+U+0028	AE09:shift:num0	AE09:shift:num0	AE09:shift:num0	AE09:shift:num0	AE09:shift:num0
+U+0029	AE10:shift:num0	AE10:shift:num0	AE10:shift:num0	AE10:shift:num0	AE10:shift:num0
+U+002A	KPMU:normal:num0	KPMU:normal:num0	KPMU:normal:num0	KPMU:normal:num0	KPMU:normal:num0
+U+002B	KPAD:normal:num0	KPAD:normal:num0	KPAD:normal:num0	KPAD:normal:num0	KPAD:normal:num0
+U+002C	AB08:normal:num0	AB08:shift:num0	AB08:normal:num0	-	AB08:normal:num0
+U+002D	AE11:normal:num0	AE11:normal:num0	AE11:normal:num0	KPSU:normal:num0	AE11:normal:num0
+U+002E	KPDL:normal:num1	AD08:shift:num0	AB09:normal:num0	KPDL:normal:num1	AB09:normal:num0
+U+002F	AB10:normal:num0	AB10:normal:num0	KPDV:normal:num0	AB10:normal:num0	AB10:normal:num0
+U+0030	KP0:normal:num1	KP0:normal:num1	KP0:normal:num1	KP0:normal:num1	KP0:normal:num1
+U+0031	KP1:normal:num1	KP1:normal:num1	KP1:normal:num1	KP1:normal:num1	KP1:normal:num1
+U+0032	KP2:normal:num1	KP2:normal:num1	KP2:normal:num1	KP2:normal:num1	KP2:normal:num1
+U+0033	KP3:normal:num1	KP3:normal:num1	KP3:normal:num1	KP3:normal:num1	KP3:normal:num1
+U+0034	KP4:normal:num1	KP4:normal:num1	KP4:normal:num1	KP4:normal:num1	KP4:normal:num1
+U+0035	KP5:normal:num1	KP5:normal:num1	KP5:normal:num1	KP5:normal:num1	KP5:normal:num1
+U+0036	KP6:normal:num1	KP6:normal:num1	KP6:normal:num1	KP6:normal:num1	KP6:normal:num1
+U+0037	KP7:normal:num1	KP7:normal:num1	KP7:normal:num1	KP7:normal:num1	KP7:normal:num1
+U+0038	KP8:normal:num1	KP8:normal:num1	KP8:normal:num1	KP8:normal:num1	KP8:normal:num1
+U+0039	KP9:normal:num1	KP9:normal:num1	KP9:normal:num1	KP9:normal:num1	KP9:normal:num1
+U+003C	LSGT:normal:num0	LSGT:normal:num0	LSGT:normal:num0	LSGT:normal:num0	LSGT:normal:num0
+U+003D	AE12:normal:num0	AE12:normal:num0	AE12:normal:num0	AE12:normal:num0	AE12:normal:num0
+U+003E	LSGT:shift:num0	LSGT:shift:num0	LSGT:shift:num0	LSGT:shift:num0	LSGT:shift:num0
+U+003F	AB10:shift:num0	AB10:shift:num0	-	AB10:shift:num0	AB10:shift:num0
+U+0040	-	AE02:shift:num0	-	-	AE02:shift:num0
+U+005B	-	-	AE01:shift:num0	-	AD11:normal:num0
+U+005C	BKSL:normal:num0	-	BKSL:normal:num0	-	BKSL:normal:num0
+U+005D	-	-	AE02:shift:num0	-	AD12:normal:num0
+U+005E	AE06:shift:num0	AE06:shift:num0	AE06:shift:num0	-	AE06:shift:num0
+U+005F	AE11:shift:num0	AE11:shift:num0	AE11:shift:num0	AE11:shift:num0	AE11:shift:num0
+U+0060	TLDE:normal:num0	TLDE:normal:num0	TLDE:normal:num0	-	TLDE:normal:num0
+U+007B	-	-	AE03:shift:num0	-	AD11:shift:num0
+U+007C	BKSL:shift:num0	BKSL:shift:num0	BKSL:shift:num0	LSGT:altgr:num0	BKSL:shift:num0
+U+007D	-	-	AE04:shift:num0	-	AD12:shift:num0
+U+007E	TLDE:shift:num0	TLDE:shift:num0	TLDE:shift:num0	-	TLDE:shift:num0
+U+00A6	-	-	-	LSGT:shift+altgr:num0	-
+U+1000	AD07:normal:num0	AD07:normal:num0	AD07:normal:num0	AD07:normal:num0	-
+U+1001	AB03:normal:num0	AB03:normal:num0	AB03:normal:num0	AB03:normal:num0	-
+U+1002	AC10:shift:num0	AE08:shift:num0	AC10:shift:num0	AC10:shift:num0	-
+U+1003	AB03:shift:num0	AB03:shift:num0	-	AB03:shift:num0	-
+U+1004	AD08:normal:num0	AD08:normal:num0	AD08:normal:num0	AD08:normal:num0	AD08:normal:num0
+U+1005	AD10:normal:num0	AD10:normal:num0	AD10:normal:num0	AD10:normal:num0	-
+U+1006	AD01:normal:num0	AD01:normal:num0	AD01:normal:num0	AD01:normal:num0	-
+U+1007	AB01:shift:num0	AB01:shift:num0	AB01:shift:num0	AB01:shift:num0	-
+U+1008	AD01:shift:num0	-	-	AD01:shift:num0	-
+U+1009	AB06:shift:num0	-	-	AB06:shift:num0	-
+U+100A	AB06:normal:num0	AB06:normal:num0	AB06:normal:num0	AB06:normal:num0	-
+U+100B	AE03:shift:num0	-	-	AE03:shift:num0	-
+U+100C	AB02:shift:num0	-	-	AB02:shift:num0	-
+U+100D	AD05:shift:num0	-	-	AE01:shift:num0	-
+U+100E	AE02:shift:num0	-	AB03:shift:num0	TLDE:shift:num0	-
+U+100F	AD10:shift:num0	-	-	AD10:shift:num0	-
+U+1010	AD02:normal:num0	AD02:normal:num0	AD02:normal:num0	AD02:normal:num0	AD02:normal:num0
+U+1011	AB02:normal:num0	AB02:normal:num0	AB02:normal:num0	AB02:normal:num0	AB02:normal:num0
+U+1012	AC08:shift:num0	AC01:normal:num0	AD01:shift:num0	AC08:shift:num0	AC08:shift:num0
+U+1013	AC09:shift:num0	-	-	AC09:shift:num0	-
+U+1014	AD03:normal:num0	AD03:normal:num0	AD03:normal:num0	AD03:normal:num0	-
+U+1015	AD06:normal:num0	AD06:normal:num0	AD06:normal:num0	AD06:normal:num0	AD06:normal:num0
+U+1016	AB01:normal:num0	AB01:normal:num0	AB01:normal:num0	AB01:normal:num0	-
+U+1017	AC01:shift:num0	-	-	AC01:shift:num0	-
+U+1018	AB05:normal:num0	AB05:normal:num0	AB05:normal:num0	AB05:normal:num0	-
+U+1019	AD04:normal:num0	AD04:normal:num0	AD04:normal:num0	AD04:normal:num0	AD04:normal:num0
+U+101A	AB05:shift:num0	AB08:normal:num0	AB05:shift:num0	AB05:shift:num0	AB05:normal:num0
+U+101B	AD06:shift:num0	AE07:shift:num0	AE07:shift:num0	AE07:shift:num0	AD08:shift:num0
+U+101C	AB04:normal:num0	AB04:normal:num0	AB04:normal:num0	AB04:normal:num0	AB04:normal:num0
+U+101D	AD02:shift:num0	AD02:shift:num0	AD02:shift:num0	AD02:shift:num0	AD09:normal:num0
+U+101E	AD09:normal:num0	AD09:normal:num0	-	AD09:normal:num0	AD09:shift:num0
+U+101F	AD11:normal:num0	AD11:normal:num0	AD11:normal:num0	AD11:normal:num0	-
+U+1020	AE01:shift:num0	-	-	AB04:shift:num0	-
+U+1021	AD05:normal:num0	AD05:normal:num0	AD05:normal:num0	AD05:normal:num0	-
+U+1022	-	-	-	-	AD05:normal:num0
+U+1023	-	-	-	AD03:shift:num0	-
+U+1024	-	-	-	AD05:shift:num0	-
+U+1025	AD07:shift:num0	-	-	AD07:shift:num0	-
+U+1026	-	-	-	AB07:shift:num0	-
+U+1027	-	AD11:shift:num0	AD11:shift:num0	AD11:shift:num0	-
+U+1029	-	-	-	AD12:normal:num0	-
+U+102A	-	-	-	AD12:shift:num0	-
+U+102B	AC05:normal:num0	AC05:normal:num0	AC05:normal:num0	AC05:normal:num0	-
+U+102C	AB07:normal:num0	-	-	AB07:normal:num0	-
+U+102D	AC03:normal:num0	AC03:normal:num0	AC03:normal:num0	AC03:normal:num0	AC03:normal:num0
+U+102E	AC03:shift:num0	AC03:shift:num0	AC03:shift:num0	AC03:shift:num0	AC03:shift:num0
+U+102F	AC08:normal:num0	AC08:normal:num0	AC08:normal:num0	AC08:normal:num0	AC08:normal:num0
+U+1030	AC09:normal:num0	AC09:normal:num0	AC09:normal:num0	AC09:normal:num0	AC09:normal:num0
+U+1031	AC01:normal:num0	-	-	AC01:normal:num0	AC01:normal:num0
+U+1032	AC07:shift:num0	AC07:shift:num0	AC07:shift:num0	AC07:shift:num0	-
+U+1034	AD09:shift:num0	-	-	-	-
+U+1035	-	-	-	-	AC01:shift:num0
+U+1036	AC06:shift:num0	AC06:shift:num0	AC06:shift:num0	AC06:shift:num0	-
+U+1037	AC06:normal:num0	AC06:normal:num0	AC06:normal:num0	AC06:normal:num0	AC06:shift:num0
+U+1038	AC10:normal:num0	AC10:normal:num0	AC10:normal:num0	AC10:normal:num0	AC10:shift:num0
+U+1039	AC04:shift:num0	-	-	AC04:shift:num0	-
+U+103A	AC04:normal:num0	AC04:normal:num0	AD03:shift:num0	AC04:normal:num0	AC04:normal:num0
+U+103B	AC02:normal:num0	AC02:normal:num0	AC02:normal:num0	AC02:normal:num0	AB05:shift:num0
+U+103C	AC07:normal:num0	AC07:normal:num0	AC07:normal:num0	AC07:normal:num0	AD05:shift:num0
+U+103D	AC05:shift:num0	AC05:shift:num0	AC04:normal:num0	AC05:shift:num0	AC05:normal:num0
+U+103E	AC02:shift:num0	AC02:shift:num0	AD12:normal:num0	AC02:shift:num0	-
+U+103F	-	-	-	AD09:shift:num0	-
+U+1040	AE10:normal:num0	AE10:normal:num0	AE10:normal:num0	AE10:normal:num0	-
+U+1041	AE01:normal:num0	AE01:normal:num0	AE01:normal:num0	AE01:normal:num0	-
+U+1042	AE02:normal:num0	AE02:normal:num0	AE02:normal:num0	AE02:normal:num0	-
+U+1043	AE03:normal:num0	AE03:normal:num0	AE03:normal:num0	AE03:normal:num0	-
+U+1044	AE04:normal:num0	AE04:normal:num0	AE04:normal:num0	AE04:normal:num0	-
+U+1045	AE05:normal:num0	AE05:normal:num0	AE05:normal:num0	AE05:normal:num0	-
+U+1046	AE06:normal:num0	AE06:normal:num0	AE06:normal:num0	AE06:normal:num0	-
+U+1047	AE07:normal:num0	AE07:normal:num0	AE07:normal:num0	AE07:normal:num0	-
+U+1048	AE08:normal:num0	AE08:normal:num0	AE08:normal:num0	AE08:normal:num0	-
+U+1049	AE09:normal:num0	AE09:normal:num0	AE09:normal:num0	AE09:normal:num0	-
+U+104A	AB08:shift:num0	AC11:normal:num0	AB10:normal:num0	AB08:shift:num0	AB08:shift:num0
+U+104B	AB09:shift:num0	AC11:shift:num0	AB10:shift:num0	AB09:shift:num0	AB09:shift:num0
+U+104C	-	-	-	AD06:shift:num0	-
+U+104D	-	-	-	AD08:shift:num0	-
+U+104E	-	-	-	AD04:shift:num0	-
+U+104F	-	-	-	BKSL:normal:num0	-
+U+1050	-	-	-	TLDE:normal:num0	-
+U+1051	-	-	-	BKSL:shift:num0	-
+U+1052	-	-	-	AE02:shift:num0	-
+U+1053	-	-	-	AE04:shift:num0	-
+U+1054	-	-	-	AE05:shift:num0	-
+U+1055	-	-	-	AE06:shift:num0	-
+U+105A	AD08:shift:num0	-	-	-	-
+U+105C	AB07:shift:num0	AD12:normal:num0	-	-	-
+U+105E	AD03:shift:num0	-	-	-	-
+U+105F	AD04:shift:num0	-	-	-	-
+U+1060	AB04:shift:num0	AC04:shift:num0	AC04:shift:num0	-	-
+U+1061	-	AD01:shift:num0	AC01:shift:num0	-	-
+U+1062	-	AB02:shift:num0	-	-	AB07:normal:num0
+U+1063	-	AB09:normal:num0	-	-	-
+U+1064	-	AD04:shift:num0	-	-	-
+U+1065	-	AB07:normal:num0	AD09:normal:num0	-	-
+U+1066	-	AD10:shift:num0	AC01:normal:num0	-	-
+U+1067	-	-	AD09:shift:num0	-	-
+U+1068	-	-	AD10:shift:num0	-	-
+U+1069	-	-	AD04:shift:num0	-	-
+U+106A	-	-	AD05:shift:num0	-	-
+U+106B	-	-	AD06:shift:num0	-	-
+U+106C	-	-	AD07:shift:num0	-	-
+U+106D	-	-	AD08:shift:num0	-	-
+U+106F	AD11:shift:num0	-	-	-	-
+U+1070	AD12:shift:num0	-	-	-	-
+U+1075	-	-	-	-	AD07:normal:num0
+U+1076	-	-	-	-	AB03:normal:num0
+U+1077	-	-	-	-	AD07:shift:num0
+U+1078	-	-	-	-	AD01:normal:num0
+U+107A	-	-	-	-	AB06:normal:num0
+U+107B	-	-	-	-	AD02:shift:num0
+U+107C	-	-	-	-	AD03:normal:num0
+U+107D	-	-	-	-	AB01:normal:num0
+U+107E	-	-	-	-	AB01:shift:num0
+U+107F	-	-	-	-	AD06:shift:num0
+U+1080	-	-	-	-	AD10:shift:num0
+U+1081	-	-	-	-	AD10:normal:num0
+U+1082	-	-	-	-	AC04:shift:num0
+U+1083	-	-	-	-	AB07:shift:num0
+U+1084	-	-	-	-	AC02:normal:num0
+U+1085	-	-	-	-	AC02:shift:num0
+U+1086	-	-	-	-	AC07:shift:num0
+U+1087	-	-	-	-	AC07:normal:num0
+U+1088	-	-	-	-	AC10:normal:num0
+U+1089	-	-	-	-	AC06:normal:num0
+U+108A	-	-	-	-	AC09:shift:num0
+U+108B	AB09:normal:num0	-	-	-	-
+U+108F	-	-	-	AB09:normal:num0	-
+U+1090	-	-	-	-	AE10:normal:num0
+U+1091	-	-	-	-	AE01:normal:num0
+U+1092	-	-	-	-	AE02:normal:num0
+U+1093	-	-	-	-	AE03:normal:num0
+U+1094	-	-	-	-	AE04:normal:num0
+U+1095	-	-	-	-	AE05:normal:num0
+U+1096	-	-	-	-	AE06:normal:num0
+U+1097	-	-	-	-	AE07:normal:num0
+U+1098	-	-	-	-	AE08:normal:num0
+U+1099	-	-	-	-	AE09:normal:num0
+U+109E	-	-	-	-	AD04:shift:num0
+U+109F	-	-	-	-	AB06:shift:num0
+U+116D0	-	-	-	AE10:altgr:num0	-
+U+116D1	-	-	-	AE01:altgr:num0	-
+U+116D2	-	-	-	AE02:altgr:num0	-
+U+116D3	-	-	-	AE03:altgr:num0	-
+U+116D4	-	-	-	AE04:altgr:num0	-
+U+116D5	-	-	-	AE05:altgr:num0	-
+U+116D6	-	-	-	AE06:altgr:num0	-
+U+116D7	-	-	-	AE07:altgr:num0	-
+U+116D8	-	-	-	AE08:altgr:num0	-
+U+116D9	-	-	-	AE09:altgr:num0	-
+U+2212	-	-	-	AE11:normal:num0	-
+U+2606	AD12:normal:num0	AD12:shift:num0	-	-	-
+U+A9E0	-	-	-	-	AB03:shift:num0
+U+A9E3	-	-	-	-	AD03:shift:num0
+U+AA61	-	-	-	-	AD01:shift:num0
+U+AA6A	-	-	-	-	AB02:shift:num0
+U+AA6E	-	-	-	-	AB04:shift:num0
+U+AA7B	-	-	-	AB08:normal:num0	-

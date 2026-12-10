@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Graphical installer for the standalone Karen and Pa'O XKB layouts.
+# Graphical installer for the standalone Karen, Pa'O, and Shan XKB layouts.
 # Uses the same logic as install-standalone-xkb.sh through lib-xkb-common.sh.
 # Run with sudo (or as root):  sudo ./install-standalone-xkb-gui.sh
 # The dialogs are shown to the invoking desktop user.

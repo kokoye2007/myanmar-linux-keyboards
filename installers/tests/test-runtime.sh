@@ -25,13 +25,18 @@ ln -s "$repo" "$tmp/release tree"
 run="$tmp/release tree/run"
 for ui in cli gui; do
     args=(); [[ $ui == cli ]] || args=(-g)
-    for choice in ibus:blk xkb:kjp xkb:ksw xkb:pwo xkb:blk ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context ibus:shn; do
+    for choice in ibus:blk xkb:kjp xkb:ksw xkb:pwo xkb:blk xkb:shn ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context ibus:shn; do
         backend=${choice%:*}; code=${choice#*:}
         rm -rf -- "$DESTDIR"
         printf '%s\n' "$backend" "$code" | "$run" "${args[@]}"
         share=$DESTDIR/usr/share
         if [[ $backend == xkb ]]; then
             expected=("X11/xkb/symbols/$code")
+            if [[ $code == shn ]]; then
+                grep -q 'U1091' "$share/${expected[0]}"
+                grep -q 'U1090' "$share/${expected[0]}"
+                grep -q 'Shan Standard' "$share/${expected[0]}"
+            fi
         elif [[ $code == blk ]]; then
             expected=(ibus-table/tables/pao-karen.db)
             python3 - "$share/${expected[0]}" <<'PY'
@@ -118,7 +123,7 @@ grep -Fq '6) shn' "$tmp/menu"
 [[ -s $DESTDIR/usr/share/ibus-table/tables/shan-standard.db ]]
 [[ $(find "$DESTDIR" -type f | wc -l) -eq 1 ]]
 rm -rf -- "$DESTDIR"
-if printf '1\n5\n' | "$run"; then exit 1; fi
+if printf '1\n6\n' | "$run"; then exit 1; fi
 [[ ! -e $DESTDIR ]]
 printf '#!/bin/sh\nexit 1\n' > "$tmp/bin/ibus-table-createdb"
 chmod +x "$tmp/bin/ibus-table-createdb"
