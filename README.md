@@ -21,7 +21,7 @@ cd myanmar-linux-keyboards
 ./run
 ```
 
-Run `./run` in a terminal or `./run -g` for Zenity. Both menus explain the same choices: select `xkb` or `ibus`, then one or more keyboard codes (space-separated in the terminal). Start as your desktop user; authorization is requested only to install system files.
+Run `./run` in a terminal or `./run -g` for Zenity. In the terminal, choose `1` or `xkb` for XKB, or `2` or `ibus` for IBus. At the keyboard prompt, enter menu numbers, codes, or names separated by spaces (for example, `1 Pa'O`). Start as your desktop user; authorization is requested only to install system files.
 
 **Installing does not switch keyboards.** For XKB, select the layout in your desktop session; for IBus, start a fresh IBus session and select the installed engine. The [installation guide](docs/installation.md) covers activation, picker limitations, and the separate XKB installer with its optional desktop setup prompt.
 

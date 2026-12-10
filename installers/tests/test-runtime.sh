@@ -88,6 +88,17 @@ PY
     printf 'xkb\nkjp ksw\n' | "$run" "${args[@]}"
     [[ -s $DESTDIR/usr/share/X11/xkb/symbols/kjp && -s $DESTDIR/usr/share/X11/xkb/symbols/ksw ]]
 done
+rm -rf -- "$DESTDIR"
+printf "1\n1 Pa'O\n" | "$run" > "$tmp/menu"
+grep -Fq '1) xkb' "$tmp/menu"
+[[ -s $DESTDIR/usr/share/X11/xkb/symbols/kjp && -s $DESTDIR/usr/share/X11/xkb/symbols/blk ]]
+rm -rf -- "$DESTDIR"
+printf 'IBus input method\nEastern Pwo Karen (direct table) Sgaw Karen (Kawthoolei) 5\n' | "$run" >/dev/null
+[[ -s $DESTDIR/usr/share/ibus-table/tables/sgaw-karen.db ]]
+[[ -s $DESTDIR/usr/share/ibus-table/tables/eastern-pwo-karen.db && -s $DESTDIR/usr/share/ibus/component/western-pwo-context.xml ]]
+rm -rf -- "$DESTDIR"
+if printf '1\n5\n' | "$run"; then exit 1; fi
+[[ ! -e $DESTDIR ]]
 printf '#!/bin/sh\nexit 1\n' > "$tmp/bin/ibus-table-createdb"
 chmod +x "$tmp/bin/ibus-table-createdb"
 rm -rf -- "$DESTDIR"

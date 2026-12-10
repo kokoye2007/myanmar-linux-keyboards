@@ -1,5 +1,7 @@
 # TODO
 
+- [x] Support numbered and named selections at both terminal installer prompts.
+
 ## Documentation
 
 - [x] Document the shared `./run` and `./run -g` menus, activation after install, and the Eastern Pwo typing check for standalone XKB and direct IBus.

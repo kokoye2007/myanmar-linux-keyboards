@@ -4,6 +4,8 @@ Notable changes to the keyboards and installers are recorded here.
 
 ## Unreleased
 
+- The terminal installer accepts menu numbers, codes, and keyboard names, including mixed selections.
+
 ### Removed
 
 - Removed legacy Karen `mm` XKB variants, their `*-layout` files, and the legacy installer. Use the standalone XKB installer for `kjp`, `ksw`, `pwo`, and `blk`.

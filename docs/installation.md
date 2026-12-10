@@ -2,6 +2,8 @@
 
 ## Interactive installer
 
+In the terminal, both prompts accept the displayed number, code, or name. For example, `2` then `1 4` selects Eastern Pwo and Pa'O IBus, just like `ibus` then `kjp blk`. Numbers refer to the current menu; `5` selects Western Pwo contextual input under IBus only.
+
 From the repository root, run `./run` in a terminal or `./run -g` (`--gui`) for Zenity. Start as your desktop user, not with `sudo`. Both interfaces show the same codes, names, and typing examples. First choose one input method, then select one or more keyboards. For example, enter `ibus` at the first prompt and `pwo pwo-context` at the second to install both Western Pwo engines. In Zenity, check the two rows instead. Cancel at either menu to leave the system unchanged.
 
 | Input method | Available keyboards | What to expect |
