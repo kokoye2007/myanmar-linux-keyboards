@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LAYOUTS = {
     'pwo': ('Western Pwo Karen', 'western-pwo/ibus-table/western-pwo-karen.txt'),
     'ksw': ('Sgaw Karen (Kawthoolei)', 'sgaw/ibus-table/sgaw-karen.txt'),
+    'kjp': ('Eastern Pwo Karen', 'eastern-pwo/ibus-table/eastern-pwo-karen.txt'),
 }
 ROWS = (
     ('`1234567890-=', 'qwertyuiop[]\\', "asdfghjkl;'", 'zxcvbnm,./'),

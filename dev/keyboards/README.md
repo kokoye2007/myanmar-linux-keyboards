@@ -1,6 +1,6 @@
 # Keyboard Guides
 
-IBus guides are available for [Western Pwo Karen](ibus/pwo/README.md) and [Sgaw Karen (Kawthoolei)](ibus/ksw/README.md).
+IBus guides are available for [Eastern Pwo Karen](ibus/kjp/README.md), [Western Pwo Karen](ibus/pwo/README.md), and [Sgaw Karen (Kawthoolei)](ibus/ksw/README.md).
 
 Four standalone XKB layouts are available for Karen and Pa'O. The one-page previews show the direct output for each physical key across the layout's levels.
 

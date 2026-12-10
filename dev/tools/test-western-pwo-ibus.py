@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Run with /usr/bin/python3 dev/tools/test-western-pwo-ibus.py [--layout pwo|ksw].
+"""Run with /usr/bin/python3 dev/tools/test-western-pwo-ibus.py [--layout pwo|ksw|kjp].
 
 Requires ibus-table (engine and createdb), python3-gi with IBus 1.0,
 xvfb-run, xauth and dbus-run-session. Tests keysyms, not physical XKB events
@@ -19,7 +19,8 @@ import time
 
 KAREN = Path(__file__).resolve().parents[2] / 'scripts/karen'
 LAYOUTS = {'pwo': ('western-pwo', 'Western-Pwo_pwo'),
-           'ksw': ('sgaw', 'Sgaw-Kawthoolei_ksw')}
+           'ksw': ('sgaw', 'Sgaw-Kawthoolei_ksw'),
+           'kjp': ('eastern-pwo', 'Eastern-Pwo_kjp')}
 OEM = {'MINUS': '-_', 'PLUS': '=+', '4': '[{', '6': ']}', '1': ';:',
        '7': "'\"", 'COMMA': ',<', 'PERIOD': '.>', '2': '/?', '5': '\\|'}
 
@@ -61,8 +62,10 @@ def exercise(layout):
     folder, source = LAYOUTS[layout]
     directory = KAREN / folder
     rules = fixed_rules(directory / 'keymagic' / (source + '.kms'))
-    if rules.get(' ') != (False, ' ') or (layout == 'pwo' and not {'#', '='} <= rules.keys()):
+    if rules.get(' ') != (False, ' ') or (layout in ('pwo', 'kjp') and not {'#', '='} <= rules.keys()):
         raise ValueError('Missing required fixed KMS bindings')
+    if layout == 'kjp' and rules.get('P') != (True, '\u106e'):
+        raise ValueError('Eastern Pwo KMS Shift+P must emit U+106E')
     # A unique engine name prevents a system-installed table shadowing this DB.
     db = Path.cwd() / (Path.cwd().name + '.db')
     subprocess.run(['ibus-table-createdb', '-n', db, '-s',
@@ -70,12 +73,18 @@ def exercise(layout):
     with sqlite3.connect(db) as conn:
         rows = conn.execute('SELECT tabkeys, phrase FROM phrases').fetchall()
     failures = []
-    if set(k for k, _ in rows) != rules.keys() - {' '}:
-        failures.append('DB inputs differ from the fixed KMS bindings excluding Space')
+    extra_keys = {k for k, _ in rows} - (rules.keys() - {' '})
+    if extra_keys:
+        failures.append(f'DB unexpected inputs: {sorted(extra_keys)!r}')
+    matching_rows = 0
     for key, (_, expected) in rules.items():
+        if key == ' ':
+            continue
         phrases = [p for k, p in rows if k == key]
-        if phrases != ([] if key == ' ' else [expected]):
-            failures.append(f'DB {key!r}: expected {expected!r}, got {phrases!r}')
+        if phrases == [expected]:
+            matching_rows += 1
+        else:
+            failures.append(f'DB {key!r}: expected {[expected]!a}, got {phrases!a}')
 
     # XML discovery and the runtime factory use different BYO directories.
     for directory in (Path(os.environ['XDG_DATA_HOME']) / 'ibus-table/byo-tables',
@@ -110,6 +119,8 @@ def exercise(layout):
             raise RuntimeError(f'Failed to activate {name}')
 
         passed_through = []
+        matching_commits = 0
+        clean_releases = 0
         for code in range(32, 127):
             key = chr(code)
             shift, expected = rules.get(key, (key in '~!@#$%^&*()_+{}|:"<>?', None))
@@ -125,20 +136,26 @@ def exercise(layout):
                 if release:
                     if handled or commits:
                         failures.append(f'release {key!r}: handled={handled}, commits={commits!r}')
+                    else:
+                        clean_releases += 1
                 elif expected is None or key == ' ':
                     if handled or commits:
                         failures.append(f'press {key!r}: expected passthrough, '
-                                        f'handled={handled}, commits={commits!r}')
-                    passed_through.append(key)
+                                        f'handled={handled}, commits={commits!a}')
+                    else:
+                        passed_through.append(key)
                 elif not handled or commits != [expected]:
-                    failures.append(f'press {key!r}: expected {expected!r}, '
-                                    f'handled={handled}, commits={commits!r}')
+                    failures.append(f'press {key!r}: expected {expected!a}, '
+                                    f'handled={handled}, commits={commits!a}')
+                else:
+                    matching_commits += 1
         if failures:
             print('\n'.join(failures))
+        print(f'{"FAIL" if failures else "PASS"}: {len(rules)} KMS keys, {len(rows)} DB rows '
+              f'({matching_rows} exact), {matching_commits} exact press commits, '
+              f'passthrough={passed_through!r}, {clean_releases}/95 clean releases')
+        if failures:
             raise SystemExit(1)
-        print(f'PASS: {len(rules)} KMS keys, {len(rows)} DB rows, '
-              f'{len(rows)} press commits, '
-              f'passthrough={passed_through!r}, all releases unhandled without commit')
     finally:
         daemon.terminate()
         daemon.wait(timeout=5)

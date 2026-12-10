@@ -4,6 +4,8 @@
 
 ### Added
 
+- Added the Eastern Pwo IBus layout image, typing guide, and KeyMagic comparison.
+
 - Western Pwo IBus direct table corrected against KeyMagic fixed bindings, with
   isolated IBus regression tests.
 - Optional Western Pwo contextual IBus engine for pending-mark ordering, with
@@ -12,6 +14,8 @@
 - Sgaw IBus layout sheet, typing guide, and KeyMagic mapping research.
 
 ### Fixed
+
+- Aligned Eastern Pwo IBus fixed outputs with KeyMagic, including Shift+Y's two-code-point output and Shift+R to U+105F.
 
 - Sgaw unshifted `n` now emits `ဉ` (`U+1009`) as specified by its active
   KeyMagic rule.

@@ -9,7 +9,7 @@ BEGIN_DEFINITION
 UUID = a8b9c1d2-4e5f-6a7b-8c9d-0e1f2a3b4c5d
 
 ### A unique number indicates the version of this file.
-SERIAL_NUMBER = 20241219
+SERIAL_NUMBER = 20261210
 
 ICON = kjp.png
 
@@ -37,8 +37,10 @@ STATUS_PROMPT = ၮ
 ### Configuration settings
 AUTO_SELECT = TRUE
 AUTO_WILDCARD = FALSE
+### Keep ASCII ? and * available as literal inputs.
+SINGLE_WILDCARD_CHAR = ？
+MULTI_WILDCARD_CHAR = ＊
 AUTO_COMMIT = TRUE
-AUTO_SPLIT = TRUE
 ALWAYS_SHOW_LOOKUP = FALSE
 DEF_FULL_WIDTH_PUNCT = FALSE
 DEF_FULL_WIDTH_LETTER = FALSE
@@ -49,16 +51,15 @@ DYNAMIC_ADJUST = FALSE
 ### The max number of input keys for every phrase or character.
 MAX_KEY_LENGTH = 1
 
-### Valid input chars.
-VALID_INPUT_CHARS = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890-[];',./`~!@#$%^&*()_+{}:"|<>?
+### Fixed US keys only. Space passes through.
+LAYOUT = us
+VALID_INPUT_CHARS = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*()-_=+[]{}\|;:'",.<>/?
 
-### Key configurations
-SPLIT_KEYS = 
-COMMIT_KEYS = 
-FORWARD_KEYS = 
-SELECT_KEYS = 
-PAGE_UP_KEYS = 
-PAGE_DOWN_KEYS = 
+### Keep candidate controls off printable keys.
+COMMIT_KEYS = Return
+SELECT_KEYS = F1
+PAGE_UP_KEYS = Page_Up
+PAGE_DOWN_KEYS = Page_Down
 
 END_DEFINITION
 
@@ -109,12 +110,12 @@ x	ထ	1000
 c	ခ	1000
 v	လ	1000
 b	ဘ	1000
-n	ဉ	1000
+n	ည	1000
 m	ာ	1000
 Q	ဈ	800
 W	ဝ	800
 E	ၞ	800
-R ◌ၟ 800
+R	ၟ	800
 T	ဍ	800
 Y	ါဲ	800
 U	ဥ	800
@@ -139,6 +140,7 @@ N	ဉ	800
 M	ၜ	800
 -	-	1000
 _	_	800
+=	=	1000
 +	+	800
 [	ဟ	1000
 {	ၯ	800
@@ -154,4 +156,6 @@ _	_	800
 >	။	800
 /	/	1000
 ?	?	800
+\	\	1000
+|	|	800
 END_TABLE
