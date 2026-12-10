@@ -4,6 +4,7 @@
 
 ## Documentation
 
+- [x] Include the complete all-language `dev/` asset set and per-language knowledge notes on `main`; add Shan to the guides and knowledge index.
 - [x] Document the shared `./run` and `./run -g` menus, activation after install, and the Eastern Pwo typing check for standalone XKB and direct IBus.
 - [ ] Verify picker discovery and typing in a live IBus session for the three direct tables and the Western Pwo contextual engine.
 - [ ] Verify Pa'O direct table picker discovery and typing in a live IBus session.

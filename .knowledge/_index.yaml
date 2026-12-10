@@ -1,4 +1,16 @@
 topics:
+  - name: Eastern Pwo Karen IBus
+    path: eastern-pwo/IBUS.md
+    description: Direct IBus table, Shift mappings, KeyMagic comparison, and private-session verification.
+  - name: Sgaw Karen IBus
+    path: sgaw/IBUS.md
+    description: Direct IBus table, fixed-key comparison, and combined outputs.
+  - name: Western Pwo Karen IBus
+    path: western-pwo/IBUS.md
+    description: Direct-table parity, optional contextual engine, and isolated verification.
+  - name: Pa'O IBus
+    path: pa-o/IBUS.md
+    description: PaOStandard fixed-output comparison and direct-table differences.
   - name: Shan Standard IBus
     path: shn/ibus/RESEARCH.md
     description: OU-Shan mapping sources, XKB differences, direct-table scope, and verification commands.

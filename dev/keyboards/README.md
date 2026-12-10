@@ -1,5 +1,17 @@
 # Keyboard Guides
 
-The [Shan Standard IBus guide](ibus/shn/README.md) and [layout preview](ibus/shn/layout.png) are available on `main`, together with the tests and rendering tools in `dev/tools/`. Select `shn` under IBus in `./run` or `./run -g`.
+IBus guides are available for [Eastern Pwo Karen](ibus/kjp/README.md), [Western Pwo Karen](ibus/pwo/README.md), [Sgaw Karen (Kawthoolei)](ibus/ksw/README.md), [Pa'O](ibus/blk/README.md), and [Shan Standard](ibus/shn/README.md).
 
-The other keyboard previews and the 108-key XKB audit remain on the [`dev` branch](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev/dev/keyboards). The Shan preview documents direct IBus key output; contextual KeyMagic reordering and shortcuts are described as limitations in its typing guide.
+Four standalone XKB layouts are available for Karen and Pa'O. The one-page previews show the direct output for each physical key across the layout's levels. Shan Standard is IBus-only and has its own two-layer preview in `ibus/shn/`.
+
+| Language | Code | Guide | Preview PNG | JPG |
+|---|---|---|---|---|
+| Eastern Pwo Karen | `kjp` | [Guide](kjp.md) | [PNG](one-page/kjp.png) | [JPG](one-page/kjp.jpg) |
+| Western Pwo Karen | `pwo` | [Guide](pwo.md) | [PNG](one-page/pwo.png) | [JPG](one-page/pwo.jpg) |
+| Sgaw Karen / Kawthoolei | `ksw` | [Guide](ksw.md) | [PNG](one-page/ksw.png) | [JPG](one-page/ksw.jpg) |
+| Pa'O | `blk` | [Guide](PAO.md) | [PNG](one-page/blk.png) | [JPG](one-page/blk.jpg) |
+| Shan Standard | `shn` | [Guide](ibus/shn/README.md) | [PNG](ibus/shn/layout.png) | — |
+
+Read the Tecla panels from top to bottom: Normal, Shift, and, for Pa'O, AltGr. The individual screenshots beside this README are the inputs to the one-page guides. Rebuild the PNG and JPG versions from the repository root with `python3 dev/tools/render-karen-layouts.py --one-page`. Rebuild the Shan IBus preview with `python3 dev/tools/render-western-pwo-ibus.py --layout shn`.
+
+These pages document plain XKB output, except Shan, which documents direct IBus output. They do not represent KeyMagic sequences, contextual reordering, autocorrection, or other input-method behavior. Source maps are linked from each guide under `scripts/`; their XKB-visible aliases are in `dev/xkb/symbols/`.
