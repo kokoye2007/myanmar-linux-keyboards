@@ -1,0 +1,43 @@
+# Shan Standard IBus typing guide
+
+**Shan Standard** uses US physical key positions and commits each mapped key immediately. The layout follows the fixed key outputs in Ours-Uni-Team's OU-Shan Standard keyboard. It is not the Ayar layout.
+
+![Shan Standard Normal and Shift layers, with the Shift+F combined output.](layout.png)
+
+Blue keys have table entries; gray keys pass through. A dotted circle supports combining signs on the sheet only and is never typed. Space and backtick pass through; Shift+backtick emits a literal tilde. Digits remain ASCII `0` through `9`.
+
+## Key differences from XKB
+
+| US key | This IBus table | Installed XKB mm(shn) |
+|---|---|---|
+| Shift+F | U+1082 U+103A | U+1082 |
+| Shift+H | U+1036 | U+1037 |
+| Shift+K | U+A9E6 | U+1012 |
+
+Press Shift+F once to enter both code points. The table follows OU-Shan on these keys.
+
+## Typing order
+
+Type `u`, then `a` for U+1075 U+1031. Typing `a`, then `u` produces U+1031 U+1075 instead: the table does not reorder vowels. Similarly, `u`, `s` produces U+1075 U+1084. Neither `a` nor `s` inserts OU-Shan's temporary U+200B marker.
+
+Backtick sequences for additional letters and digits, contextual mark reordering, autocorrection and smart Backspace are deferred. Backspace is handled by the application after text has been committed; Shift+F is not promised to delete as one unit. There are no AltGr layers in this table.
+
+## Install and verify
+
+From the repository root, run `./run` and choose `2` (IBus), then `6`, `shn`, or `Shan Standard`. In `./run -g`, select **Shan Standard** under IBus. The direct language entry point is `bash installers/install-specific.sh shan`. The installer writes the compiled table without switching your active input source. In a fresh IBus-enabled desktop session, select **Shan Standard** or run `ibus engine table:shan-standard`.
+
+To compile without installing, use a chosen output directory:
+
+```sh
+ibus-table-createdb -n /tmp/shan-standard.db -s scripts/shn/ibus-table/shan-standard.txt
+```
+
+The engine name for that database is `table:shan-standard`. Compilation alone does not register or activate it. These commands test the engine in a private session, check temporary staged installations, and rebuild the preview:
+
+```sh
+/usr/bin/python3 dev/tools/test-western-pwo-ibus.py --layout shn
+/usr/bin/python3 dev/tools/test-shan-installer.py
+/usr/bin/python3 dev/tools/render-western-pwo-ibus.py --layout shn
+```
+
+[Table source](../../../../scripts/shn/ibus-table/shan-standard.txt) | [Source comparison, provenance and limitations](../../../../.knowledge/shn/ibus/RESEARCH.md)

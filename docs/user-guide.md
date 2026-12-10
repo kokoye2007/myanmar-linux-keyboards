@@ -19,6 +19,10 @@ Open a plain text editor. The key names below refer to **physical US keyboard po
 
 See the [keyboard previews on `dev`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev/dev/keyboards) for the full layouts. If a Pa'O digit looks like a box, check the code point before changing layouts: the font may not cover the digit.
 
+## Shan Standard IBus
+
+In `./run`, select `2` (IBus), then `6`, `shn`, or `Shan Standard`. After installation, start a fresh IBus-enabled session and select **Shan Standard**, or run `ibus engine table:shan-standard`. Type `u`, then `a` to enter U+1075 U+1031; Shift+F enters U+1082 U+103A. The table commits each key immediately, so type consonants before vowels. Digits remain ASCII, and KeyMagic backtick shortcuts and contextual reordering are not implemented. See the [Shan typing guide and preview](../dev/keyboards/ibus/shn/README.md) for all mappings and the three Shift-key differences from XKB.
+
 ## If the output differs
 
 For Eastern Pwo, standalone XKB and direct IBus both give `ရ` (Shift+Y), `&` (Shift+7), and `ဏ` (Shift+P). These keys cannot tell you which of those two input sources is active; check your desktop input indicator.

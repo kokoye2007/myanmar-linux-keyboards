@@ -5,6 +5,8 @@ Notable changes to the keyboards and installers are recorded here.
 ## Unreleased
 
 - The terminal installer accepts menu numbers, codes, and keyboard names, including mixed selections.
+- Shan Standard (`shn`) is available in the CLI and Zenity IBus selectors as choice 6, with 93 OU-Shan fixed mappings. The language installer accepts `shan` and `shn`; contextual KeyMagic rules are not implemented.
+- Included Shan knowledge notes, source comparison, typing guide, regression tests, rendering tools and the **Shan Standard** keyboard PNG on `main`.
 
 ### Removed
 

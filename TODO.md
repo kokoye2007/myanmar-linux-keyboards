@@ -36,3 +36,14 @@
 - [ ] Decide whether to restore any of the old `mm` third/fourth levels.
 - [ ] Review Sgaw Shift positions that now produce no text.
 - [ ] Add Western Pwo credit to user-facing documentation as well as the source.
+
+## Shan Standard IBus
+
+- [x] Add the 93 OU-Shan direct mappings with Ours-Uni-Team credit and omit temporary U+200B from a/s.
+- [x] Include Shan in the CLI and Zenity selector as choice 6; support its code and name and retain existing menu numbers.
+- [x] Route `install-specific.sh shan` and `shn` to the shared IBus installer.
+- [x] Include knowledge notes, source comparison, typing guide, tests, renderer and the Shan Standard PNG on `main`.
+- [x] Verify compiled mappings and metadata, private IBus commits and releases, and staged selector and installer behavior.
+- [ ] Validate picker discovery, typing and font rendering in live desktop applications with native speakers.
+- [ ] Implement and test backtick shortcuts, contextual reordering and smart Backspace if needed.
+- [ ] Resolve upstream licensing before redistributing OU-Shan source files or binaries.

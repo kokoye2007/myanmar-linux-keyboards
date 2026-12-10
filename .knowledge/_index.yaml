@@ -1,0 +1,4 @@
+topics:
+  - name: Shan Standard IBus
+    path: shn/ibus/RESEARCH.md
+    description: OU-Shan mapping sources, XKB differences, direct-table scope, and verification commands.

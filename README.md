@@ -1,6 +1,6 @@
 # Myanmar Linux Keyboards
 
-Type Eastern Pwo Karen, Sgaw Karen, Western Pwo Karen, and Pa'O on Linux with standalone XKB layouts, or choose IBus direct tables for all four. The XKB layouts work without IBus, KeyMagic, or a custom Compose file and leave the system's Burmese (`mm`) keyboard intact.
+Type Eastern Pwo Karen, Sgaw Karen, Western Pwo Karen, and Pa'O on Linux with standalone XKB layouts, or choose IBus direct tables for those languages and Shan Standard (`shn`). The XKB layouts work without IBus, KeyMagic, or a custom Compose file and leave the system's Burmese (`mm`) keyboard intact.
 
 ## Choose your keyboard
 
@@ -23,6 +23,8 @@ cd myanmar-linux-keyboards
 
 Run `./run` in a terminal or `./run -g` for Zenity. In the terminal, choose `1` or `xkb` for XKB, or `2` or `ibus` for IBus. At the keyboard prompt, enter menu numbers, codes, or names separated by spaces (for example, `1 Pa'O`). Start as your desktop user; authorization is requested only to install system files.
 
+For Shan Standard, choose `2` (IBus), then `6`, `shn`, or `Shan Standard`. See the [Shan installation notes](docs/installation.md#shan-standard-ibus), [typing guide](dev/keyboards/ibus/shn/README.md), and [layout preview](dev/keyboards/ibus/shn/layout.png).
+
 **Installing does not switch keyboards.** For XKB, select the layout in your desktop session; for IBus, start a fresh IBus session and select the installed engine. The [installation guide](docs/installation.md) covers activation, picker limitations, and the separate XKB installer with its optional desktop setup prompt.
 
 ## Which input method?
@@ -30,7 +32,7 @@ Run `./run` in a terminal or `./run -g` for Zenity. In the terminal, choose `1` 
 | Method | When to use it |
 |---|---|
 | **Standalone XKB** (`kjp`, `ksw`, `pwo`, `blk`) | Use the layouts pictured above. A key selects a symbol; XKB does not reorder earlier text or expand KeyMagic shortcuts. |
-| **Direct IBus tables** (`kjp`, `ksw`, `pwo`, `blk`) | Fixed output per key, sometimes several characters. Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`; Pa'O Shift+R types `၎င်း`. Pa'O direct input has no AltGr layer; use the XKB layout for Right Alt+digits. |
+| **Direct IBus tables** (`kjp`, `ksw`, `pwo`, `blk`, `shn`) | Fixed output per key, sometimes several characters. Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`; Pa'O Shift+R types `၎င်း`; Shan Shift+F types U+1082 U+103A. Pa'O direct input has no AltGr layer; use the XKB layout for Right Alt+digits. |
 | **Contextual IBus** (`pwo-context`) | Uses the Western Pwo table keys but reorders certain pending vowel and medial marks. It does not rewrite committed text. |
 | **KeyMagic** | Separate sources remain in the [language folders](scripts/karen/); neither launcher backend installs [KeyMagic](https://keymagic.net). |
 
@@ -39,6 +41,6 @@ Run `./run` in a terminal or `./run -g` for Zenity. In the terminal, choose `1` 
 - [User guide](docs/user-guide.md): select a layout and check its output with sample keystrokes.
 - [Troubleshooting](docs/troubleshooting.md): distinguish a missing layout, the wrong input source, and a missing font glyph.
 - [Developer guide](docs/developer-guide.md): find the symbol files, test installation without changing your desktop, and run the layout audit.
-- [`main`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/main) contains installers, runtime sources, and user guides. [`dev`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev/dev) also carries the screenshots, rendering tools, and 108-key audit.
+- [`main`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/main) contains installers, runtime sources, user guides, and the [Shan knowledge notes](.knowledge/shn/ibus/RESEARCH.md), preview and supporting tools. [`dev`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev/dev) also carries the other screenshots, rendering tools, and 108-key audit.
 
 Western Pwo layout credit: [Khun Htetz Naing](https://github.com/KhunHtetzNaing). Native-speaker feedback is welcome: [report a mapping issue](https://github.com/kokoye2007/myanmar-linux-keyboards/issues) with the layout code, physical key, modifier, and expected character. See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md), [planned work](TODO.md), and the [MIT license](LICENSE).

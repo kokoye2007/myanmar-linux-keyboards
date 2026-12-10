@@ -6,7 +6,7 @@ source "$repo/installers/xkb/lib-xkb-common.sh"
 usage() {
     printf '%s\n' 'Usage: ./run [-g | --gui]' \
         'Choose an input method, then keyboards by menu number, code, or name.' \
-        'XKB: kjp ksw pwo blk. IBus: kjp ksw pwo blk (direct), pwo-context (contextual).' \
+        'XKB: kjp ksw pwo blk. IBus: kjp ksw pwo blk shn (direct), pwo-context (contextual).' \
         'Set DESTDIR to install under a staging directory without elevation.'
 }
 gui=false
@@ -78,12 +78,13 @@ choose 'Choose an input method' radiolist 'Select one. Installation will not swi
 backend=${selection[0]}
 case "$backend/${#selection[@]}" in
     xkb/1) codes=("${xkb_codes[@]}") ;;
-    ibus/1) codes=(kjp ksw pwo blk pwo-context) ;;
+    ibus/1) codes=(kjp ksw pwo blk pwo-context shn) ;;
     *) fail 'Choose xkb or ibus.' ;;
 esac
 rows=()
 for code in "${codes[@]}"; do
     if [[ $code == pwo-context ]]; then label='Western Pwo Karen (contextual engine)'
+    elif [[ $code == shn ]]; then label='Shan Standard (direct table)'
     else
         label=${xkb_names[$code]}
         if [[ $backend == ibus ]]; then label+=' (direct table)'; fi
@@ -97,6 +98,7 @@ for code in "${codes[@]}"; do
         ibus:pwo-context) detail='Same Western Pwo keys; reorders pending vowel and medial marks.' ;;
         xkb:blk) detail="Right Alt + number types Pa'O digits." ;;
         ibus:blk) detail="Direct key output, no AltGr layer; use XKB for Right Alt + number Pa'O digits." ;;
+        ibus:shn) detail='OU-Shan fixed outputs; Shift+F types U+1082 U+103A. No contextual reordering.' ;;
     esac
     rows+=("$code" "$label" "$detail")
 done
@@ -126,20 +128,22 @@ else
                 fi
                 bash "$repo/installers/ibus/install-western-pwo-ibus.sh" "$mode" || fail "Could not prepare $code."
                 ;;
-            kjp|ksw|blk)
+            kjp|ksw|blk|shn)
                 case $code in
                     kjp) name=eastern-pwo-karen ;;
                     ksw) name=sgaw-karen ;;
                     blk) name=pao-karen ;;
+                    shn) name=shan-standard ;;
                 esac
                 share=$DESTDIR/usr/share/ibus-table
-                if [[ $code == blk ]]; then source="$repo/scripts/karen/pa-o/ibus-table/$name.txt"
+                if [[ $code == shn ]]; then source="$repo/scripts/shn/ibus-table/$name.txt"
+                elif [[ $code == blk ]]; then source="$repo/scripts/karen/pa-o/ibus-table/$name.txt"
                 else source="$repo/scripts/karen/${name%-karen}/ibus-table/$name.txt"; fi
                 cp -- "$source" "$build/$name.txt"
                 (cd -- "$build" && ibus-table-createdb -n "$name.db" -s "$name.txt") || fail "Could not compile $code. Install ibus-table and retry."
                 [[ -s $build/$name.db ]] || fail "No database produced for $code."
                 install -Dm644 -- "$build/$name.db" "$share/tables/$name.db"
-                if [[ $code != blk ]]; then install -Dm644 -- "$repo/icons/$code.png" "$share/icons/$code.png"; fi
+                if [[ $code == kjp || $code == ksw ]]; then install -Dm644 -- "$repo/icons/$code.png" "$share/icons/$code.png"; fi
                 ;;
         esac
     done

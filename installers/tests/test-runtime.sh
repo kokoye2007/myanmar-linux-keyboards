@@ -25,7 +25,7 @@ ln -s "$repo" "$tmp/release tree"
 run="$tmp/release tree/run"
 for ui in cli gui; do
     args=(); [[ $ui == cli ]] || args=(-g)
-    for choice in ibus:blk xkb:kjp xkb:ksw xkb:pwo xkb:blk ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context; do
+    for choice in ibus:blk xkb:kjp xkb:ksw xkb:pwo xkb:blk ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context ibus:shn; do
         backend=${choice%:*}; code=${choice#*:}
         rm -rf -- "$DESTDIR"
         printf '%s\n' "$backend" "$code" | "$run" "${args[@]}"
@@ -47,6 +47,22 @@ assert not set(' /?') & mapping.keys()
 for key, value in {'R': '၎င်း', '#': 'ဋ', '2': '၂', 'a': 'ေ', ',': 'ꩻ'}.items():
     assert mapping[key] == value, (key, mapping[key])
 assert meta['name'] == "Pa'O" and meta['icon'] == 'ibus-table.png'
+PY
+        elif [[ $code == shn ]]; then
+            expected=(ibus-table/tables/shan-standard.db)
+            python3 - "$share/${expected[0]}" "$repo/dev/tools/shn_fixture.py" <<'PY'
+import runpy
+import sqlite3
+import sys
+
+expected = {key: value for key, (_, value) in runpy.run_path(sys.argv[2])['fixed_outputs']().items()
+            if key != ' '}
+with sqlite3.connect(sys.argv[1]) as db:
+    rows = db.execute('SELECT tabkeys, phrase FROM phrases').fetchall()
+    meta = dict(db.execute('SELECT attr, val FROM ime'))
+assert len(rows) == len(expected) == 93
+assert dict(rows) == expected
+assert meta['name'] == 'Shan Standard' and meta['languages'] == 'shn' and meta['layout'] == 'us'
 PY
         elif [[ $code == pwo-context ]]; then
             expected=(ibus/component/western-pwo-context.xml ibus-table/icons/pwo.png
@@ -96,6 +112,11 @@ rm -rf -- "$DESTDIR"
 printf 'IBus input method\nEastern Pwo Karen (direct table) Sgaw Karen (Kawthoolei) 5\n' | "$run" >/dev/null
 [[ -s $DESTDIR/usr/share/ibus-table/tables/sgaw-karen.db ]]
 [[ -s $DESTDIR/usr/share/ibus-table/tables/eastern-pwo-karen.db && -s $DESTDIR/usr/share/ibus/component/western-pwo-context.xml ]]
+rm -rf -- "$DESTDIR"
+printf '2\n6 Shan Standard shn\n' | "$run" > "$tmp/menu"
+grep -Fq '6) shn' "$tmp/menu"
+[[ -s $DESTDIR/usr/share/ibus-table/tables/shan-standard.db ]]
+[[ $(find "$DESTDIR" -type f | wc -l) -eq 1 ]]
 rm -rf -- "$DESTDIR"
 if printf '1\n5\n' | "$run"; then exit 1; fi
 [[ ! -e $DESTDIR ]]

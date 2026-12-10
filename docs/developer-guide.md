@@ -18,7 +18,7 @@ Scope a mapping fix to the affected language's `xkb/<code>` file. `ibus-table/` 
 1. Identify the physical key, modifier and expected Unicode code point. For example, standalone Eastern Pwo `<AD10>` must retain U+1005 on level 1 and produce U+100F on Shift.
 2. From the **`dev` worktree root**, run `python3 dev/tools/audit-108.py --check`. It compiles all four layouts through `dev/xkb/symbols/` and compares the two [audit exports](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev/dev/audit). It needs Python 3.10+, libxkbcommon and system XKB data, not a running desktop.
 3. For an intentional output change, run `python3 dev/tools/audit-108.py` on `dev` to regenerate the exports. Inspect the affected rows in `positions.tsv` and the direct-stroke coverage in `reachability.tsv`, then rerun `--check`. Update the affected [keyboard preview](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev/dev/keyboards) and have a language reviewer confirm the mapping.
-4. Promote only the reviewed runtime files and relevant installer or documentation changes to `main`. Keep `dev/tools/`, `dev/xkb/`, audit exports and preview assets on `dev`; the audit command is not available in a `main` checkout.
+4. Promote reviewed runtime files and relevant installer or documentation changes to `main`. The Shan IBus guide, knowledge notes, preview and supporting tools are included on `main`. The other preview assets, `dev/xkb/` and audit exports remain on `dev`; the audit command is not available in a `main` checkout.
 
 ## Check the installer on `main`
 
@@ -41,3 +41,18 @@ Run this Bash smoke test from the repository root. `DESTDIR` stages the layout f
 ```
 
 Staging does not test font rendering or desktop switching. For a live check, install the affected layout in a test session and try the [user guide examples](user-guide.md). Record user-visible changes in the [changelog](../CHANGELOG.md) under **Unreleased** and unresolved decisions in [TODO](../TODO.md). See [CONTRIBUTING.md](../CONTRIBUTING.md) for new-language requirements.
+
+## Shan Standard IBus on `main`
+
+The [Shan table](../scripts/shn/ibus-table/shan-standard.txt) is offered as `shn` in the CLI and Zenity IBus menus. In the terminal, choose `2`, then `6`, `shn`, or `Shan Standard`; the language installer accepts `shan` and `shn`. Its [typing guide](../dev/keyboards/ibus/shn/README.md), [preview](../dev/keyboards/ibus/shn/layout.png), [knowledge index](../.knowledge/_index.yaml), source comparison and tests are included in this branch.
+
+Run these from the repository root. The installer suite needs Python 3.10+ and `ibus-table-createdb`; the private runtime test additionally needs `/usr/bin/python3` with GI/IBus, Xvfb, xauth, and dbus-run-session. Rendering needs Inkscape and Noto Sans Myanmar.
+
+```sh
+/usr/bin/python3 dev/tools/test-shan-installer.py
+/usr/bin/python3 dev/tools/test-western-pwo-ibus.py --layout shn
+/usr/bin/python3 dev/tools/render-western-pwo-ibus.py --layout shn
+bash installers/tests/test-runtime.sh
+```
+
+The staging suite checks CLI codes, menu numbers, names, mixed selections and Zenity arguments using real compiled databases. It checks all 93 mappings and engine metadata and exercises cancellation, compiler failure and the existing Western Pwo contextual choice. The runtime test activates an isolated engine under temporary HOME/XDG directories and a private display and session bus. Neither test changes the active desktop keyboard.

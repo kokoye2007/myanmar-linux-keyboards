@@ -2,25 +2,45 @@
 
 ## Interactive installer
 
-In the terminal, both prompts accept the displayed number, code, or name. For example, `2` then `1 4` selects Eastern Pwo and Pa'O IBus, just like `ibus` then `kjp blk`. Numbers refer to the current menu; `5` selects Western Pwo contextual input under IBus only.
+In the terminal, both prompts accept the displayed number, code, or name. For example, `2` then `1 4` selects Eastern Pwo and Pa'O IBus, just like `ibus` then `kjp blk`. Numbers refer to the current menu; `5` selects Western Pwo contextual input and `6` selects Shan Standard under IBus only.
 
 From the repository root, run `./run` in a terminal or `./run -g` (`--gui`) for Zenity. Start as your desktop user, not with `sudo`. Both interfaces show the same codes, names, and typing examples. First choose one input method, then select one or more keyboards. For example, enter `ibus` at the first prompt and `pwo pwo-context` at the second to install both Western Pwo engines. In Zenity, check the two rows instead. Cancel at either menu to leave the system unchanged.
 
 | Input method | Available keyboards | What to expect |
 | --- | --- | --- |
 | `xkb` | Eastern Pwo (`kjp`), Sgaw (`ksw`), Western Pwo (`pwo`), Pa'O (`blk`) | Direct symbols, no IBus. |
-| `ibus`, direct table | `kjp`, `ksw`, `pwo`, Pa'O (`blk`) | Fixed output per key, sometimes several characters; no contextual reordering or AltGr layer. Pa'O Right Alt+digits are available in XKB. Requires IBus and `ibus-table-createdb` from `ibus-table`. |
+| `ibus`, direct table | `kjp`, `ksw`, `pwo`, Pa'O (`blk`), Shan Standard (`shn`) | Fixed output per key, sometimes several characters; no contextual reordering or AltGr layer. Pa'O Right Alt+digits are available in XKB. Requires IBus and `ibus-table-createdb` from `ibus-table`. |
 | `ibus`, contextual | `pwo-context` only | Same Western Pwo key outputs, but certain trailing marks reorder before commit. Requires IBus, `/usr/bin/python3`, PyGObject and IBus introspection (`python3-gi` and `gir1.2-ibus-1.0` on Debian/Ubuntu). |
 
 The launcher prepares the selected files before requesting authorization to install them. It does not add input sources, switch layouts, or restart IBus. To stage instead, use a fresh writable directory: `DESTDIR="$(mktemp -d)" ./run`. Staging does not activate a keyboard.
 
 **Activate XKB:** On X11, for example, run `setxkbmap -layout kjp` as your desktop user. On native Wayland use your compositor settings. See the GNOME instructions below if the picker does not list an unregistered layout.
 
-**Activate IBus:** Start a new IBus-enabled desktop session, then add the installed engine in your input-method picker and switch to it. The direct tables are named `EasternPwoKaren`, `SgawKaren`, `WestPwoKaren`, and `Pa'O`. For the contextual engine select **Western Pwo Karen (contextual)** or run `ibus engine western-pwo-context` in that session. Test in an IBus-aware text field.
+**Activate IBus:** Start a new IBus-enabled desktop session, then add the installed engine in your input-method picker and switch to it. The direct tables are named `EasternPwoKaren`, `SgawKaren`, `WestPwoKaren`, `Pa'O`, and `Shan Standard`. For the contextual engine select **Western Pwo Karen (contextual)** or run `ibus engine western-pwo-context` in that session. Test in an IBus-aware text field.
 
 **Eastern Pwo check:** In standalone XKB `kjp` and the direct IBus table, Shift+Y types `ရ` (U+101B), Shift+7 types `&` (U+0026), and Shift+P types `ဏ` (U+100F).
 
 For a Western Pwo context check, type `k`, `d`, then Space: the contextual engine commits U+102D U+102F before the space, while the direct table keeps U+102F U+102D. Only pending marks are reordered, never pasted or already committed text. See the [contextual engine notes](../scripts/karen/western-pwo/ibus-context/README.md) for editing and focus behavior.
+
+## Shan Standard IBus
+
+Run `./run` and choose `2` (IBus), then `6`, `shn`, or `Shan Standard`. The same keyboard is available in `./run -g`. To install Shan directly from the repository root, run `bash installers/install-specific.sh shan` (`shn` is also accepted). The compiled database is installed at `/usr/share/ibus-table/tables/shan-standard.db`. Prefix the command with `DESTDIR="$stage"` to stage it without changing system files.
+
+In a fresh IBus-enabled session, select **Shan Standard** or run:
+
+```sh
+ibus engine table:shan-standard
+```
+
+The [table](../scripts/shn/ibus-table/shan-standard.txt) follows Ours-Uni-Team's [OU-Shan fixed bindings](https://github.com/kokoye2007/keymagic-keyboards/blob/1b00a0fb251c916c1f60c11c00a8db19eb8a488d/Ours/OU-Shan.kms) on US key positions. Type `u`, then `a` for U+1075 U+1031. Digits remain ASCII; Space and backtick pass through. Vowels commit immediately without temporary U+200B markers. Contextual reordering, backtick shortcuts and smart Backspace are not implemented.
+
+| US key | Shan Standard IBus | System XKB `mm(shn)` |
+| --- | --- | --- |
+| Shift+F | U+1082 U+103A | U+1082 |
+| Shift+H | U+1036 | U+1037 |
+| Shift+K | U+A9E6 | U+1012 |
+
+See the [Shan typing guide](../dev/keyboards/ibus/shn/README.md) and [layout preview](../dev/keyboards/ibus/shn/layout.png) for both layers. The [knowledge notes](../.knowledge/shn/ibus/RESEARCH.md) record source hashes, comparisons, and verification commands.
 
 ## Standalone XKB prerequisites
 

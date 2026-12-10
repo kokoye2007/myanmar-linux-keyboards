@@ -1,0 +1,131 @@
+### File header must not be changed
+SCIM_Generic_Table_Phrase_Library_TEXT
+VERSION_1_0
+
+### Begin Table definition.
+BEGIN_DEFINITION
+UUID = e9848826-564f-47a8-8ccd-d7b41dd25de0
+SERIAL_NUMBER = 20261211
+NAME = Shan Standard
+NAME.en_US = Shan Standard
+DESCRIPTION = Shan Standard (OU-Shan fixed outputs)
+DESCRIPTION.en_US = Shan Standard (OU-Shan fixed outputs)
+LANGUAGES = shn
+AUTHOR = Ours-Uni-Team; IBus table adaptation
+STATUS_PROMPT = SHN
+AUTO_SELECT = TRUE
+AUTO_WILDCARD = FALSE
+SINGLE_WILDCARD_CHAR = ？
+MULTI_WILDCARD_CHAR = ＊
+AUTO_COMMIT = TRUE
+ALWAYS_SHOW_LOOKUP = FALSE
+DEF_FULL_WIDTH_PUNCT = FALSE
+DEF_FULL_WIDTH_LETTER = FALSE
+USER_CAN_DEFINE_PHRASE = FALSE
+PINYIN_MODE = FALSE
+DYNAMIC_ADJUST = FALSE
+MAX_KEY_LENGTH = 1
+LAYOUT = us
+VALID_INPUT_CHARS = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*()-_=+[]{}\|;:'",.<>/?~
+COMMIT_KEYS = Return
+SELECT_KEYS = F1
+PAGE_UP_KEYS = Page_Up
+PAGE_DOWN_KEYS = Page_Down
+END_DEFINITION
+
+### Begin Table data.
+BEGIN_TABLE
+1	1	1000
+2	2	1000
+3	3	1000
+4	4	1000
+5	5	1000
+6	6	1000
+7	7	1000
+8	8	1000
+9	9	1000
+0	0	1000
+!	!	800
+@	@	800
+#	#	800
+$	$	800
+%	%	800
+^	^	800
+&	&	800
+*	*	800
+(	(	800
+)	)	800
+-	-	1000
+_	_	800
+=	=	1000
++	+	800
+q	ၸ	1000
+Q	ꩡ	800
+w	တ	1000
+W	ၻ	800
+e	ၼ	1000
+E	ꧣ	800
+r	မ	1000
+R	႞	800
+t	ဢ	1000
+T	ြ	800
+y	ပ	1000
+Y	ၿ	800
+u	ၵ	1000
+U	ၷ	800
+i	င	1000
+I	ရ	800
+o	ဝ	1000
+O	သ	800
+p	ႁ	1000
+P	ႀ	800
+[	[	1000
+{	{	800
+]	]	1000
+}	}	800
+\	\	1000
+|	|	800
+a	ေ	1000
+A	ဵ	800
+s	ႄ	1000
+S	ႅ	800
+d	ိ	1000
+D	ီ	800
+f	်	1000
+F	ႂ်	800
+g	ွ	1000
+G	ႂ	800
+h	ႉ	1000
+H	ံ	800
+j	ႇ	1000
+J	ႆ	800
+k	ု	1000
+K	ꧦ	800
+l	ူ	1000
+L	ႊ	800
+;	ႈ	1000
+:	း	800
+'	'	1000
+"	"	800
+z	ၽ	1000
+Z	ၾ	800
+x	ထ	1000
+X	ꩪ	800
+c	ၶ	1000
+C	ꧠ	800
+v	လ	1000
+V	ꩮ	800
+b	ယ	1000
+B	ျ	800
+n	ၺ	1000
+N	႟	800
+m	ၢ	1000
+M	ႃ	800
+,	,	1000
+<	၊	800
+.	.	1000
+>	။	800
+/	/	1000
+?	?	800
+~	~	800
+END_TABLE
