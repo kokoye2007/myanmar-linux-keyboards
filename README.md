@@ -1,6 +1,6 @@
 # Myanmar Linux Keyboards
 
-Type Eastern Pwo Karen, Sgaw Karen, Western Pwo Karen, and Pa'O on Linux with standalone XKB layouts, or choose IBus for the three Karen languages. The XKB layouts work without IBus, KeyMagic, or a custom Compose file and leave the system's Burmese (`mm`) keyboard intact.
+Type Eastern Pwo Karen, Sgaw Karen, Western Pwo Karen, and Pa'O on Linux with standalone XKB layouts, or choose IBus direct tables for all four. The XKB layouts work without IBus, KeyMagic, or a custom Compose file and leave the system's Burmese (`mm`) keyboard intact.
 
 ## Choose your keyboard
 
@@ -30,10 +30,9 @@ Run `./run` in a terminal or `./run -g` for Zenity. Both menus explain the same 
 | Method | When to use it |
 |---|---|
 | **Standalone XKB** (`kjp`, `ksw`, `pwo`, `blk`) | Use the layouts pictured above. A key selects a symbol; XKB does not reorder earlier text or expand KeyMagic shortcuts. |
-| **Legacy XKB** (`mm` variants) | Keep an existing Karen layout under Burmese, such as `mm(kjp)`. Its bindings differ: for example, legacy Eastern Pwo Shift+P types `ၮ`, not `ဏ`. |
-| **Direct IBus tables** (`kjp`, `ksw`, `pwo`) | Eastern Pwo matches the three `kjp` examples above. One key can produce several characters in other tables: Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`. |
+| **Direct IBus tables** (`kjp`, `ksw`, `pwo`, `blk`) | Fixed output per key, sometimes several characters. Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`; Pa'O Shift+R types `၎င်း`. Pa'O direct input has no AltGr layer; use the XKB layout for Right Alt+digits. |
 | **Contextual IBus** (`pwo-context`) | Uses the Western Pwo table keys but reorders certain pending vowel and medial marks. It does not rewrite committed text. |
-| **KeyMagic** | Separate sources remain in the [language folders](scripts/karen/); neither launcher backend installs KeyMagic. |
+| **KeyMagic** | Separate sources remain in the [language folders](scripts/karen/); neither launcher backend installs [KeyMagic](https://keymagic.net). |
 
 ## Guides and development
 

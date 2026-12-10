@@ -4,6 +4,10 @@ Notable changes to the keyboards and installers are recorded here.
 
 ## Unreleased
 
+### Removed
+
+- Removed legacy Karen `mm` XKB variants, their `*-layout` files, and the legacy installer. Use the standalone XKB installer for `kjp`, `ksw`, `pwo`, and `blk`.
+
 ### Changed
 
 - Restored the README layout comparison, previews, and typing examples. Rewrote the installation, user, troubleshooting, and developer guides for the shipped layouts.
@@ -18,7 +22,7 @@ Notable changes to the keyboards and installers are recorded here.
 
 - Rebuilt the Eastern Pwo `.km2` from the corrected `.kms` and verified Shift+Y, Shift+7, Shift+P, and Shift+R in the KeyMagic runtime.
 
-- Aligned the Eastern Pwo KeyMagic source and direct IBus table with standalone XKB on Shift+Y (`ရ`, U+101B), Shift+7 (`&`, U+0026), and Shift+P (`ဏ`, U+100F). Unshifted P remains `စ` (U+1005); legacy `mm(kjp)` is unchanged.
+- Aligned the Eastern Pwo KeyMagic source and direct IBus table with standalone XKB on Shift+Y (`ရ`, U+101B), Shift+7 (`&`, U+0026), and Shift+P (`ဏ`, U+100F). Unshifted P remains `စ` (U+1005).
 
 - Restored Pa'O Shift+R to `၎` (U+104E), slash to `/`, and Shift+slash to `?`,
   matching the original Pa'O XKB layout.
@@ -26,7 +30,10 @@ Notable changes to the keyboards and installers are recorded here.
 ### Added
 
 - `./run` and `./run -g` share input-method and keyboard menus with language-specific examples. They install selected standalone XKB layouts, direct Karen IBus tables, or the Western Pwo contextual engine without switching the active input source.
+- Added the Pa'O direct IBus table to the shared installer menu. Its fixed key outputs have no AltGr layer; use XKB for Pa'O Right Alt+digits.
 - Added activation instructions and a shared Eastern Pwo typing check for standalone XKB and direct IBus.
+- Updated the retained TUI XKB entry point to invoke the standalone installer.
+- Clarified KeyMagic source links and tested CLI and Zenity launcher coverage for Pa'O IBus selection.
 - Standalone installer for `kjp`, `ksw`, `pwo`, and `blk`, including
   `--uninstall` and `DESTDIR` staging support.
 - Interactive layout selection (`1-4` or `a`) and direct installation by code

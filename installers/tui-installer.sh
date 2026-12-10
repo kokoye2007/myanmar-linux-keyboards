@@ -228,47 +228,11 @@ install_xkb_layouts() {
     print_color $BLUE "${EMOJI_GEAR} Installing XKB layouts..."
     echo ""
     
-    # Change to the installers directory
-    cd "$(dirname "$0")"
-    
-    # Install based on selections
     if [ "$karen_selected" = true ]; then
-        if [ -f "xkb/install-karen-xkb.sh" ]; then
-            print_color $CYAN "Installing Karen XKB layouts..."
-            bash xkb/install-karen-xkb.sh
-        else
-            print_color $RED "${EMOJI_CROSS} Karen XKB installer not found"
-        fi
+        bash "$installer_dir/install-all-xkb.sh" || exit 1
+    else
+        print_color $YELLOW "No standalone XKB layouts for the selected languages."
     fi
-    
-    if [ "$mon_selected" = true ]; then
-        if [ -f "xkb/install-mon-xkb.sh" ]; then
-            print_color $CYAN "Installing Mon XKB layouts..."
-            bash xkb/install-mon-xkb.sh
-        else
-            print_color $YELLOW "${EMOJI_WARNING} Mon XKB installer not found (will be available in future releases)"
-        fi
-    fi
-    
-    if [ "$shan_selected" = true ]; then
-        if [ -f "xkb/install-shan-xkb.sh" ]; then
-            print_color $CYAN "Installing Shan XKB layouts..."
-            bash xkb/install-shan-xkb.sh
-        else
-            print_color $YELLOW "${EMOJI_WARNING} Shan XKB installer not found (will be available in future releases)"
-        fi
-    fi
-    
-    if [ "$burmese_selected" = true ]; then
-        if [ -f "xkb/install-burmese-xkb.sh" ]; then
-            print_color $CYAN "Installing Burmese XKB layouts..."
-            bash xkb/install-burmese-xkb.sh
-        else
-            print_color $YELLOW "${EMOJI_WARNING} Burmese XKB installer not found (will be available in future releases)"
-        fi
-    fi
-    
-    print_color $GREEN "${EMOJI_CHECKMARK} XKB layout installation completed!"
     echo ""
     read -p "Press Enter to continue..."
 }
@@ -280,7 +244,7 @@ install_ibus_tables() {
     echo ""
     
     # Change to the installers directory
-    cd "$(dirname "$0")"
+    cd "$installer_dir" || exit 1
     
     # Install based on selections
     if [ "$karen_selected" = true ]; then
@@ -332,17 +296,10 @@ show_summary() {
     
     if [ "$install_xkb" = true ]; then
         print_color $BLUE "${EMOJI_KEYBOARD} XKB Layouts installed:"
-        if [ "$burmese_selected" = true ]; then
-            echo "  - Burmese (Myanmar)"
-        fi
-        if [ "$mon_selected" = true ]; then
-            echo "  - Mon"
-        fi
         if [ "$karen_selected" = true ]; then
-            echo "  - Karen (Sgaw, Eastern Pwo, Western Pwo)"
-        fi
-        if [ "$shan_selected" = true ]; then
-            echo "  - Shan"
+            echo "  - Karen (Sgaw, Eastern Pwo, Western Pwo, Pa'O)"
+        else
+            echo "  - None"
         fi
         echo ""
     fi
@@ -559,4 +516,5 @@ main() {
 }
 
 # Run main function
+installer_dir=$(dirname -- "$(realpath -- "$0")")
 main "$@"

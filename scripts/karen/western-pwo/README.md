@@ -21,9 +21,11 @@ Western Pwo Karen keyboard layouts and input methods.
 
 ## Installation
 ```bash
-# XKB layout
-setxkbmap mm pwo
+# Standalone XKB layout
+setxkbmap -layout pwo
 
 # ibus-table
 # Add via Settings → Input Sources → Other → WestPwoKaren
 ```
+
+KeyMagic sources are for the [KeyMagic input method](https://keymagic.net); the release installers do not install KeyMagic.

@@ -11,11 +11,11 @@ Work from the `myanmar-linux-keyboards` repository root, not the enclosing keybo
 | Western Pwo Karen | [`pwo`](../scripts/karen/western-pwo/xkb/pwo) |
 | Pa'O | [`blk`](../scripts/karen/pa-o/xkb/blk) |
 
-Scope a mapping fix to the affected language's `xkb/<code>` file. The [legacy `mm` bundle](../scripts/karen/xkb/mm-karen-layouts), `*-layout` files, `ibus-table/` definitions and `keymagic/` rules are not inputs to the standalone installer. Change them only when that input method is in scope. For an installation change, start with the [shared XKB installer functions](../installers/xkb/lib-xkb-common.sh) used by the [CLI](../installers/xkb/install-standalone-xkb.sh) and [Zenity frontend](../installers/xkb/install-standalone-xkb-gui.sh).
+Scope a mapping fix to the affected language's `xkb/<code>` file. `ibus-table/` definitions and `keymagic/` rules serve separate input methods. For an installation change, start with the [shared XKB installer functions](../installers/xkb/lib-xkb-common.sh) used by the [CLI](../installers/xkb/install-standalone-xkb.sh) and [Zenity frontend](../installers/xkb/install-standalone-xkb-gui.sh).
 
 ## Verify a mapping on `dev`
 
-1. Identify the physical key, modifier and expected Unicode code point. For example, standalone Eastern Pwo `<AD10>` must retain U+1005 on level 1 and produce U+100F on Shift; legacy `mm(kjp)` deliberately differs.
+1. Identify the physical key, modifier and expected Unicode code point. For example, standalone Eastern Pwo `<AD10>` must retain U+1005 on level 1 and produce U+100F on Shift.
 2. From the **`dev` worktree root**, run `python3 dev/tools/audit-108.py --check`. It compiles all four layouts through `dev/xkb/symbols/` and compares the two [audit exports](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev/dev/audit). It needs Python 3.10+, libxkbcommon and system XKB data, not a running desktop.
 3. For an intentional output change, run `python3 dev/tools/audit-108.py` on `dev` to regenerate the exports. Inspect the affected rows in `positions.tsv` and the direct-stroke coverage in `reachability.tsv`, then rerun `--check`. Update the affected [keyboard preview](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev/dev/keyboards) and have a language reviewer confirm the mapping.
 4. Promote only the reviewed runtime files and relevant installer or documentation changes to `main`. Keep `dev/tools/`, `dev/xkb/`, audit exports and preview assets on `dev`; the audit command is not available in a `main` checkout.

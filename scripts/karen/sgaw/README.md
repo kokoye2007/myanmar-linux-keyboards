@@ -10,7 +10,7 @@ Sgaw Karen keyboard layouts and input methods for Kawthoolei region.
 
 ## Key Mappings
 - Q → ဆ, Shift+Q → ၡ (sha)
-- E → န, Shift+E → ၢ (eu)
+- In standalone XKB, E → န and Shift+E produces no text.
 - R → မ, Shift+R → ၤ (kepho)
 - P → စ, Shift+P → ၦ (pwa)
 
@@ -21,9 +21,11 @@ Sgaw Karen keyboard layouts and input methods for Kawthoolei region.
 
 ## Installation
 ```bash
-# XKB layout
-setxkbmap mm ksw
+# Standalone XKB layout
+setxkbmap -layout ksw
 
 # ibus-table
-# Add via Settings → Input Sources → Other → SgawKarenKawthoolei
+# Add via Settings → Input Sources → Other → SgawKaren
 ```
+
+KeyMagic sources are for the [KeyMagic input method](https://keymagic.net); the release installers do not install KeyMagic.

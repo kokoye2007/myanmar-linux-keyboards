@@ -23,6 +23,4 @@ See the [keyboard previews on `dev`](https://github.com/kokoye2007/myanmar-linux
 
 For Eastern Pwo, standalone XKB and direct IBus both give `ရ` (Shift+Y), `&` (Shift+7), and `ဏ` (Shift+P). These keys cannot tell you which of those two input sources is active; check your desktop input indicator.
 
-The [legacy `mm` variants](../scripts/karen/xkb/mm-karen-layouts) are separate layouts for `kjp`, `ksw`, and `pwo`, not aliases for the standalone files. For example, `setxkbmap -layout mm -variant kjp` selects legacy Eastern Pwo on X11: Shift+P gives `ၮ` (U+106E), not `ဏ`. There is no Pa'O variant in that bundle.
-
 Standalone XKB maps keys directly; it does not run a custom Compose file, expand KeyMagic sequences, or look up IBus table entries. If you expect those input-method features, select the corresponding engine instead. The [108-key audit on `dev`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev/dev/audit) records direct XKB output only.

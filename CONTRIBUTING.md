@@ -10,6 +10,8 @@
 
 ## Adding New Languages
 
+See the [new language and keyboard guide](docs/new-keyboard.md) for source review, mapping documentation, input-method selection, validation, staging, and release requirements.
+
 ### Requirements
 - Unicode specification compliance
 - Native speaker validation
