@@ -9,11 +9,13 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Changed
 
+
 - Removed the superseded Karen PNG, SVG, and PDF diagrams from `dev/keyboards/`. The current one-page PNG/JPG guides and their Tecla screenshot inputs remain available.
 
 - Restored the README layout comparison, previews, and typing examples. Rewrote the installation, user, troubleshooting, and developer guides for the shipped layouts.
 
 - Clarified the Pa'O preview guide: the PNG and JPG show Normal, Shift, and AltGr on one page. Tecla's fourth level (Shift+AltGr) has no assigned number-row output. No key mappings or images changed in this check.
+
 
 - Consolidated the installer on `main` and development assets on `dev`; updated the README with CLI and Zenity installation instructions.
 
@@ -24,7 +26,9 @@ All notable changes to the standalone XKB layouts are recorded here.
 ### Fixed
 
 - Eastern Pwo (`kjp`) Shift+P types `ဏ` (U+100F); unshifted P remains `စ` (U+1005).
+
 - Refreshed Tecla captures and printable layout sheets to use the current XKB group names.
+
 
 - Restored Pa'O Shift+R to `၎` (U+104E), slash to `/`, and Shift+slash to `?`,
   matching the original Pa'O XKB layout.
