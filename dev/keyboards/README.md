@@ -10,7 +10,7 @@ Five standalone XKB layouts are available for Karen, Pa'O and Shan. The one-page
 | Western Pwo Karen | `pwo` | [Guide](pwo.md) | [PNG](one-page/pwo.png) | [JPG](one-page/pwo.jpg) |
 | Sgaw Karen / Kawthoolei | `ksw` | [Guide](ksw.md) | [PNG](one-page/ksw.png) | [JPG](one-page/ksw.jpg) |
 | Pa'O | `blk` | [Guide](PAO.md) | [PNG](one-page/blk.png) | [JPG](one-page/blk.jpg) |
-| Shan Standard | `shn` | [Guide](ibus/shn/README.md) | [PNG](ibus/shn/layout.png) | — |
+| Shan Standard | `shn` | [Guide](SHAN.md) · [IBus](ibus/shn/README.md) | [PNG](ibus/shn/layout.png) | — |
 
 Read the Tecla panels from top to bottom: Normal, Shift, and, for Pa'O, AltGr. The individual screenshots beside this README are the inputs to the one-page guides. Rebuild the PNG and JPG versions from the repository root with `python3 dev/tools/render-karen-layouts.py --one-page`. Rebuild the Shan IBus preview with `python3 dev/tools/render-western-pwo-ibus.py --layout shn`.
 

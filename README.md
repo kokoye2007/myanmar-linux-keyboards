@@ -1,10 +1,10 @@
 # Myanmar Linux Keyboards
 
-Type Eastern Pwo Karen, Sgaw Karen, Western Pwo Karen, and Pa'O on Linux with standalone XKB layouts, or choose IBus direct tables for those languages and Shan Standard (`shn`). The XKB layouts work without IBus, KeyMagic, or a custom Compose file and leave the system's Burmese (`mm`) keyboard intact.
+Type Eastern Pwo Karen, Sgaw Karen, Western Pwo Karen, Pa'O, and Shan Standard on Linux with standalone XKB layouts, or choose IBus direct tables for the same five languages. The XKB layouts work without IBus, KeyMagic, or a custom Compose file and leave the system's Burmese (`mm`) keyboard intact.
 
 ## Choose your keyboard
 
-The examples and previews below are for standalone XKB on physical US key positions. Pa'O also has an AltGr layer for its digits.
+The examples and previews below are for standalone XKB on physical US key positions. Pa'O also has an AltGr layer for its digits. Shan Standard types Shan digits U+1090–U+1099 on the digit row.
 
 | Keyboard | Install code | Try this key | One-page preview |
 |---|---|---|---|
@@ -12,6 +12,7 @@ The examples and previews below are for standalone XKB on physical US key positi
 | Sgaw Karen (Kawthoolei) | `ksw` | Period → `ၣ` (Sgaw Karen tone mark Hathi) | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/ksw.png) |
 | Western Pwo Karen | `pwo` | Type `]` then `k` for `ှု` (medial Ha + vowel U) | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/pwo.png) |
 | Pa'O | `blk` | Right Alt+2 → Pa'O digit two (`U+116D2`); Shift+R → `၎` | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/blk.png) |
+| Shan Standard | `shn` | Digit row → Shan digits `U+1090`–`U+1099`; Shift+F → `U+1082 U+103A` (IBus) | [View layout](dev/keyboards/ibus/shn/layout.png) |
 
 ## Quick start
 
@@ -23,7 +24,7 @@ cd myanmar-linux-keyboards
 
 Run `./run` in a terminal or `./run -g` for Zenity. In the terminal, choose `1` or `xkb` for XKB, or `2` or `ibus` for IBus. At the keyboard prompt, enter menu numbers, codes, or names separated by spaces (for example, `1 Pa'O`). Start as your desktop user; authorization is requested only to install system files.
 
-For Shan Standard, choose `2` (IBus), then `6`, `shn`, or `Shan Standard`. See the [Shan installation notes](docs/installation.md#shan-standard-ibus), [typing guide](dev/keyboards/ibus/shn/README.md), and [layout preview](dev/keyboards/ibus/shn/layout.png).
+For Shan Standard, choose `1` (XKB) then `5` for the standalone layout, or `2` (IBus) then `6` for the direct table. See the [Shan installation notes](docs/installation.md#shan-standard-ibus), [typing guide](dev/keyboards/ibus/shn/README.md), and [layout preview](dev/keyboards/ibus/shn/layout.png).
 
 **Installing does not switch keyboards.** For XKB, select the layout in your desktop session; for IBus, start a fresh IBus session and select the installed engine. The [installation guide](docs/installation.md) covers activation, picker limitations, and the separate XKB installer with its optional desktop setup prompt.
 
@@ -41,6 +42,7 @@ For Shan Standard, choose `2` (IBus), then `6`, `shn`, or `Shan Standard`. See t
 - [User guide](docs/user-guide.md): select a layout and check its output with sample keystrokes.
 - [Troubleshooting](docs/troubleshooting.md): distinguish a missing layout, the wrong input source, and a missing font glyph.
 - [Developer guide](docs/developer-guide.md): find the symbol files, test installation without changing your desktop, and run the layout audit.
+- [Upstream guide](upstream/README.md): learn XKB naming and rules, test a layout, and propose it to xkeyboard-config.
 - [`main`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/main) contains installers, runtime sources, user guides, all language [previews and guides](dev/keyboards/README.md), [knowledge notes](.knowledge/_index.yaml), rendering tools, and the 108-key audit. The [`dev`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev) branch remains available for development.
 
 Western Pwo layout credit: [Khun Htetz Naing](https://github.com/KhunHtetzNaing). Native-speaker feedback is welcome: [report a mapping issue](https://github.com/kokoye2007/myanmar-linux-keyboards/issues) with the layout code, physical key, modifier, and expected character. See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md), [planned work](TODO.md), and the [MIT license](LICENSE).
