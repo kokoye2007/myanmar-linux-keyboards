@@ -9,8 +9,8 @@ Eastern Pwo Karen keyboard layouts and input methods.
 - **Myanmar digits**: ၀-၉
 
 ## Key Mappings
-- Standalone XKB `kjp`, the direct IBus table, and the KeyMagic source: Shift+Y → ရ (U+101B), Shift+7 → `&` (U+0026), Shift+P → ဏ (U+100F). Unshifted P types စ.
-- Legacy `mm(kjp)` differs: Shift+P → ၮ (U+106E).
+- Standalone XKB `kjp`, direct IBus, and updated KeyMagic source: Shift+Y → ရ (U+101B), Shift+7 → `&` (U+0026), and Shift+P → ဏ (U+100F). Unshifted P → စ.
+- Legacy XKB variant `mm(kjp)` retains Shift+P → ၮ (U+106E).
 - [ → ဟ, Shift+[ → ၯ (ywa)
 - ] → ☆, Shift+] → ၰ (ghwa)
 
@@ -21,10 +21,10 @@ Eastern Pwo Karen keyboard layouts and input methods.
 
 ## Installation
 ```bash
-# Standalone XKB layout (X11)
+# Standalone XKB layout
 setxkbmap -layout kjp
 
-# Legacy XKB variant (X11)
+# Legacy XKB variant
 setxkbmap -layout mm -variant kjp
 
 # ibus-table

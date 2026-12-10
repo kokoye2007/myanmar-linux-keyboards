@@ -49,6 +49,16 @@ assert len(rows) == len(dict(rows)) == 92
 for key, value in {'Y': '\u101b', '&': '&', 'P': '\u100f', 'R': '\u105f'}.items():
     assert dict(rows)[key] == value, (key, dict(rows)[key], value)
 PY
+            elif [[ $code == ksw ]]; then
+                python3 - "$share/${expected[0]}" <<'PY'
+import sqlite3
+import sys
+
+with sqlite3.connect(sys.argv[1]) as db:
+    rows = dict(db.execute('SELECT tabkeys, phrase FROM phrases').fetchall())
+assert len(rows) == 75
+assert rows['n'] == '\u1009'
+PY
             fi
         fi
         for file in "${expected[@]}"; do [[ -s $share/$file ]]; done
