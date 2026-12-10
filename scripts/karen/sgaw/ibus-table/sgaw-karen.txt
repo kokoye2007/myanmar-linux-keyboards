@@ -51,7 +51,7 @@ DYNAMIC_ADJUST = FALSE
 MAX_KEY_LENGTH = 1
 
 ### Valid input chars - Cleaned up
-VALID_INPUT_CHARS = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890&*[]\;':",.
+VALID_INPUT_CHARS = abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890&*[]\;':",.<>
 
 ### Key configurations - Direct input mode
 SPLIT_KEYS = 
@@ -103,7 +103,7 @@ x	ထ	1000
 c	ခ	1000
 v	လ	1000
 b	ဘ	1000
-n	ည	1000
+n	ဉ	1000
 m	ၥ်	1000
 
 ### Letters - Shift layer (uppercase) - Sgaw Karen specific

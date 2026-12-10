@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component>
+  <name>org.myanmar.linuxkeyboards.WesternPwoContext</name>
+  <description>Standalone Western Pwo Karen contextual keyboard</description>
+  <exec>/usr/share/myanmar-linux-keyboards/western-pwo/ibus-context/western_pwo.py --ibus</exec>
+  <version>1.0</version>
+  <license>MIT</license>
+  <author>Myanmar Linux Keyboards</author>
+  <engines>
+    <engine>
+      <name>western-pwo-context</name>
+      <longname>Western Pwo Karen (contextual)</longname>
+      <description>Western Pwo Karen with mark ordering</description>
+      <language>pwo</language>
+      <license>MIT</license>
+      <author>Myanmar Linux Keyboards</author>
+      <icon>/usr/share/ibus-table/icons/pwo.png</icon>
+      <layout>us</layout>
+    </engine>
+  </engines>
+</component>

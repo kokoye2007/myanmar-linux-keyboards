@@ -1,0 +1,145 @@
+#!/usr/bin/env bash
+set -euo pipefail
+repo=$(dirname -- "$(realpath -- "$0")")
+source "$repo/installers/xkb/lib-xkb-common.sh"
+
+usage() {
+    printf '%s\n' 'Usage: ./run [-g | --gui]' \
+        'Choose xkb or ibus, then one or more keyboard codes.' \
+        'XKB: kjp ksw pwo blk. IBus: kjp ksw pwo (direct), pwo-context (contextual).' \
+        'Set DESTDIR to install under a staging directory without elevation.'
+}
+gui=false
+case "${1:-}" in
+    -g|--gui) gui=true; shift ;;
+    -h|--help) usage; exit 0 ;;
+esac
+if (( $# )); then usage >&2; exit 2; fi
+
+fail() {
+    printf '%s\n' "$1" >&2
+    if $gui && command -v zenity >/dev/null; then zenity --error --no-markup --text="$1" || :; fi
+    exit 1
+}
+
+# Each row has a stable code and a human-readable name in both interfaces.
+choose() {
+    local title=$1 type=$2 hint=$3 answer status
+    shift 3
+    if $gui; then
+        local rows=()
+        while (( $# )); do rows+=(FALSE "$1" "$2" "$3"); shift 3; done
+        if answer=$(zenity --list "--$type" --title="$title" --text="$hint" --no-markup --width=840 --height=360 \
+            --column=Select --column=Code --column=Name --column=Description --print-column=2 --separator=' ' "${rows[@]}"); then
+            :
+        else
+            status=$?; (( status == 1 )) && exit 0
+            fail "Zenity failed to display $title (exit $status)."
+        fi
+    else
+        printf '%s\n%s\n' "$title" "$hint"
+        while (( $# )); do printf '  %-12s %s: %s\n' "$1" "$2" "$3"; shift 3; done
+        printf 'Enter code(s), or cancel: '
+        IFS= read -r answer || exit 0
+        [[ $answer != cancel ]] || exit 0
+    fi
+    read -r -a selection <<< "$answer"
+    (( ${#selection[@]} )) || exit 0
+}
+
+if $gui; then command -v zenity >/dev/null || fail 'Install Zenity to use --gui.'; fi
+choose 'Choose an input method' radiolist 'Select one. Installation will not switch your active keyboard.' \
+    xkb 'XKB keyboard layout' 'Type symbols directly with the system keyboard layout; no IBus needed.' \
+    ibus 'IBus input method' 'One key can type several characters. Requires an IBus-enabled session.'
+backend=${selection[0]}
+case "$backend/${#selection[@]}" in
+    xkb/1) codes=("${xkb_codes[@]}") ;;
+    ibus/1) codes=(kjp ksw pwo pwo-context) ;;
+    *) fail 'Choose xkb or ibus.' ;;
+esac
+rows=()
+for code in "${codes[@]}"; do
+    if [[ $code == pwo-context ]]; then label='Western Pwo Karen (contextual engine)'
+    else
+        label=${xkb_names[$code]}
+        if [[ $backend == ibus ]]; then label+=' (direct table)'; fi
+    fi
+    case "$backend:$code" in
+        xkb:kjp|ibus:kjp) detail='Shift+Y types ရ; Shift+7 types &; Shift+P types ဏ.' ;;
+        xkb:ksw) detail='Period types the Sgaw tone mark ၣ (U+1063).' ;;
+        ibus:ksw) detail='Shift+M types န့ၣ် in one press.' ;;
+        xkb:pwo) detail='Press ] then unshifted k to type ှု.' ;;
+        ibus:pwo) detail='Shift+] types ှု in one press. Text stays in typed order.' ;;
+        ibus:pwo-context) detail='Same Western Pwo keys; reorders pending vowel and medial marks.' ;;
+        xkb:blk) detail="Right Alt + number types Pa'O digits. Available as XKB only." ;;
+    esac
+    rows+=("$code" "$label" "$detail")
+done
+choose 'Choose keyboards' checklist 'Select one or more keyboards. In the terminal, separate codes with spaces.' "${rows[@]}"
+for code in "${selection[@]}"; do
+    [[ " ${codes[*]} " == *" $code "* ]] || fail "Unsupported $backend keyboard: $code"
+done
+mapfile -t keyboards < <(xkb_dedupe "${selection[@]}")
+
+destination=$(realpath -m -- "${DESTDIR:-/}")
+if [[ -n ${DESTDIR:-} && $destination == / ]]; then fail 'Choose a staging directory other than /.'; fi
+build=$(mktemp -d)
+trap 'rm -rf -- "$build"' EXIT
+export DESTDIR="$build/payload"
+if [[ $backend == xkb ]]; then
+    bash "$repo/installers/xkb/install-standalone-xkb.sh" --no-interactive "${keyboards[@]}" || fail 'Could not prepare XKB layouts.'
+else
+    for code in "${keyboards[@]}"; do
+        case $code in
+            pwo|pwo-context)
+                mode=--table
+                if [[ $code == pwo-context ]]; then
+                    mode=--context
+                    if [[ $destination == / ]]; then
+                        /usr/bin/python3 -c 'import gi; gi.require_version("IBus", "1.0"); from gi.repository import IBus' || fail 'Context engine requires PyGObject and IBus introspection.'
+                    fi
+                fi
+                bash "$repo/installers/ibus/install-western-pwo-ibus.sh" "$mode" || fail "Could not prepare $code."
+                ;;
+            kjp|ksw)
+                if [[ $code == kjp ]]; then language=eastern-pwo; else language=sgaw; fi
+                name=$language-karen
+                share=$DESTDIR/usr/share/ibus-table
+                cp -- "$repo/scripts/karen/$language/ibus-table/$name.txt" "$build/$name.txt"
+                (cd -- "$build" && ibus-table-createdb -n "$name.db" -s "$name.txt") || fail "Could not compile $code. Install ibus-table and retry."
+                [[ -s $build/$name.db ]] || fail "No database produced for $code."
+                install -Dm644 -- "$build/$name.db" "$share/tables/$name.db"
+                install -Dm644 -- "$repo/icons/$code.png" "$share/icons/$code.png"
+                ;;
+        esac
+    done
+fi
+
+# Pass only install arguments across the privilege boundary. Prepare all files
+# before prompting for authorization, and keep every dialog in the user session.
+publish() {
+    local root=$1 payload=$2 file target mode
+    shift 2
+    for file in "$@"; do
+        target=${root%/}/${file#"$payload/"}
+        if [[ -L $target || ($root != / && $(realpath -m -- "$target") != "$root/"*) ]]; then
+            printf 'Unsafe destination: %s\n' "$target" >&2; return 1
+        fi
+        mode=0644
+        [[ ! -x $file ]] || mode=0755
+        install -D -T -m "$mode" -- "$file" "$target" || return 1
+    done
+}
+mapfile -d '' -t files < <(find "$DESTDIR" -type f -print0)
+(( ${#files[@]} )) || fail 'No installation files were prepared.'
+args=("$destination" "$DESTDIR" "${files[@]}")
+if [[ $destination == / && $EUID != 0 ]]; then
+    elevate=sudo
+    if $gui && command -v pkexec >/dev/null; then elevate=pkexec; fi
+    "$elevate" /bin/bash -c "$(declare -f publish)"$'\npublish "$@"' bash "${args[@]}" || fail 'File installation failed or authorization was cancelled.'
+else
+    publish "${args[@]}" || fail 'File installation failed.'
+fi
+message="Installed $backend keyboards: ${keyboards[*]}"
+printf '%s\n' "$message"
+if $gui; then zenity --info --text="$message"; fi
