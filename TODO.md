@@ -11,8 +11,8 @@
 ## Documentation
 
 - [x] Remove superseded keyboard exports and verify that the current one-page guides still rebuild.
-
-
+- [x] Document the shared `./run` and `./run -g` menus, activation after install, and the Eastern Pwo typing check for standalone XKB and direct IBus.
+- [ ] Verify picker discovery and typing in a live IBus session for the three direct tables and the Western Pwo contextual engine.
 - [x] Compare the old and new README and update the guides against the shipped installers and symbol files.
 
 ## Installer
@@ -31,9 +31,14 @@
 ## Layouts
 
 
+
 - [x] Correct standalone Eastern Pwo Shift+P to `ဏ` (U+100F) and refresh the keyboard previews.
 - [x] Verify that each one-page PNG and JPG shows the same layout revision.
 - [x] Check Pa'O Shift+AltGr on the digit row and explain why the sheet shows three panels.
+- [x] Verify the rebuilt Eastern Pwo KeyMagic binary and compiled IBus table against the standalone XKB Shift bindings.
+- [ ] Confirm the updated Eastern Pwo IBus table is selected and types `ရ & ဏ` in the logged-in desktop session.
+
+- [x] Align Eastern Pwo Shift+Y (`ရ`), Shift+7 (`&`), and Shift+P (`ဏ`) across standalone XKB, the KeyMagic source, and direct IBus without changing legacy `mm(kjp)`.
 
 
 - [ ] Decide whether Shift+Space should stay blank in Pa'O.

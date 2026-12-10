@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the standalone XKB layouts are recorded here.
+Notable changes to the keyboards and installers are recorded here.
 
 ## Unreleased
 
@@ -25,7 +25,9 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Fixed
 
-- Eastern Pwo (`kjp`) Shift+P types `ဏ` (U+100F); unshifted P remains `စ` (U+1005).
+- Rebuilt the Eastern Pwo `.km2` from the corrected `.kms` and verified Shift+Y, Shift+7, Shift+P, and Shift+R in the KeyMagic runtime.
+
+- Aligned the Eastern Pwo KeyMagic source and direct IBus table with standalone XKB on Shift+Y (`ရ`, U+101B), Shift+7 (`&`, U+0026), and Shift+P (`ဏ`, U+100F). Unshifted P remains `စ` (U+1005); legacy `mm(kjp)` is unchanged.
 
 - Refreshed Tecla captures and printable layout sheets to use the current XKB group names.
 
@@ -35,6 +37,8 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Added
 
+- `./run` and `./run -g` share input-method and keyboard menus with language-specific examples. They install selected standalone XKB layouts, direct Karen IBus tables, or the Western Pwo contextual engine without switching the active input source.
+- Added activation instructions and a shared Eastern Pwo typing check for standalone XKB and direct IBus.
 - Standalone installer for `kjp`, `ksw`, `pwo`, and `blk`, including
   `--uninstall` and `DESTDIR` staging support.
 - Interactive layout selection (`1-4` or `a`) and direct installation by code
