@@ -15,6 +15,7 @@ from gi.repository import GLib, IBus
 HERE = Path(__file__).resolve().parent
 TABLE = HERE.parent / 'ibus-table' / 'western-pwo-karen.txt'
 ENGINE_NAME = 'western-pwo-context'
+COMPONENT_NAME = 'org.myanmar.linuxkeyboards.WesternPwoContext'
 MAX_PREEDIT = 16
 RULES = (
     ('\u102f\u102d', '\u102d\u102f'), ('\u1030\u102d', '\u102d\u1030'),
@@ -130,22 +131,26 @@ class WesternPwoEngine(IBus.Engine):
         return True
 
 
-def register() -> None:
+def run(ibus: bool) -> None:
     IBus.init()
     bus = IBus.Bus()
     if not bus.is_connected():
         raise RuntimeError('Cannot connect to the session IBus daemon')
-    component = IBus.Component.new(
-        'org.myanmar.linuxkeyboards.WesternPwoContext',
-        'Standalone Western Pwo Karen contextual keyboard', '1.0', 'MIT',
-        'Myanmar Linux Keyboards', '', '', '')
-    component.add_engine(IBus.EngineDesc.new(ENGINE_NAME, 'Western Pwo Karen (contextual)',
-                         'Western Pwo Karen with mark ordering', 'pwo', 'MIT',
-                         'Myanmar Linux Keyboards', '', 'us'))
     factory = IBus.Factory.new(bus.get_connection())
     factory.add_engine(ENGINE_NAME, WesternPwoEngine.__gtype__)
-    if not bus.register_component(component):
-        raise RuntimeError('IBus refused component registration')
+    if ibus:
+        reply = bus.request_name(COMPONENT_NAME, IBus.BusNameFlag.DO_NOT_QUEUE)
+        if reply != IBus.BusRequestNameReply.PRIMARY_OWNER:
+            raise RuntimeError(f'Could not own IBus component name {COMPONENT_NAME}')
+    else:
+        component = IBus.Component.new(COMPONENT_NAME,
+            'Standalone Western Pwo Karen contextual keyboard', '1.0', 'MIT',
+            'Myanmar Linux Keyboards', '', '', '')
+        component.add_engine(IBus.EngineDesc.new(ENGINE_NAME, 'Western Pwo Karen (contextual)',
+                             'Western Pwo Karen with mark ordering', 'pwo', 'MIT',
+                             'Myanmar Linux Keyboards', '', 'us'))
+        if not bus.register_component(component):
+            raise RuntimeError('IBus refused component registration')
     loop = GLib.MainLoop()
     bus.connect('disconnected', lambda *_: loop.quit())
     loop.run()
@@ -153,11 +158,11 @@ def register() -> None:
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--register', action='store_true', help='register the engine')
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--register', action='store_true', help='register a transient engine')
+    mode.add_argument('--ibus', action='store_true', help='serve the installed IBus component')
     args = parser.parse_args()
-    if not args.register:
-        parser.error('use --register to run the standalone engine')
     try:
-        register()
+        run(args.ibus)
     except (OSError, RuntimeError, ValueError) as error:
         raise SystemExit(str(error)) from error

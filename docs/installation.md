@@ -1,4 +1,4 @@
-# Install standalone XKB layouts
+# Install keyboard layouts
 
 Choose `kjp` (Eastern Pwo Karen), `ksw` (Sgaw Karen, Kawthoolei), `pwo` (Western Pwo Karen), or `blk` (Pa'O). These are layout names, not variants of `mm`. The separate legacy `mm` and IBus installers are not prerequisites.
 
@@ -65,3 +65,20 @@ DESTDIR="$stage" ./installers/xkb/install-standalone-xkb.sh --uninstall
 ```
 
 Expect `blk`, `kjp`, `ksw` and `pwo` before removal. See [Troubleshooting](troubleshooting.md) if installed files are not usable in your session.
+
+## Western Pwo IBus
+
+From the repository root, install **both** IBus modes with the following command, or replace `--all` with `--table` (immediate commits) or `--context` (KeyMagic-style mark ordering). The table needs `ibus-table` and its `ibus-table-createdb` compiler. The contextual engine needs IBus and `/usr/bin/python3` with PyGObject and IBus 1.0 introspection.
+
+```sh
+sudo ./installers/ibus/install-western-pwo-ibus.sh --all
+```
+
+The installer writes system files only. It does not restart IBus, change your selected input method, or install an XKB layout. Save your work and start a new desktop session if your running IBus daemon has not discovered the new engines. Then, as your **desktop user**, select one:
+
+```sh
+ibus engine table:western-pwo-karen    # direct table
+ibus engine western-pwo-context        # reorder pending marks
+```
+
+Switch away before removal. `sudo ./installers/ibus/install-western-pwo-ibus.sh --uninstall --context` removes only the contextual engine; omit `--context` to remove both. These commands replace or remove the named system files; back up any customized copy first. For packaging, prefix the install or uninstall command with `DESTDIR="$stage"` and omit `sudo`. See the [typing guide](../dev/keyboards/ibus/pwo/README.md) for test keystrokes.

@@ -2,6 +2,8 @@
 
 ## IBus
 
+- [x] Install and remove the Western Pwo IBus table and contextual component independently; verify in staging and a private IBus session.
+
 - [x] File Western Pwo research under `.knowledge/` and document the test and rendering commands in the developer guide.
 
 - [x] Publish a local Western Pwo IBus keyboard sheet and explain the seven combined outputs with a verified typing screenshot.

@@ -32,6 +32,8 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Added
 
+- Added a Western Pwo IBus installer with separate table and contextual modes, persistent IBus component discovery, selective uninstall, and `DESTDIR` staging.
+
 - Added the Western Pwo IBus layout sheet, a GTK typing screenshot, and a guide to single-key combinations and contextual reordering.
 
 - Added an opt-in Western Pwo IBus engine for contextual mark ordering, with tests separate from the immediate-commit table.

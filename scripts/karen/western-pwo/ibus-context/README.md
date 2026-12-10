@@ -1,7 +1,21 @@
 # Western Pwo contextual IBus engine
 
-In an IBus-enabled desktop session, run this from the **repository root**
-(Debian/Ubuntu dependencies: `ibus`, `python3-gi`, `gir1.2-ibus-1.0`):
+Both modes require an IBus-enabled session (Debian/Ubuntu: `ibus`, `python3-gi`,
+`gir1.2-ibus-1.0`).
+
+## Installed mode
+
+IBus discovers `/usr/share/ibus/component/western-pwo-context.xml` at daemon
+startup. Once installed, start a new IBus session and select **Western Pwo Karen
+(contextual)** in the input-method picker, or run `ibus engine western-pwo-context`.
+IBus starts `/usr/share/myanmar-linux-keyboards/western-pwo/ibus-context/western_pwo.py --ibus`
+on demand. The executable reads `../ibus-table/western-pwo-karen.txt` relative
+to its directory; the picker icon is `/usr/share/ibus-table/icons/pwo.png`.
+No terminal process or manual registration is needed in subsequent sessions.
+
+## Transient mode
+
+To try the engine without installing it, run this from the **repository root**:
 
 ```sh
 ./scripts/karen/western-pwo/ibus-context/western_pwo.py --register
