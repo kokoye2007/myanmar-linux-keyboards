@@ -14,6 +14,9 @@ by hand.
 3. [testing.md](testing.md) — build and test a layout locally before submitting.
 4. [request.md](request.md) — the issue and merge-request text, plus the review
    checklist maintainers apply.
+5. [templates/language.md](templates/language.md) — copy this for each language;
+   see [languages/](languages/) for filled examples and
+   [submission.md](submission.md) for the current MR.
 
 ## Why upstream
 
@@ -28,7 +31,10 @@ home.
 - `xkb-basics.md` — repository layout, naming, key/level syntax, XML registry.
 - `adding-a-variant.md` — variant vs layout, step-by-step Shan recipe, checklist.
 - `testing.md` — compile, load, audit, regenerate registry, verify text output.
-- `request.md` — issue and MR templates, reviewer checklist, DCO sign-off.
+- `request.md` — issue and MR text, reviewer checklist, DCO sign-off.
+- `submission.md` — the prepared Karen/Pa'O/Shan merge-request description.
+- `templates/language.md` — blank per-language submission template.
+- `languages/{kjp,pwo,ksw,blk,shn}.md` — filled-in entries for each layout.
 
 ## Current candidate
 

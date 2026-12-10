@@ -4,6 +4,13 @@ Two artifacts: a GitLab issue to agree on scope, then a merge request (MR) with
 the change. Do the issue first — a digit change to `mm(shn)` alters existing
 users' output and should not arrive unannounced.
 
+## 0. Fill in the language template
+
+Copy [templates/language.md](templates/language.md) to `languages/<code>.md`
+and complete it first: ISO 639-3 link, screenshots, adopted keyboard sources,
+key summary, and test checklist. [languages/shn.md](languages/shn.md) is a
+worked example. The issue and MR below use that content.
+
 ## 1. Open an issue
 
 Project: <https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config>
