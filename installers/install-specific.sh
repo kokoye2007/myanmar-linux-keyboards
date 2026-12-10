@@ -12,23 +12,13 @@ fi
 case $LANGUAGE in
     "karen")
         echo "Installing Karen keyboards..."
-        bash xkb/install-karen.sh
-        bash ibus/install-karen.sh
+        installers=$(dirname -- "$0")
+        bash "$installers/install-all-xkb.sh" || exit 1
+        printf 'ibus\nkjp ksw pwo\n' | "$installers/../run"
         ;;
-    "mon")
-        echo "Installing Mon keyboards..."
-        bash xkb/install-mon.sh
-        bash ibus/install-mon.sh
-        ;;
-    "shan")
-        echo "Installing Shan keyboards..."
-        bash xkb/install-shan.sh
-        bash ibus/install-shan.sh
-        ;;
-    "burmese")
-        echo "Installing Burmese keyboards..."
-        bash xkb/install-burmese.sh
-        bash ibus/install-burmese.sh
+    "mon"|"shan"|"burmese")
+        echo "No $LANGUAGE installers are available in this release." >&2
+        exit 1
         ;;
     *)
         echo "Unknown language: $LANGUAGE"

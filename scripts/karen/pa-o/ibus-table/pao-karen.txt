@@ -1,0 +1,168 @@
+### File header must not be changed
+SCIM_Generic_Table_Phrase_Library_TEXT
+VERSION_1_0
+
+### Begin Table definition.
+BEGIN_DEFINITION
+
+### An unique id to distinguish this table among others.
+UUID = 3a2b1c4d-5e6f-7890-a1b2-c3d4e5f67890
+
+### A unique number indicates the version of this file.
+SERIAL_NUMBER = 20261210
+
+ICON = ibus-table.png
+
+### The default name of this table
+NAME = Pa'O
+
+### The local names of this table
+NAME.blk_MM = Pa'O
+NAME.en_US = Pa'O
+
+### Description
+DESCRIPTION = Pa'O keyboard
+DESCRIPTION.blk_MM = Pa'O keyboard
+DESCRIPTION.en_US = Pa'O keyboard
+
+### Supported languages by this table
+LANGUAGES = blk
+
+### The author of this table
+AUTHOR = Myanmar Linux Keyboards (table); Khun Htetz Naing (PaOStandard layout)
+
+### Prompt string to be displayed in the status area.
+STATUS_PROMPT = PAO
+
+### Configuration settings - Optimized for direct input
+AUTO_SELECT = TRUE
+AUTO_WILDCARD = FALSE
+### Reserve fullwidth wildcard characters outside the US input alphabet.
+SINGLE_WILDCARD_CHAR = ？
+MULTI_WILDCARD_CHAR = ＊
+AUTO_COMMIT = TRUE
+AUTO_SPLIT = TRUE
+ALWAYS_SHOW_LOOKUP = FALSE
+NEVER_SHOW_LOOKUP = TRUE
+DEF_FULL_WIDTH_PUNCT = FALSE
+DEF_FULL_WIDTH_LETTER = FALSE
+USER_CAN_DEFINE_PHRASE = FALSE
+PINYIN_MODE = FALSE
+DYNAMIC_ADJUST = FALSE
+
+### The max number of input keys for every phrase or character.
+MAX_KEY_LENGTH = 1
+
+### Valid input chars - fixed US keyboard keys only
+VALID_INPUT_CHARS = `~1234567890!@#$%^&*()-_=+[]{}\|qwertyuiopasdfghjkl;'"zxcvbnm,.QWERTYUIOPASDFGHJKL:ZXCVBNM<>
+
+### Key configurations - Direct input mode
+SPLIT_KEYS =
+COMMIT_KEYS =
+FORWARD_KEYS =
+SELECT_KEYS =
+PAGE_UP_KEYS =
+PAGE_DOWN_KEYS =
+
+END_DEFINITION
+
+### Begin Table data.
+BEGIN_TABLE
+
+### PaOStandard empty-composition outputs for 94 normal/shift US levels.
+### Slash and question mark intentionally pass through (KMS inserts no text).
+### a commits the vowel directly; the KMS hair space is preedit-only.
+`	ၐ	1000
+~	ဎ	800
+1	၁	1000
+!	ဍ	800
+2	၂	1000
+@	ၒ	800
+3	၃	1000
+#	ဋ	800
+4	၄	1000
+$	ၓ	800
+5	၅	1000
+%	ၔ	800
+6	၆	1000
+^	ၕ	800
+7	၇	1000
+&	ရ	800
+8	၈	1000
+*	*	800
+9	၉	1000
+(	(	800
+0	၀	1000
+)	)	800
+-	−	1000
+_	_	800
+=	=	1000
++	+	800
+q	ဆ	1000
+Q	ဈ	800
+w	တ	1000
+W	ဝ	800
+e	န	1000
+E	ဣ	800
+r	မ	1000
+R	၎င်း	800
+t	အ	1000
+T	ဤ	800
+y	ပ	1000
+Y	၌	800
+u	က	1000
+U	ဥ	800
+i	င	1000
+I	၍	800
+o	သ	1000
+O	ဿ	800
+p	စ	1000
+P	ဏ	800
+[	ဟ	1000
+{	ဧ	800
+]	ဩ	1000
+}	ဪ	800
+\	၏	1000
+|	ၑ	800
+a	ေ	1000
+A	ဗ	800
+s	ျ	1000
+S	ှ	800
+d	ိ	1000
+D	ီ	800
+f	်	1000
+F	္	800
+g	ါ	1000
+G	ွ	800
+h	့	1000
+H	ံ	800
+j	ြ	1000
+J	ဲ	800
+k	ု	1000
+K	ဒ	800
+l	ူ	1000
+L	ဓ	800
+;	း	1000
+:	ဂ	800
+'	'	1000
+"	"	800
+z	ဖ	1000
+Z	ဇ	800
+x	ထ	1000
+X	ဌ	800
+c	ခ	1000
+C	ဃ	800
+v	လ	1000
+V	ဠ	800
+b	ဘ	1000
+B	ယ	800
+n	ည	1000
+N	ဉ	800
+m	ာ	1000
+M	ဦ	800
+,	ꩻ	1000
+<	၊	800
+.	ႏ	1000
+>	။	800
+
+END_TABLE

@@ -15,6 +15,7 @@ cat > "$tmp/bin/zenity" <<'STUB'
 case " $* " in
     *' --info '*|*' --error '*) exit 0 ;;
 esac
+[[ $1 == --list ]] || exit 2
 IFS= read -r answer || exit 1
 [[ $answer != cancel ]] || exit 1
 printf '%s\n' "$answer"
@@ -24,13 +25,29 @@ ln -s "$repo" "$tmp/release tree"
 run="$tmp/release tree/run"
 for ui in cli gui; do
     args=(); [[ $ui == cli ]] || args=(-g)
-    for choice in xkb:kjp xkb:ksw xkb:pwo xkb:blk ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context; do
+    for choice in ibus:blk xkb:kjp xkb:ksw xkb:pwo xkb:blk ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context; do
         backend=${choice%:*}; code=${choice#*:}
         rm -rf -- "$DESTDIR"
         printf '%s\n' "$backend" "$code" | "$run" "${args[@]}"
         share=$DESTDIR/usr/share
         if [[ $backend == xkb ]]; then
             expected=("X11/xkb/symbols/$code")
+        elif [[ $code == blk ]]; then
+            expected=(ibus-table/tables/pao-karen.db)
+            python3 - "$share/${expected[0]}" <<'PY'
+import sqlite3
+import sys
+
+with sqlite3.connect(sys.argv[1]) as db:
+    rows = db.execute('SELECT tabkeys, phrase FROM phrases').fetchall()
+    meta = dict(db.execute('SELECT attr, val FROM ime'))
+assert len(rows) == len(dict(rows)) == 92
+mapping = dict(rows)
+assert not set(' /?') & mapping.keys()
+for key, value in {'R': '၎င်း', '#': 'ဋ', '2': '၂', 'a': 'ေ', ',': 'ꩻ'}.items():
+    assert mapping[key] == value, (key, mapping[key])
+assert meta['name'] == "Pa'O" and meta['icon'] == 'ibus-table.png'
+PY
         elif [[ $code == pwo-context ]]; then
             expected=(ibus/component/western-pwo-context.xml ibus-table/icons/pwo.png
                 myanmar-linux-keyboards/western-pwo/{ibus-context/western_pwo.py,ibus-table/western-pwo-karen.txt})
@@ -65,7 +82,7 @@ PY
         [[ $(find "$share" -type f | wc -l) -eq ${#expected[@]} ]]
     done
     rm -rf -- "$DESTDIR"
-    if printf 'ibus\nkjp blk\n' | "$run" "${args[@]}"; then exit 1; fi
+    if printf 'ibus\nkjp unknown\n' | "$run" "${args[@]}"; then exit 1; fi
     printf 'ibus\ncancel\n' | "$run" "${args[@]}"
     [[ ! -e $DESTDIR ]]
     printf 'xkb\nkjp ksw\n' | "$run" "${args[@]}"
