@@ -1,11 +1,12 @@
 #!/usr/bin/python3
-"""Run with /usr/bin/python3 dev/tools/test-western-pwo-ibus.py on Linux.
+"""Run with /usr/bin/python3 dev/tools/test-western-pwo-ibus.py [--layout pwo|ksw].
 
 Requires ibus-table (engine and createdb), python3-gi with IBus 1.0,
 xvfb-run, xauth and dbus-run-session. Tests keysyms, not physical XKB events
 or contextual KeyMagic rewrite rules. Nothing is installed.
 """
 
+import argparse
 import os
 from pathlib import Path
 import re
@@ -16,18 +17,20 @@ import tempfile
 import time
 
 
-LAYOUT = Path(__file__).resolve().parents[2] / 'scripts/karen/western-pwo'
+KAREN = Path(__file__).resolve().parents[2] / 'scripts/karen'
+LAYOUTS = {'pwo': ('western-pwo', 'Western-Pwo_pwo'),
+           'ksw': ('sgaw', 'Sgaw-Kawthoolei_ksw')}
 OEM = {'MINUS': '-_', 'PLUS': '=+', '4': '[{', '6': ']}', '1': ';:',
        '7': "'\"", 'COMMA': ',<', 'PERIOD': '.>', '2': '/?', '5': '\\|'}
 
 
-def fixed_rules():
-    kms = LAYOUT / 'keymagic/Western-Pwo_pwo.kms'
+def fixed_rules(kms):
     rules = {}
     for n, line in enumerate(kms.read_text(encoding='utf-8').splitlines(), 1):
         line = line.partition('//')[0].strip()
         if not line.startswith('<'):
             continue
+        line = re.sub(r'^<VK_SHIFT & (VK_\w+)>', r'<\1 & VK_SHIFT>', line)
         match = re.fullmatch(r'<VK_(\w+)( & VK_SHIFT)?>\s*=>\s*'
                              r'(U[0-9A-F]+(?:\s*\+\s*U[0-9A-F]+)*)', line)
         if not match:
@@ -47,21 +50,23 @@ def fixed_rules():
             raise ValueError(f'{kms}:{n}: duplicate input {key!r}')
         rules[key] = (bool(shift), ''.join(chr(int(u, 16)) for u in
                                            re.findall(r'U([0-9A-F]+)', output)))
-    if not {'#', '=', ' '} <= rules.keys():
-        raise ValueError('Missing fixed KMS rules for #, = or Space')
     return rules
 
 
-def exercise():
+def exercise(layout):
     import gi
     gi.require_version('IBus', '1.0')
     from gi.repository import GLib, IBus
 
-    rules = fixed_rules()
+    folder, source = LAYOUTS[layout]
+    directory = KAREN / folder
+    rules = fixed_rules(directory / 'keymagic' / (source + '.kms'))
+    if rules.get(' ') != (False, ' ') or (layout == 'pwo' and not {'#', '='} <= rules.keys()):
+        raise ValueError('Missing required fixed KMS bindings')
     # A unique engine name prevents a system-installed table shadowing this DB.
     db = Path.cwd() / (Path.cwd().name + '.db')
     subprocess.run(['ibus-table-createdb', '-n', db, '-s',
-                    LAYOUT / 'ibus-table/western-pwo-karen.txt'], check=True)
+                    directory / 'ibus-table' / (folder + '-karen.txt')], check=True)
     with sqlite3.connect(db) as conn:
         rows = conn.execute('SELECT tabkeys, phrase FROM phrases').fetchall()
     failures = []
@@ -95,7 +100,7 @@ def exercise():
                 raise RuntimeError('Private IBus daemon did not become ready')
             time.sleep(0.02)
             dispatch()
-        ic = bus.create_input_context('western-pwo-regression')
+        ic = bus.create_input_context(layout + '-regression')
         commits = []
         ic.connect('commit-text', lambda _, text: commits.append(text.get_text()))
         ic.set_capabilities(IBus.Capabilite.FOCUS | IBus.Capabilite.PREEDIT_TEXT)
@@ -105,7 +110,9 @@ def exercise():
             raise RuntimeError(f'Failed to activate {name}')
 
         passed_through = []
-        for key, (shift, expected) in rules.items():
+        for code in range(32, 127):
+            key = chr(code)
+            shift, expected = rules.get(key, (key in '~!@#$%^&*()_+{}|:"<>?', None))
             state = int(IBus.ModifierType.SHIFT_MASK) if shift else 0
             for release in (False, True):
                 commits.clear()
@@ -118,7 +125,10 @@ def exercise():
                 if release:
                     if handled or commits:
                         failures.append(f'release {key!r}: handled={handled}, commits={commits!r}')
-                elif not handled and not commits and key == expected == ' ':
+                elif expected is None or key == ' ':
+                    if handled or commits:
+                        failures.append(f'press {key!r}: expected passthrough, '
+                                        f'handled={handled}, commits={commits!r}')
                     passed_through.append(key)
                 elif not handled or commits != [expected]:
                     failures.append(f'press {key!r}: expected {expected!r}, '
@@ -127,7 +137,7 @@ def exercise():
             print('\n'.join(failures))
             raise SystemExit(1)
         print(f'PASS: {len(rules)} KMS keys, {len(rows)} DB rows, '
-              f'{len(rules) - len(passed_through)} press commits, '
+              f'{len(rows)} press commits, '
               f'passthrough={passed_through!r}, all releases unhandled without commit')
     finally:
         daemon.terminate()
@@ -135,7 +145,10 @@ def exercise():
 
 
 if __name__ == '__main__':
-    with tempfile.TemporaryDirectory(prefix='pwo-test-') as tmp:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--layout', choices=LAYOUTS, default='pwo')
+    layout = parser.parse_args().layout
+    with tempfile.TemporaryDirectory(prefix=layout + '-test-') as tmp:
         env = {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C.UTF-8', 'TMPDIR': tmp,
                'GSETTINGS_BACKEND': 'memory', 'NO_AT_BRIDGE': '1'}
         for var in ('HOME', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_CACHE_HOME',
@@ -144,8 +157,8 @@ if __name__ == '__main__':
             directory.mkdir(mode=0o700)
             env[var] = str(directory)
         run = subprocess.run(['xvfb-run', '-a', 'dbus-run-session', '--', '/usr/bin/python3',
-                              '-c', 'import runpy,sys; runpy.run_path(sys.argv[1])["exercise"]()',
-                              Path(__file__).resolve()], cwd=tmp, env=env,
+                              '-c', 'import runpy,sys; runpy.run_path(sys.argv[1])["exercise"](sys.argv[2])',
+                              Path(__file__).resolve(), layout], cwd=tmp, env=env,
                              capture_output=True, text=True, timeout=90)
         print(run.stdout, end='')
         if run.returncode and not run.stdout.startswith(('DB ', 'press ', 'release ')):

@@ -2,6 +2,8 @@
 
 Sgaw Karen keyboard layouts and input methods for Kawthoolei region.
 
+[IBus layout and typing guide](../../../dev/keyboards/ibus/ksw/README.md)
+
 ## Character Features
 - **Traditional characters**: ၡ (sha), ၢ (eu), ၣ (hathi), ၤ (kepho), ၥ (tha), ၦ (pwa)
 - **Complex combinations**: ၢၢ်, ၢၣ်, ၢၥ်, န့ၣ်, လီၤ
@@ -10,7 +12,7 @@ Sgaw Karen keyboard layouts and input methods for Kawthoolei region.
 
 ## Key Mappings
 - Q → ဆ, Shift+Q → ၡ (sha)
-- E → န, Shift+E → ၢ (eu)
+- E → န, Shift+E → ၢၢ်, Shift+X → ၢ (eu)
 - R → မ, Shift+R → ၤ (kepho)
 - P → စ, Shift+P → ၦ (pwa)
 
@@ -25,5 +27,5 @@ Sgaw Karen keyboard layouts and input methods for Kawthoolei region.
 setxkbmap mm ksw
 
 # ibus-table
-# Add via Settings → Input Sources → Other → SgawKarenKawthoolei
+# Add SgawKaren via Settings → Input Sources
 ```
