@@ -15,8 +15,8 @@ All notable changes to the standalone XKB layouts and IBus keyboards are recorde
 - Added a Western Pwo IBus installer with separate table and contextual modes, persistent IBus component discovery, selective uninstall, and `DESTDIR` staging.
 - Added a Western Pwo IBus layout sheet, GTK typing screenshot, and guide to single-key combinations and contextual reordering.
 - Added an opt-in Western Pwo IBus engine for contextual mark ordering, with tests separate from the immediate-commit table.
+- Pa'O Standard direct IBus table, layout guide, and private-session regression test. Shift+R emits the full KeyMagic sequence without requiring Compose.
 - Shared CLI/Zenity installer with separate XKB and IBus keyboard choices.
-- Pa'O Standard direct IBus table, guide, and IBus regression test.
 - Standalone installer for `kjp`, `ksw`, `pwo`, and `blk`, including `--uninstall` and `DESTDIR` staging support.
 - Interactive layout selection (`1-4` or `a`) and direct installation by code (`install-standalone-xkb.sh ksw`).
 - Post-install prompt to set up the desktop now, test the layout now, or skip.
@@ -24,6 +24,8 @@ All notable changes to the standalone XKB layouts and IBus keyboards are recorde
 - `--test` applies a layout immediately with `setxkbmap`.
 - Pure XKB layout sources for the four layouts, with no Compose dependency.
 - 108-position audit, printable layout sheets, and one-page Tecla previews in PNG and JPG.
+- `./run` and `./run -g` share input-method and keyboard menus with language-specific examples. They install selected standalone XKB layouts, direct Karen IBus tables, or the Western Pwo contextual engine without switching the active input source.
+- Added activation instructions and a shared Eastern Pwo typing check for standalone XKB and direct IBus.
 
 ### Changed
 
@@ -36,6 +38,8 @@ All notable changes to the standalone XKB layouts and IBus keyboards are recorde
 - Added layout credit for Khun Htetz Naing to the Western Pwo Karen XKB file.
 - Moved research under `.knowledge/<language>/<keyboard>/`, runtime files under `scripts/karen/<keyboard>/<method>/`, and generated previews under `dev/`.
 - Consolidated the IBus feature branches onto `dev`; only reviewed runtime installers, sources, and user documentation should be promoted to `main`.
+- The launcher prepares selected files before requesting authorization, supports staging with `DESTDIR`, and does not switch the active input source or restart IBus.
+- Pa'O direct table maps `a` to U+1031 without KeyMagic's temporary U+200A filler; `/` and `?` pass through and Pa'O digits remain XKB-only.
 
 ### Fixed
 
@@ -49,4 +53,4 @@ All notable changes to the standalone XKB layouts and IBus keyboards are recorde
 - Restored Pa'O Shift+R to `၎` (U+104E), slash to `/`, and Shift+slash to `?`, matching the original Pa'O XKB layout.
 - Aligned Eastern Pwo IBus, KeyMagic, and standalone XKB outputs: Shift+Y → `ရ`, Shift+7 → `&`, Shift+P → `ဏ`; rebuilt the `.km2` to match.
 - Aligned fixed Sgaw and Western Pwo IBus table outputs with active KeyMagic rules and verified compiled rows and IBus commits.
-- Restored Pa'O direct IBus Shift+R to the original four-codepoint `၎င်း` sequence.
+- Restored Pa'O direct IBus Shift+R to the original four-codepoint `၎င်း` sequence; direct output preserves the KeyMagic result without Compose.

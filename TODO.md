@@ -25,16 +25,22 @@
 - [x] Verify Sgaw fixed mappings, punctuation, and local table discovery.
 - [x] Verify Western Pwo fixed table and optional contextual engine.
 - [x] Verify Pa'O direct table against PaOStandard fixed outputs.
+- [x] Compare PaOStandard with the digits-only table and test base and Shift mappings.
+- [x] Compare the Pa'O table and compiled database with KeyMagic runtime outputs, including Shift+R, U+200A filler, and punctuation behavior.
+- [x] Add Pa'O IBus research notes and document direct-table scope.
+- [ ] Validate Pa'O typing with native speakers and decide whether to add contextual editing and Alt+digit support before installer integration.
 - [ ] Test Eastern Pwo selection in a logged-in desktop session.
-- [ ] Validate Pa'O direct-table typing and determine whether Alt+digit or contextual support is needed before general release.
+- [ ] Validate Pa'O direct-table typing before general release.
 - [x] Add Sgaw layout and combined-output table; verify typing, punctuation, editing, local install, GNOME registration, and isolated engine output.
 - [ ] Decide whether Sgaw merits a contextual engine after desktop validation.
 - [ ] Add dedicated Western Pwo and Sgaw IBus installers after the tables are accepted.
+- [ ] Verify picker discovery and typing in a live IBus session for the direct tables and Western Pwo contextual engine.
 
 ## Documentation
 
 - [x] Remove superseded keyboard exports and verify current one-page guides still rebuild.
 - [x] Compare the old and new README and update guides against shipped installers and symbol files.
+- [x] Document the shared `./run` and `./run -g` menus, activation after install, and the Eastern Pwo typing check for standalone XKB and direct IBus.
 
 ## Installer
 
@@ -55,8 +61,10 @@
 - [x] Verify each one-page PNG and JPG shows the same layout revision.
 - [x] Check Pa'O Shift+AltGr on the digit row and explain why the sheet shows three panels.
 - [x] Eastern Pwo Shift+Y → `ရ`, Shift+7 → `&`, Shift+P → `ဏ`.
-- [ ] Decide whether Shift+Space should stay blank in Pa'O.
-- [ ] Decide whether Pa'O minus should stay `U+2212` or use ASCII `-`.
+- [x] Verify the rebuilt Eastern Pwo KeyMagic binary and compiled IBus table against standalone XKB Shift bindings.
+- [ ] Confirm the updated Eastern Pwo IBus table is selected and types `ရ & ဏ` in a logged-in desktop session.
+- [x] Align Eastern Pwo Shift+Y (`ရ`), Shift+7 (`&`), and Shift+P (`ဏ`) across standalone XKB, KeyMagic source, and direct IBus without changing legacy `mm(kjp)`.
+- [ ] Decide remaining Sgaw blank Shift assignments after language review.
+- [ ] Decide whether Shift+Space and minus should keep current Pa'O XKB behavior.
 - [ ] Decide whether to restore any of the old `mm` third/fourth levels.
-- [ ] Review Sgaw Shift positions that now produce no text.
 - [ ] Add Western Pwo credit to user-facing documentation as well as the source.
