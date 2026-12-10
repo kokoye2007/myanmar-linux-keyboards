@@ -1,5 +1,16 @@
 # TODO
 
+## IBus
+
+- [x] File Western Pwo research under `.knowledge/` and document the test and rendering commands in the developer guide.
+
+- [x] Publish a local Western Pwo IBus keyboard sheet and explain the seven combined outputs with a verified typing screenshot.
+
+- [x] Diff Western Pwo fixed bindings against KeyMagic, review the plan independently, and verify compiled rows and engine commits.
+- [x] Adopt the ten Western Pwo ordering pairs in a separate contextual engine and verify the seven combined-key outputs against KeyMagic.
+- [ ] Validate the contextual engine's editing, focus changes and font rendering in desktop applications before release.
+- [ ] Audit the remaining language tables separately; do not assume Western Pwo rules apply to them.
+
 ## Documentation
 
 - [x] Remove superseded keyboard exports and verify that the current one-page guides still rebuild.

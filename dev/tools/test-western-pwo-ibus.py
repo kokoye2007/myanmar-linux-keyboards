@@ -1,0 +1,153 @@
+#!/usr/bin/python3
+"""Run with /usr/bin/python3 dev/tools/test-western-pwo-ibus.py on Linux.
+
+Requires ibus-table (engine and createdb), python3-gi with IBus 1.0,
+xvfb-run, xauth and dbus-run-session. Tests keysyms, not physical XKB events
+or contextual KeyMagic rewrite rules. Nothing is installed.
+"""
+
+import os
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import time
+
+
+LAYOUT = Path(__file__).resolve().parents[2] / 'scripts/karen/western-pwo'
+OEM = {'MINUS': '-_', 'PLUS': '=+', '4': '[{', '6': ']}', '1': ';:',
+       '7': "'\"", 'COMMA': ',<', 'PERIOD': '.>', '2': '/?', '5': '\\|'}
+
+
+def fixed_rules():
+    kms = LAYOUT / 'keymagic/Western-Pwo_pwo.kms'
+    rules = {}
+    for n, line in enumerate(kms.read_text(encoding='utf-8').splitlines(), 1):
+        line = line.partition('//')[0].strip()
+        if not line.startswith('<'):
+            continue
+        match = re.fullmatch(r'<VK_(\w+)( & VK_SHIFT)?>\s*=>\s*'
+                             r'(U[0-9A-F]+(?:\s*\+\s*U[0-9A-F]+)*)', line)
+        if not match:
+            raise ValueError(f'{kms}:{n}: unsupported key rule: {line}')
+        vk, shift, output = match.groups()
+        if vk.startswith('OEM_'):
+            key = OEM[vk[4:]][bool(shift)]
+        elif vk == 'SPACE' and not shift:
+            key = ' '
+        elif re.fullmatch('KEY_[A-Z0-9]', vk):
+            key = vk[-1].lower()
+            if shift:
+                key = ')!@#$%^&*('[int(key)] if key.isdigit() else key.upper()
+        else:
+            raise ValueError(f'{kms}:{n}: unknown virtual key {vk}')
+        if key in rules:
+            raise ValueError(f'{kms}:{n}: duplicate input {key!r}')
+        rules[key] = (bool(shift), ''.join(chr(int(u, 16)) for u in
+                                           re.findall(r'U([0-9A-F]+)', output)))
+    if not {'#', '=', ' '} <= rules.keys():
+        raise ValueError('Missing fixed KMS rules for #, = or Space')
+    return rules
+
+
+def exercise():
+    import gi
+    gi.require_version('IBus', '1.0')
+    from gi.repository import GLib, IBus
+
+    rules = fixed_rules()
+    # A unique engine name prevents a system-installed table shadowing this DB.
+    db = Path.cwd() / (Path.cwd().name + '.db')
+    subprocess.run(['ibus-table-createdb', '-n', db, '-s',
+                    LAYOUT / 'ibus-table/western-pwo-karen.txt'], check=True)
+    with sqlite3.connect(db) as conn:
+        rows = conn.execute('SELECT tabkeys, phrase FROM phrases').fetchall()
+    failures = []
+    if set(k for k, _ in rows) != rules.keys() - {' '}:
+        failures.append('DB inputs differ from the fixed KMS bindings excluding Space')
+    for key, (_, expected) in rules.items():
+        phrases = [p for k, p in rows if k == key]
+        if phrases != ([] if key == ' ' else [expected]):
+            failures.append(f'DB {key!r}: expected {expected!r}, got {phrases!r}')
+
+    # XML discovery and the runtime factory use different BYO directories.
+    for directory in (Path(os.environ['XDG_DATA_HOME']) / 'ibus-table/byo-tables',
+                      Path.home() / '.ibus/byo-tables'):
+        directory.mkdir(parents=True)
+        (directory / db.name).symlink_to(db)
+
+    daemon = subprocess.Popen(['ibus-daemon', '--panel=disable', '--config=disable',
+                               '--emoji-extension=disable', '--cache=none'])
+    try:
+        IBus.init()
+        bus = IBus.Bus()
+        context = GLib.MainContext.default()
+
+        def dispatch():
+            while context.pending():
+                context.iteration(False)
+
+        deadline = time.monotonic() + 10
+        while not bus.is_connected():
+            if daemon.poll() is not None or time.monotonic() >= deadline:
+                raise RuntimeError('Private IBus daemon did not become ready')
+            time.sleep(0.02)
+            dispatch()
+        ic = bus.create_input_context('western-pwo-regression')
+        commits = []
+        ic.connect('commit-text', lambda _, text: commits.append(text.get_text()))
+        ic.set_capabilities(IBus.Capabilite.FOCUS | IBus.Capabilite.PREEDIT_TEXT)
+        ic.focus_in()
+        name = 'table:' + db.stem
+        if not bus.set_global_engine(name) or ic.get_engine().get_name() != name:
+            raise RuntimeError(f'Failed to activate {name}')
+
+        passed_through = []
+        for key, (shift, expected) in rules.items():
+            state = int(IBus.ModifierType.SHIFT_MASK) if shift else 0
+            for release in (False, True):
+                commits.clear()
+                if release:
+                    state |= int(IBus.ModifierType.RELEASE_MASK)
+                handled = ic.process_key_event(ord(key), 0, state)
+                # Round-trip on the same context before draining queued signals.
+                ic.get_engine()
+                dispatch()
+                if release:
+                    if handled or commits:
+                        failures.append(f'release {key!r}: handled={handled}, commits={commits!r}')
+                elif not handled and not commits and key == expected == ' ':
+                    passed_through.append(key)
+                elif not handled or commits != [expected]:
+                    failures.append(f'press {key!r}: expected {expected!r}, '
+                                    f'handled={handled}, commits={commits!r}')
+        if failures:
+            print('\n'.join(failures))
+            raise SystemExit(1)
+        print(f'PASS: {len(rules)} KMS keys, {len(rows)} DB rows, '
+              f'{len(rules) - len(passed_through)} press commits, '
+              f'passthrough={passed_through!r}, all releases unhandled without commit')
+    finally:
+        daemon.terminate()
+        daemon.wait(timeout=5)
+
+
+if __name__ == '__main__':
+    with tempfile.TemporaryDirectory(prefix='pwo-test-') as tmp:
+        env = {'PATH': '/usr/bin:/bin', 'LC_ALL': 'C.UTF-8', 'TMPDIR': tmp,
+               'GSETTINGS_BACKEND': 'memory', 'NO_AT_BRIDGE': '1'}
+        for var in ('HOME', 'XDG_CONFIG_HOME', 'XDG_DATA_HOME', 'XDG_CACHE_HOME',
+                    'XDG_STATE_HOME', 'XDG_RUNTIME_DIR'):
+            directory = Path(tmp) / var.lower()
+            directory.mkdir(mode=0o700)
+            env[var] = str(directory)
+        run = subprocess.run(['xvfb-run', '-a', 'dbus-run-session', '--', '/usr/bin/python3',
+                              '-c', 'import runpy,sys; runpy.run_path(sys.argv[1])["exercise"]()',
+                              Path(__file__).resolve()], cwd=tmp, env=env,
+                             capture_output=True, text=True, timeout=90)
+        print(run.stdout, end='')
+        if run.returncode and not run.stdout.startswith(('DB ', 'press ', 'release ')):
+            sys.stderr.write(run.stderr)
+        sys.exit(run.returncode)

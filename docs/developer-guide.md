@@ -41,3 +41,13 @@ Run this Bash smoke test from the repository root. `DESTDIR` stages the layout f
 ```
 
 Staging does not test font rendering or desktop switching. For a live check, install the affected layout in a test session and try the [user guide examples](user-guide.md). Record user-visible changes in the [changelog](../CHANGELOG.md) under **Unreleased** and unresolved decisions in [TODO](../TODO.md). See [CONTRIBUTING.md](../CONTRIBUTING.md) for new-language requirements.
+
+## Western Pwo IBus resources
+
+For the mapping comparison and verified limitations, see the [research notes](../.knowledge/ibus/IBUS-WESTERN-PWO.md). For end users, see the [typing guide](../dev/keyboards/ibus/pwo/README.md). From the repository root:
+
+```sh
+/usr/bin/python3 dev/tools/test-western-pwo-ibus.py
+/usr/bin/python3 dev/tools/test-western-pwo-context-ibus.py
+python3 dev/tools/render-western-pwo-ibus.py
+```

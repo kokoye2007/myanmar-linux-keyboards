@@ -6,6 +6,8 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Changed
 
+- Collected Western Pwo IBus research in `.knowledge/ibus/` and linked the research, regression tests, and typing guide from the developer guide.
+
 - Removed the superseded Karen PNG, SVG, and PDF diagrams from `dev/keyboards/`. The current one-page PNG/JPG guides and their Tecla screenshot inputs remain available.
 
 - Restored the README layout comparison, previews, and typing examples. Rewrote the installation, user, troubleshooting, and developer guides for the shipped layouts.
@@ -20,6 +22,8 @@ All notable changes to the standalone XKB layouts are recorded here.
 
 ### Fixed
 
+- Aligned Western Pwo IBus fixed-key outputs with the versioned KeyMagic source, including seven multi-character bindings. Added a private-session regression test.
+
 - Eastern Pwo (`kjp`) Shift+P types `ဏ` (U+100F); unshifted P remains `စ` (U+1005).
 - Refreshed Tecla captures and printable layout sheets to use the current XKB group names.
 
@@ -27,6 +31,10 @@ All notable changes to the standalone XKB layouts are recorded here.
   matching the original Pa'O XKB layout.
 
 ### Added
+
+- Added the Western Pwo IBus layout sheet, a GTK typing screenshot, and a guide to single-key combinations and contextual reordering.
+
+- Added an opt-in Western Pwo IBus engine for contextual mark ordering, with tests separate from the immediate-commit table.
 
 - Standalone installer for `kjp`, `ksw`, `pwo`, and `blk`, including
   `--uninstall` and `DESTDIR` staging support.

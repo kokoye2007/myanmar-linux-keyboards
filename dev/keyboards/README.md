@@ -1,5 +1,7 @@
 # Keyboard Guides
 
+For IBus rather than XKB, see the [Western Pwo IBus layout, typing screenshot and combination guide](ibus/pwo/README.md).
+
 Four standalone XKB layouts are available for Karen and Pa'O. The one-page previews show the direct output for each physical key across the layout's levels.
 
 | Language | Code | Guide | Preview PNG | JPG |
