@@ -42,6 +42,6 @@ For Western Pwo **IBus** (fixed multi-character output or contextual mark orderi
 - [User guide](docs/user-guide.md): select a layout and check its output with sample keystrokes.
 - [Troubleshooting](docs/troubleshooting.md): distinguish a missing layout, the wrong input source, and a missing font glyph.
 - [Developer guide](docs/developer-guide.md): find the symbol files, test installation without changing your desktop, and run the layout audit.
-- [`main`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/main) contains installers, runtime sources, and user guides. [`dev`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev/dev) also carries the screenshots, rendering tools, and 108-key audit.
+- [`main`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/main) contains installable XKB and IBus runtimes, the shared CLI/Zenity installer, and user guides. [`dev`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev) carries audits, research, IBus screenshots, rendering tools, and keyboard previews under `dev/`.
 
 Western Pwo layout credit: [Khun Htetz Naing](https://github.com/KhunHtetzNaing). Native-speaker feedback is welcome: [report a mapping issue](https://github.com/kokoye2007/myanmar-linux-keyboards/issues) with the layout code, physical key, modifier, and expected character. See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md), [planned work](TODO.md), and the [MIT license](LICENSE).

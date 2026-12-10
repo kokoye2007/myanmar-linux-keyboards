@@ -30,4 +30,4 @@ Another example: type `f`, then `s`. In the contextual engine the medial YA from
 
 To reproduce the screenshot, type **Shift+M → Space → u → k → d → Return** with `western-pwo-context` active. The entry contained `ရွှ့ ကို` (`101B 103D 103E 1037`, space, `1000 102D 102F`).
 
-[KeyMagic rule comparison and verification](../../../../.knowledge/ibus/IBUS-WESTERN-PWO.md) · [Original KeyMagic source](../../../../scripts/karen/western-pwo/keymagic/Western-Pwo_pwo.kms)
+[KeyMagic rule comparison and verification](../../../../.knowledge/western-pwo/IBUS.md) · [Original KeyMagic source](../../../../scripts/karen/western-pwo/keymagic/Western-Pwo_pwo.kms)

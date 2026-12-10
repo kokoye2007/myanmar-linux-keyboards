@@ -1,5 +1,8 @@
 # Western Pwo IBus: key mappings and contextual ordering
 
+Scope: direct table parity, optional contextual-engine research, and isolated
+IBus verification. Runtime sources live in `scripts/karen/western-pwo/`.
+
 ## Scope and baseline
 
 Use the [versioned KeyMagic rules](../../scripts/karen/western-pwo/keymagic/Western-Pwo_pwo.kms) as the reference, not the XKB port: a table entry can commit several real Unicode characters at once. The sibling KeyMagic source identified in the workspace research index differs only in its icon header. The separate prebuilt Pwo database in that workspace is a different table, not a build artifact of this source.

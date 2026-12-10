@@ -29,7 +29,7 @@ All notable changes to the standalone XKB layouts and IBus keyboards are recorde
 
 ### Changed
 
-- Collected Western Pwo IBus research in `.knowledge/ibus/` and linked the research, regression tests, and typing guide from the developer guide.
+- Organized IBus research by keyboard under `.knowledge/<language>/` and linked research, regressions, and typing guides from the developer guide.
 - Removed superseded Karen PNG, SVG, and PDF diagrams from `dev/keyboards/`. Current one-page PNG/JPG guides and Tecla screenshot inputs remain available.
 - Restored the README layout comparison, previews, and typing examples. Rewrote installation, user, troubleshooting, and developer guides for the shipped layouts.
 - Clarified the Pa'O preview guide: PNG and JPG show Normal, Shift, and AltGr on one page. Tecla's fourth level (Shift+AltGr) has no assigned number-row output. No key mappings or images changed in this check.

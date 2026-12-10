@@ -44,7 +44,7 @@ Staging does not test font rendering or desktop switching. For a live check, ins
 
 ## Western Pwo IBus resources
 
-For the mapping comparison and verified limitations, see the [research notes](../.knowledge/ibus/IBUS-WESTERN-PWO.md). For end users, see the [typing guide](../dev/keyboards/ibus/pwo/README.md). From the repository root:
+For the mapping comparison and verified limitations, see [Western Pwo IBus research](../.knowledge/western-pwo/IBUS.md). Per-language research is organized under `.knowledge/<language>/`. For end users, see the [typing guide](../dev/keyboards/ibus/pwo/README.md). From the repository root:
 
 ```sh
 /usr/bin/python3 dev/tools/test-western-pwo-ibus.py

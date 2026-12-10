@@ -1,5 +1,9 @@
 # Pa'O IBus reference
 
+Scope: PaOStandard fixed-output comparison and direct-table differences. Runtime
+table source lives in `scripts/karen/pa-o/`; the diagram and typing guide live
+in `dev/keyboards/ibus/blk/`.
+
 Reference: [PaOStandard.kms](https://github.com/kokoye2007/keymagic-keyboards/blob/43289c7c20ee79a8f93ee3698040d34f4338164c/PaOh/PaOStandard.kms). The older `PaOh.kms` and the mobile layout are not the standard desktop layout. The local draft table contained only ten Myanmar digits.
 
 The direct table covers normal and Shift on the US printable keyboard. Shift+R commits `၎င်း` as four code points, unlike standalone XKB's single `၎`. The KeyMagic runtime confirms Shift+minus produces underscore despite a later conflicting literal-minus rule. Intentional differences: no U+200A preedit filler in saved text, `/` and `?` pass through instead of being consumed, and Space passes through rather than producing an engine commit. Alt+digit events, numpad-specific handling and historical text rewrites are outside this table's scope.

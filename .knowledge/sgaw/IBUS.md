@@ -1,5 +1,8 @@
 # Sgaw Karen IBus mapping research
 
+Scope: direct IBus table and fixed-key comparison. Related fixed layout files
+live in `scripts/karen/sgaw/`; its guide is under `dev/keyboards/ibus/ksw/`.
+
 The Sgaw table is compared with the active fixed-key rules in `scripts/karen/sgaw/keymagic/Sgaw-Kawthoolei_ksw.kms`. The source defines 76 fixed bindings including Space: 61 single-code-point outputs and 15 outputs containing multiple code points.
 
 The corrected table has 75 rows. Space passes through to the application. Every other fixed row matches the KMS output and the isolated IBus test commits it exactly. The table test covers physical US keysyms, not XKB translation or desktop settings:
