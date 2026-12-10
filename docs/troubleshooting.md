@@ -9,7 +9,7 @@ printf 'Session: %s\n' "${XDG_SESSION_TYPE:-unknown}"
 ls -l /usr/share/X11/xkb/symbols/ksw
 ```
 
-If the file is missing, check whether you selected that code or installed under `DESTDIR`. Staged files are not active. If the file exists, confirm that the desktop uses this XKB data path; see [installation](installation.md#check-prerequisites).
+If the file is missing, check whether you selected that code or installed under `DESTDIR`. Staged files are not active. If the file exists, confirm that the desktop uses this XKB data path. See the [standalone XKB prerequisites](installation.md#standalone-xkb-prerequisites).
 
 ## Layout does not switch
 

@@ -1,5 +1,7 @@
 # Contributing to Myanmar Linux Keyboards
 
+See [docs/new-keyboard.md](docs/new-keyboard.md) for the source-to-runtime workflow, provenance, and validation requirements. KeyMagic KMS files and [KeyMagic](https://keymagic.net) are source/reference material; Linux releases target XKB and/or IBus.
+
 ## How to Contribute
 
 1. **Fork** the repository

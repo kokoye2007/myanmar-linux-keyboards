@@ -23,8 +23,8 @@ Sgaw Karen keyboard layouts and input methods for Kawthoolei region.
 
 ## Installation
 ```bash
-# XKB layout
-setxkbmap mm ksw
+# Standalone XKB layout (X11)
+setxkbmap -layout ksw
 
 # ibus-table
 # Add SgawKaren via Settings → Input Sources

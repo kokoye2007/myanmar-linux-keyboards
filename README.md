@@ -32,10 +32,9 @@ For Western Pwo **IBus** (fixed multi-character output or contextual mark orderi
 | Method | When to use it |
 |---|---|
 | **Standalone XKB** (`kjp`, `ksw`, `pwo`, `blk`) | Use the layouts pictured above. A key selects a symbol; XKB does not reorder earlier text or expand KeyMagic shortcuts. |
-| **Legacy XKB** (`mm` variants) | Keep an existing Karen layout under Burmese, such as `mm(kjp)`. Its bindings differ: for example, legacy Eastern Pwo Shift+P types `ၮ`, not `ဏ`. |
 | **Direct IBus tables** (`kjp`, `ksw`, `pwo`, `blk`) | Eastern Pwo matches the three `kjp` examples above. One key can produce several characters in other tables: Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`; Pa'O Shift+R emits `၎င်း`. Pa'O digits remain XKB-only. |
 | **Contextual IBus** (`pwo-context`) | Uses the Western Pwo table keys but reorders certain pending vowel and medial marks. It does not rewrite committed text. |
-| **KeyMagic** | Separate sources remain in the [language folders](scripts/karen/); neither launcher backend installs KeyMagic. |
+| **KeyMagic** | The [language folders](scripts/karen/) contain mapping sources; neither launcher installs [KeyMagic](https://keymagic.net). |
 
 ## Guides and development
 

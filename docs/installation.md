@@ -6,17 +6,17 @@ From the repository root, run `./run` in a terminal or `./run -g` (`--gui`) for 
 
 | Input method | Available keyboards | What to expect |
 | --- | --- | --- |
-| `xkb` | Eastern Pwo (`kjp`), Sgaw (`ksw`), Western Pwo (`pwo`), Pa'O (`blk`) | Direct symbols, no IBus. These layouts are independent of legacy `mm` variants. |
-| `ibus`, direct table | `kjp`, `ksw`, `pwo` | Fixed output per key, sometimes several characters; no contextual reordering. Requires IBus and `ibus-table-createdb` from `ibus-table`. |
+| `xkb` | Eastern Pwo (`kjp`), Sgaw (`ksw`), Western Pwo (`pwo`), Pa'O (`blk`) | Direct symbols, no IBus. |
+| `ibus`, direct table | `kjp`, `ksw`, `pwo`, `blk` | Fixed output per key, sometimes several characters; no contextual reordering. For Pa'O Right Alt+digits, use XKB. Requires IBus and `ibus-table-createdb` from `ibus-table`. |
 | `ibus`, contextual | `pwo-context` only | Same Western Pwo key outputs, but certain trailing marks reorder before commit. Requires IBus, `/usr/bin/python3`, PyGObject and IBus introspection (`python3-gi` and `gir1.2-ibus-1.0` on Debian/Ubuntu). |
 
 The launcher prepares the selected files before requesting authorization to install them. It does not add input sources, switch layouts, or restart IBus. To stage instead, use a fresh writable directory: `DESTDIR="$(mktemp -d)" ./run`. Staging does not activate a keyboard.
 
 **Activate XKB:** On X11, for example, run `setxkbmap -layout kjp` as your desktop user. On native Wayland use your compositor settings. See the GNOME instructions below if the picker does not list an unregistered layout.
 
-**Activate IBus:** Start a new IBus-enabled desktop session, then add the installed engine in your input-method picker and switch to it. The direct tables are named `EasternPwoKaren`, `SgawKaren`, and `WestPwoKaren`. For the contextual engine select **Western Pwo Karen (contextual)** or run `ibus engine western-pwo-context` in that session. Test in an IBus-aware text field.
+**Activate IBus:** Start a new IBus-enabled desktop session, then add the installed engine in your input-method picker and switch to it. The direct tables are named `EasternPwoKaren`, `SgawKaren`, `WestPwoKaren`, and `Pa'O`. For the contextual engine select **Western Pwo Karen (contextual)** or run `ibus engine western-pwo-context` in that session. Test in an IBus-aware text field.
 
-**Eastern Pwo check:** In standalone XKB `kjp` and the direct IBus table, Shift+Y types `ရ` (U+101B), Shift+7 types `&` (U+0026), and Shift+P types `ဏ` (U+100F). If Shift+P types `ၮ` (U+106E), check whether the legacy `mm(kjp)` layout is selected.
+**Eastern Pwo check:** In standalone XKB `kjp` and the direct IBus table, Shift+Y types `ရ` (U+101B), Shift+7 types `&` (U+0026), and Shift+P types `ဏ` (U+100F).
 
 For a Western Pwo context check, type `k`, `d`, then Space: the contextual engine commits U+102D U+102F before the space, while the direct table keeps U+102F U+102D. Only pending marks are reordered, never pasted or already committed text. See the [contextual engine notes](../scripts/karen/western-pwo/ibus-context/README.md) for editing and focus behavior.
 

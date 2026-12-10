@@ -2,8 +2,11 @@
 
 ## Release consolidation
 
+- [x] Retire legacy Karen XKB sources and route retained wrappers to standalone layouts.
+- [x] Cover Pa'O direct IBus selection in CLI and Zenity staging tests.
+
 - [x] Consolidate `dev-ibus-kjp`, `dev-ibus-ksw`, `dev-ibus-pwo`, and `dev-ibus-blk` into the combined `dev` integration worktree.
-- [ ] Verify all four XKB layouts and all four direct IBus tables together.
+- [x] Verify all four XKB layouts and all four direct IBus tables together in the combined dev worktree.
 - [ ] Open or update one runtime-only PR for `main`, excluding `.knowledge/` and generated `dev/` assets.
 
 ## IBus

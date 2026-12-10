@@ -21,8 +21,8 @@ Western Pwo Karen keyboard layouts and input methods.
 
 ## Installation
 ```bash
-# XKB layout
-setxkbmap mm pwo
+# Standalone XKB layout (X11)
+setxkbmap -layout pwo
 
 # ibus-table
 # Add via Settings → Input Sources → Other → WestPwoKaren

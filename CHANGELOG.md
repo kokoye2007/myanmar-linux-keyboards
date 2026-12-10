@@ -4,6 +4,9 @@ All notable changes to the standalone XKB layouts and IBus keyboards are recorde
 
 ## Unreleased
 
+- The CLI and Zenity IBus menus now install the Pa'O (`blk`) direct table. Use standalone XKB for Pa'O Right Alt+digits.
+- Removed the legacy Karen `mm` installer, bundle and layout copies. Retained XKB entry points use the standalone installer.
+
 ### Added
 
 - Refreshed the Eastern Pwo IBus layout sheet and added a GTK screenshot of the corrected Shift keys producing `ရ & ဏ`.
