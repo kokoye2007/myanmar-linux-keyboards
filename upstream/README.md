@@ -14,9 +14,9 @@ by hand.
 3. [testing.md](testing.md) — build and test a layout locally before submitting.
 4. [request.md](request.md) — the issue and merge-request text, plus the review
    checklist maintainers apply.
-5. [templates/language.md](templates/language.md) — copy this for each language;
-   see [languages/](languages/) for filled examples and
-   [submission.md](submission.md) for the current MR.
+5. [templates/new-keyboard.md](templates/new-keyboard.md) — the full checklist
+   for adopting or adding a keyboard. See [languages/](languages/) for filled
+   examples and [submission.md](submission.md) for the current MR.
 
 ## Why upstream
 
@@ -33,7 +33,9 @@ home.
 - `testing.md` — compile, load, audit, regenerate registry, verify text output.
 - `request.md` — issue and MR text, reviewer checklist, DCO sign-off.
 - `submission.md` — the prepared Karen/Pa'O/Shan merge-request description.
-- `templates/language.md` — blank per-language submission template.
+- `templates/new-keyboard.md` — full requirements template for adopting or
+  adding a keyboard (identity, sources, popularity, artifacts, testing, MR).
+- `templates/language.md` — shorter per-language submission template.
 - `languages/{kjp,pwo,ksw,blk,shn}.md` — filled-in entries for each layout.
 
 ## Current candidate
