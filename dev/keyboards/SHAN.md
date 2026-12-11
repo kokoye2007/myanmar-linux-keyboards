@@ -34,7 +34,7 @@ system `mm` keyboard untouched. Remove it with
 
 ## IBus
 
-The IBus table follows Ours-Uni-Team's OU-Shan fixed outputs, with the same Shan
+The IBus table follows Ours-Uni-Team's OU-Shan layout, with the same Shan
 digit row. It differs from the XKB port at three Shift keys:
 
 | Key | IBus | XKB `mm(shn)` |

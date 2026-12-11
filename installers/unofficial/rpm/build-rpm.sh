@@ -18,6 +18,10 @@ topdir=$PWD/rpmbuild
 mkdir -p "$topdir/SOURCES" "$topdir/SPECS" "$topdir/BUILD" "$topdir/RPMS" "$topdir/SRPMS"
 cp "$PWD/$name-$version.tar.gz" "$topdir/SOURCES/"
 cp "$here/$name.spec" "$topdir/SPECS/"
-rpmbuild -bb --define "_topdir $topdir" --define "pkgversion $version" \
-    "$topdir/SPECS/$name.spec"
+# Unprivileged builds need a private rpm database; the system one lives in
+# /var/lib/rpm and is not writable for an ordinary user or CI runner.
+dbpath=$topdir/rpmdb
+mkdir -p "$dbpath"
+rpmbuild -bb --dbpath "$dbpath" --define "_topdir $topdir" \
+    --define "pkgversion $version" "$topdir/SPECS/$name.spec"
 printf 'built under %s/RPMS\n' "$topdir"
