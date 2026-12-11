@@ -202,8 +202,18 @@ jobs:
           name: xkb-packages-${{ github.sha }}
           path: dist
 
+      - name: Compose release body
+        run: |
+          {
+            cat docs/release-notes/xkb.md
+            echo
+            echo "## Changes"
+            echo
+          } > release-body.md
+
       - uses: softprops/action-gh-release@v2
         with:
+          body_path: release-body.md
           files: |
             dist/*.deb
             dist/*.rpm
@@ -231,8 +241,18 @@ jobs:
           name: ibus-packages-${{ github.sha }}
           path: dist
 
+      - name: Compose release body
+        run: |
+          {
+            cat docs/release-notes/ibus.md
+            echo
+            echo "## Changes"
+            echo
+          } > release-body.md
+
       - uses: softprops/action-gh-release@v2
         with:
+          body_path: release-body.md
           files: |
             dist/*.deb
             dist/*.rpm

@@ -6,18 +6,25 @@ Type Eastern Pwo Karen, Sgaw Karen, Western Pwo Karen, Pa'O, and Shan Standard o
 
 The examples and previews below are for standalone XKB on physical US key positions. Pa'O also has an AltGr layer for its digits. Shan Standard types Shan digits U+1090–U+1099 on the digit row.
 
-| Keyboard | Install code | Try this key | One-page preview |
-|---|---|---|---|
-| Eastern Pwo Karen | `kjp` | Shift+Y → `ရ`; Shift+7 → `&`; Shift+P → `ဏ` | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/kjp.png) |
-| Sgaw Karen (Kawthoolei) | `ksw` | Period → `ၣ` (Sgaw Karen tone mark Hathi) | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/ksw.png) |
-| Western Pwo Karen | `pwo` | Type `]` then `k` for `ှု` (medial Ha + vowel U) | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/pwo.png) |
-| Pa'O | `blk` | Right Alt+2 → Pa'O digit two (`U+116D2`); Shift+R → `၎` | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/blk.png) |
-| Shan Standard | `shn` | Digit row → Shan digits `U+1090`–`U+1099`; Shift+F → `U+1082 U+103A` (IBus) | [View layout](dev/keyboards/ibus/shn/layout.png) |
+| ISO 639-3 | Language | Keyboard name | Code | Try this key | Preview |
+|---|---|---|---|---|---|
+| [`kjp`](https://iso639-3.sil.org/code/kjp) | Pwo Eastern Karen | Eastern Pwo Karen | `kjp` | Shift+Y → `ရ`; Shift+7 → `&`; Shift+P → `ဏ` | [View](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/kjp.png) |
+| [`ksw`](https://iso639-3.sil.org/code/ksw) | S'gaw Karen | Sgaw Karen (Kawthoolei) | `ksw` | Period → `ၣ` (tone mark Hathi) | [View](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/ksw.png) |
+| [`pwo`](https://iso639-3.sil.org/code/pwo) | Pwo Western Karen | Western Pwo Karen | `pwo` | Type `]` then `k` for `ှု` | [View](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/pwo.png) |
+| [`blk`](https://iso639-3.sil.org/code/blk) | Pa'o Karen | Pa'O | `blk` | Right Alt+2 → Pa'O digit two (`U+116D2`) | [View](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/blk.png) |
+| [`shn`](https://iso639-3.sil.org/code/shn) | Shan | Shan Standard | `shn` | Digit row → Shan digits `U+1090`–`U+1099` | [View](dev/keyboards/ibus/shn/layout.png) |
 
-## Install from packages
+The same five languages ship as **IBus engines** as well; see
+[docs/KEYBOARDS.md](docs/KEYBOARDS.md) for the engine names.
 
-No git clone needed. Releases are split into two streams, each with its own
-version: **XKB** (system layouts) and **IBus** (input-method engines).
+## Install from binary packages
+
+No git clone, no build step. Each release ships native binary packages —
+`.deb`, `.rpm`, and an Arch source tarball — for two independent streams:
+**XKB** (system layouts) and **IBus** (input-method engines).
+
+Prefer the binary packages; the `--source` flag (and `./run`) is only a fallback
+for unsupported distributions or for developing the layouts.
 
 ```sh
 # both streams
@@ -32,6 +39,17 @@ The script prints your distribution and version, asks for confirmation, then
 installs the right package for each stream. Options after `sh -s --`:
 `--xkb`, `--ibus`, `--both` (default), `--source`, `--dry-run`, `--yes`,
 `--uninstall`, `--xkb-version V`, `--ibus-version V`.
+
+### Pick your file
+
+| Your system | XKB package | IBus package |
+|---|---|---|
+| Debian / Ubuntu | `myanmar-xkb-unofficial_<v>_all.deb` | `myanmar-ibus-unofficial_<v>_all.deb` |
+| Fedora / RHEL | `myanmar-xkb-unofficial-<v>-1.noarch.rpm` | `myanmar-ibus-unofficial-<v>-1.noarch.rpm` |
+| Arch Linux | `myanmar-xkb-arch-<v>.tar.gz` | `myanmar-ibus-arch-<v>.tar.gz` |
+
+Download from the [releases](https://github.com/kokoye2007/myanmar-linux-keyboards/releases)
+page. XKB releases are tagged `xkb-v<version>`, IBus releases `ibus-v<version>`.
 
 ### XKB — layouts for the system keyboard
 
@@ -69,9 +87,14 @@ sha256sum -c SHA256SUMS.ibus
 > pacman hook). The IBus packages only add files. The permanent fix is the
 > upstream request (see the `upstream-request` branch).
 
-Full guide: [docs/unofficial-install.rst](docs/unofficial-install.rst).
+Full guides: [install](docs/unofficial-install.rst) ·
+[keyboard list](docs/KEYBOARDS.md) ·
+[CI/CD and release](docs/CICD-RELEASE-GUIDE.md).
 
-## Quick start
+## Build from source
+
+Only needed for development or an unsupported distribution. End users should use
+the binary packages above.
 
 ```sh
 git clone https://github.com/kokoye2007/myanmar-linux-keyboards.git

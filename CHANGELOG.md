@@ -4,6 +4,11 @@ Notable changes to the keyboards and installers are recorded here.
 
 ## Unreleased
 
+- Release notes now list every keyboard with its ISO 639-3 code, language, and
+  name, generated from `docs/KEYBOARDS.md` and `docs/release-notes/`.
+- README documents the binary packages (`.deb`, `.rpm`, Arch tarball) and the
+  ISO codes for each keyboard.
+
 - The terminal installer accepts menu numbers, codes, and keyboard names, including mixed selections.
 - Shan Standard (`shn`) is available in the CLI and Zenity IBus selectors as choice 6, with 93 OU-Shan fixed mappings. The language installer accepts `shan` and `shn`; contextual KeyMagic rules are not implemented.
 - The Shan digit row now types Shan digits U+1090–U+1099 on `0`–`9`, a deliberate departure from OU-Shan and XKB, which keep ASCII digits.
