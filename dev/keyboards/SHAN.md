@@ -51,7 +51,7 @@ screenshot, and limitations (no contextual reordering or smart Backspace).
 ## Notes
 
 - The digit row is a deliberate override: upstream `mm(shn)` keeps ASCII digits.
-  See [upstream/adding-a-variant.md](../../upstream/adding-a-variant.md) for the
-  proposal to change this upstream.
+  The proposal to change this upstream is on the `upstream-request` branch
+  (`upstream/adding-a-variant.md`).
 - Research, source hashes, and verified counts:
   [`.knowledge/shn/ibus/RESEARCH.md`](../../.knowledge/shn/ibus/RESEARCH.md).
