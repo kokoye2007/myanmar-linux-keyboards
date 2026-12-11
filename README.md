@@ -105,6 +105,8 @@ XKB only — no IBus engine.
 <details>
 <summary><b>Chin (Pau Cin Hau)</b> (<code>ctd</code>) — layout and keys</summary>
 
+![Chin (Pau Cin Hau) layout](dev/keyboards/ibus/ctd/layout.png)
+
 Pau Cin Hau script on US physical keys, Unicode U+11AC0–U+11AF8. Needs a font
 that covers the range (`fonts-noto-core`).
 
