@@ -105,8 +105,8 @@ add_symbol_variants() {
 
 # update_shn <symbols-mm>
 # Inside xkb_symbols "shn": replace the AE01..AE10 lines with Shan digits, and
-# set Shift+H (AC06) to U+1036 so it matches the IBus table. No-op if already
-# applied.
+# set Shift+H (AC06) to U+1036 and Shift+K (AC08) to U+A9E6 so they match the
+# IBus table. No-op if already applied.
 update_shn() {
     mm=$1
     awk '
@@ -130,6 +130,10 @@ update_shn() {
         }
         inshn && /key <AC06>/ {
             print "    key <AC06> {[ U1089, U1036, h, H ]};"
+            next
+        }
+        inshn && /key <AC08>/ {
+            print "    key <AC08> {[ U102F, UA9E6, k, K ]};"
             next
         }
         { print }

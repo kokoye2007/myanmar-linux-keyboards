@@ -66,7 +66,7 @@ for pos, symbols in re.findall(r'key <(\w+)>\s*\{\[([^]]+)\]', block):
         xkb[key] = chr(int(sym[1:], 16)) if re.fullmatch(r'U[0-9A-F]+', sym) else IBus.keyval_to_unicode(IBus.keyval_from_name(sym))
 common = expected.keys() & xkb.keys()
 diff = sorted(k for k in common if expected[k] != xkb[k])
-assert diff == sorted(['F', 'H', 'K', *'0123456789']), diff
+assert diff == ['F'], diff
 print(f'XKB: {len(xkb)} Normal/Shift positions; {len(common)} common, '
       f'{len(common)-len(diff)} exact, differences={diff}; grave is deferred, Space inherited')
 with sqlite3.connect(args.database.resolve().as_uri() + '?mode=ro', uri=True) as conn:

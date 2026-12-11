@@ -39,7 +39,7 @@ xkb_symbols "default" {
     key <AC05> { [ U103D, U1082, g, G ] };
     key <AC06> { [ U1089, U1036, h, H ] };
     key <AC07> { [ U1087, U1086, j, J ] };
-    key <AC08> { [ U102F, U1012, k, K ] };
+    key <AC08> { [ U102F, UA9E6, k, K ] };
     key <AC09> { [ U1030, U108A, l, L ] };
     key <AC10> { [ U1088, U1038, semicolon, colon ] };
     key <AC11> { [ apostrophe, quotedbl ] };

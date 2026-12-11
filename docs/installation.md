@@ -44,13 +44,18 @@ In a fresh IBus-enabled session, select **Shan Standard** or run:
 ibus engine table:shan-standard
 ```
 
-The [table](../scripts/shn/ibus-table/shan-standard.txt) follows Ours-Uni-Team's [OU-Shan fixed bindings](https://github.com/kokoye2007/keymagic-keyboards/blob/1b00a0fb251c916c1f60c11c00a8db19eb8a488d/Ours/OU-Shan.kms) on US key positions, with one deliberate change: the digit row types Shan digits U+1090 through U+1099. Type `u`, then `a` for U+1075 U+1031. Space and backtick pass through. Vowels commit immediately without temporary U+200B markers. Contextual reordering, backtick shortcuts and smart Backspace are not implemented.
+The [table](../scripts/shn/ibus-table/shan-standard.txt) follows Ours-Uni-Team's [OU-Shan fixed bindings](https://github.com/kokoye2007/keymagic-keyboards/blob/1b00a0fb251c916c1f60c11c00a8db19eb8a488d/Ours/OU-Shan.kms) on US key positions. Type `u`, then `a` for U+1075 U+1031. Space and backtick pass through. Vowels commit immediately without temporary U+200B markers. Contextual reordering, backtick shortcuts and smart Backspace are not implemented.
 
-| US key | Shan Standard IBus | System XKB `mm(shn)` |
-| --- | --- | --- |
-| Shift+F | U+1082 U+103A | U+1082 |
-| Shift+K | U+A9E6 | U+1012 |
-| `0`–`9` | Shan digits U+1090–U+1099 | ASCII `0`–`9` |
+Three mappings differ from the upstream `mm(shn)` variant, deliberately:
+
+| US key | Ours | Upstream `mm(shn)` | Why |
+| --- | --- | --- | --- |
+| `0`–`9` | Shan digits U+1090–U+1099 | ASCII `0`–`9` | Shan has its own digits; OU-Shan only exposes them behind a grave prefix. |
+| Shift+H | U+1036 ံ (SIGN ANUSVARA) | U+1037 ့ (SIGN DOT BELOW) | Shan uses anusvara here; the upstream port kept the Burmese dot-below. |
+| Shift+K | U+A9E6 ꧦ (SHAN REDUPLICATION) | U+1012 ဒ (LETTER DA) | Shan-specific mark; `U+1012` is a Burmese consonant and was wrong upstream. |
+
+Shift+F (U+1082 U+103A) remains IBus-only: one XKB keysym cannot emit two code
+points.
 
 See the [Shan typing guide](../dev/keyboards/ibus/shn/README.md) and [layout preview](../dev/keyboards/ibus/shn/layout.png) for both layers. The [knowledge notes](../.knowledge/shn/ibus/RESEARCH.md) record source hashes, comparisons, and verification commands.
 

@@ -35,19 +35,26 @@ system `mm` keyboard untouched. Remove it with
 ## IBus
 
 The IBus table follows Ours-Uni-Team's OU-Shan layout, with the same Shan
-digit row. It differs from the XKB port at three Shift keys:
-
-| Key | IBus | XKB `mm(shn)` |
-|---|---|---|
-| Shift+F | `U+1082 U+103A` | `U+1082` |
-| Shift+K | `U+A9E6` | `U+1012` |
-
-Shift+H is `U+1036` in both.
+digit row.
 
 Install with `./run` (choose `2`, then `6`) or
 `bash installers/install-specific.sh shan`. See the
 [IBus typing guide](ibus/shn/README.md) for typing order, the verified
 screenshot, and limitations (no contextual reordering or smart Backspace).
+
+## Deviations from upstream `mm(shn)`
+
+Both the XKB layout and the IBus table in this repository change three mappings
+from the xkeyboard-config `mm(shn)` variant. Each is deliberate.
+
+| US key | Ours | Upstream `mm(shn)` | Why |
+|---|---|---|---|
+| `0`–`9` | Shan digits `U+1090`–`U+1099` | ASCII `0`–`9` | Shan has its own digits. OU-Shan exposes them only behind a grave prefix; typing a number should give the Shan digit directly. |
+| Shift+H | `U+1036` ံ | `U+1037` ့ | `U+1036` is MYANMAR SIGN ANUSVARA; `U+1037` is MYANMAR SIGN DOT BELOW. Shan uses anusvara here. |
+| Shift+K | `U+A9E6` ꧦ | `U+1012` ဒ | `U+A9E6` is MYANMAR MODIFIER LETTER SHAN REDUPLICATION. `U+1012` is MYANMAR LETTER DA, a Burmese consonant; upstream had it wrong. |
+
+The only remaining IBus/XKB difference is Shift+F (`U+1082 U+103A`), a
+two-code-point output that one XKB keysym cannot represent.
 
 ## Notes
 

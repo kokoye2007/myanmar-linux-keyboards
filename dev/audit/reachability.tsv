@@ -123,7 +123,7 @@ U+100E	AE02:shift:num0	-	AB03:shift:num0	TLDE:shift:num0	-	-	-
 U+100F	AD10:shift:num0	-	-	AD10:shift:num0	-	-	-
 U+1010	AD02:normal:num0	AD02:normal:num0	AD02:normal:num0	AD02:normal:num0	AD02:normal:num0	-	-
 U+1011	AB02:normal:num0	AB02:normal:num0	AB02:normal:num0	AB02:normal:num0	AB02:normal:num0	-	-
-U+1012	AC08:shift:num0	AC01:normal:num0	AD01:shift:num0	AC08:shift:num0	AC08:shift:num0	-	-
+U+1012	AC08:shift:num0	AC01:normal:num0	AD01:shift:num0	AC08:shift:num0	-	-	-
 U+1013	AC09:shift:num0	-	-	AC09:shift:num0	-	-	-
 U+1014	AD03:normal:num0	AD03:normal:num0	AD03:normal:num0	AD03:normal:num0	-	-	-
 U+1015	AD06:normal:num0	AD06:normal:num0	AD06:normal:num0	AD06:normal:num0	AD06:normal:num0	-	-
@@ -318,6 +318,7 @@ U+2212	-	-	-	AE11:normal:num0	-	-	-
 U+2606	AD12:normal:num0	AD12:shift:num0	-	-	-	-	-
 U+A9E0	-	-	-	-	AB03:shift:num0	-	-
 U+A9E3	-	-	-	-	AD03:shift:num0	-	-
+U+A9E6	-	-	-	-	AC08:shift:num0	-	-
 U+AA61	-	-	-	-	AD01:shift:num0	-	-
 U+AA6A	-	-	-	-	AB02:shift:num0	-	-
 U+AA6E	-	-	-	-	AB04:shift:num0	-	-

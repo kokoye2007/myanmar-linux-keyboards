@@ -2303,7 +2303,7 @@ shn	AC04	33	41	AC04	shift	0	2	U1082	U+1082	text
 shn	AC05	34	42	AC05	shift	0	2	U1082	U+1082	text
 shn	AC06	35	43	AC06	shift	0	2	U1036	U+1036	text
 shn	AC07	36	44	AC07	shift	0	2	U1086	U+1086	text
-shn	AC08	37	45	AC08	shift	0	2	U1012	U+1012	text
+shn	AC08	37	45	AC08	shift	0	2	UA9E6	U+A9E6	text
 shn	AC09	38	46	AC09	shift	0	2	U108A	U+108A	text
 shn	AC10	39	47	AC10	shift	0	2	U1038	U+1038	text
 shn	AC11	40	48	AC11	shift	0	2	quotedbl	U+0022	text
@@ -2519,7 +2519,7 @@ shn	AC04	33	41	AC04	shift	1	2	U1082	U+1082	text
 shn	AC05	34	42	AC05	shift	1	2	U1082	U+1082	text
 shn	AC06	35	43	AC06	shift	1	2	U1036	U+1036	text
 shn	AC07	36	44	AC07	shift	1	2	U1086	U+1086	text
-shn	AC08	37	45	AC08	shift	1	2	U1012	U+1012	text
+shn	AC08	37	45	AC08	shift	1	2	UA9E6	U+A9E6	text
 shn	AC09	38	46	AC09	shift	1	2	U108A	U+108A	text
 shn	AC10	39	47	AC10	shift	1	2	U1038	U+1038	text
 shn	AC11	40	48	AC11	shift	1	2	quotedbl	U+0022	text

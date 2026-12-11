@@ -10,17 +10,22 @@ Blue keys have table entries; gray keys pass through. A dotted circle supports c
 
 A standalone XKB layout is also available as `shn`; install it with `sudo ./installers/xkb/install-standalone-xkb.sh shn` or select `1` (XKB) then `5` in `./run`. It is ported from the system `mm(shn)` variant with the digit row changed to Shan digits U+1090–U+1099.
 
-## Key differences from XKB
+## Deviations from upstream `mm(shn)`
 
-| US key | This IBus table | Installed XKB mm(shn) |
-|---|---|---|
-| Shift+F | U+1082 U+103A | U+1082 |
-| Shift+K | U+A9E6 | U+1012 |
+This table follows Ours-Uni-Team's OU-Shan layout. Three mappings differ from
+the XKB variant shipped with xkeyboard-config; each is deliberate.
 
-Shift+H is U+1036 in both this table and `mm(shn)`.
-| `0`–`9` | Shan digits U+1090–U+1099 | ASCII `0`–`9` |
+| US key | This table | Upstream `mm(shn)` | Why |
+|---|---|---|---|
+| `0`–`9` | Shan digits `U+1090`–`U+1099` | ASCII `0`–`9` | Shan has its own digits (MYANMAR SHAN DIGIT ZERO…NINE). OU-Shan only exposes them behind its grave prefix (`\` then digit); a Shan user typing a number expects the Shan digit directly, so the table puts them on the base digit row. |
+| Shift+H | `U+1036` ံ | `U+1037` ့ | `U+1036` is MYANMAR SIGN ANUSVARA, `U+1037` is MYANMAR SIGN DOT BELOW. OU-Shan maps Shift+H to anusvara, which is the mark Shan uses here. The XKB port carried the Burmese dot-below by accident. |
+| Shift+K | `U+A9E6` ꧦ | `U+1012` ဒ | `U+A9E6` is MYANMAR MODIFIER LETTER SHAN REDUPLICATION, a Shan-specific character. `U+1012` is MYANMAR LETTER DA, a Burmese consonant with no Shan role; upstream `mm(shn)` had it wrong. |
 
-Press Shift+F once to enter both code points. The table follows OU-Shan on these keys. The digit row deliberately departs from both OU-Shan and XKB: `0`–`9` type Shan digits U+1090–U+1099.
+The standalone XKB layout in this repository applies the same three changes, so
+`mm(shn)` from our installer and the IBus table now agree.
+
+Shift+F (`U+1082 U+103A`) is the one remaining difference: it emits two code
+points, which a single XKB keysym cannot express.
 
 ## Typing check
 
