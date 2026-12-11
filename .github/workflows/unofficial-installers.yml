@@ -75,6 +75,8 @@ jobs:
         run: |
           ../installers/unofficial/rpm/build-rpm.sh
           find rpmbuild/RPMS -name '*.rpm' -exec cp {} . \;
+          # The spec tarball is a build input, not a user artifact.
+          rm -f myanmar-xkb-unofficial-*.tar.gz
 
       - name: Build Arch package (tarball only)
         working-directory: dist
