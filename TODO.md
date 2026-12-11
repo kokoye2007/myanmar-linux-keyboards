@@ -13,6 +13,18 @@
 
 ## Installer
 
+### Unofficial system-wide installer (planned)
+
+Design: [REF-unofficial-installer.md](REF-unofficial-installer.md). Modifies
+distro-owned XKB files; must back up before touching anything.
+
+- [ ] Bash installer: `--root` staging, backup check, atomic replace, `--uninstall` restore.
+- [ ] Debian package: `preinst` backup, `postinst` replace, `prerm` delete, `postrm` restore or reinstall `xkb-data`.
+- [ ] RPM package: `%pre` backup, `%post` replace, `%preun` delete, `%postun` restore or reinstall `xkeyboard-config`.
+- [ ] Arch `PKGBUILD` + `.INSTALL` hooks and local signed repo.
+- [ ] Tests: fake-root install/remove, backup idempotency, missing-backup fallback, XML + `xkbcomp` validation.
+- [ ] Document upgrade behaviour (distro update overwrites patched files).
+
 - [x] Add a layout selector for the terminal (interactive menu or layout codes).
 - [x] Add optional GNOME input-source addition (`--desktop`).
 - [x] Add optional GNOME switch-input-source shortcut (`--shortcut KEYS`).
