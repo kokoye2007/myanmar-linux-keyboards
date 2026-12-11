@@ -29,7 +29,11 @@ distro-owned XKB files; must back up before touching anything.
 - [ ] Test the RPM and Arch packages on their native distros (built and syntax-checked only).
 - [ ] Audit fixes (see REPORT-unofficial-installer-audit.md): prerm/postrm restore swap, atomic symbol append, backup sha verification, `$1` phase dispatch and purge handling, third-party modification detection.
 - [ ] Add apt/dnf upgrade hooks (Arch hook done) — release blocker per REPORT-unofficial-installer-plan-review.md.
-- [ ] Record payload provenance (xkeyboard-config commit hash) and single-source the package version.
+- [x] Record payload provenance (xkeyboard-config commit hash) and single-source the package version.
+- [x] One-line bootstrap installer with OS/version detection and package fallback.
+- [x] GitHub Actions: shellcheck, three regressions, build deb/rpm, attach to release.
+- [x] RST user install guide (`docs/unofficial-install.rst`).
+- [ ] Publish a first tagged release so the bootstrap can fetch packages.
 
 - [x] Add a layout selector for the terminal (interactive menu or layout codes).
 - [x] Add optional GNOME input-source addition (`--desktop`).

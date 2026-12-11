@@ -1,0 +1,111 @@
+name: Unofficial installers
+
+on:
+  push:
+    branches: [unofficial-installer]
+    tags: ['v*']
+  pull_request:
+    paths:
+      - 'installers/unofficial/**'
+      - '.github/workflows/unofficial-installers.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    name: Test installers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install test dependencies
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xmllint shellcheck
+
+      - name: Shellcheck
+        run: |
+          shellcheck -x -P installers/unofficial \
+            installers/unofficial/lib-myanmar-xkb.sh \
+            installers/unofficial/install-xkb-system.sh \
+            installers/unofficial/bootstrap.sh \
+            installers/unofficial/arch/hook/myanmar-xkb-reapply \
+            installers/unofficial/tools/generate-payload.sh
+
+      - name: Bash installer regression
+        run: bash installers/unofficial/tests/test-installer.sh
+
+      - name: Debian lifecycle regression
+        run: bash installers/unofficial/tests/test-deb.sh
+
+      - name: Bootstrap regression
+        run: bash installers/unofficial/tests/test-bootstrap.sh
+
+  build:
+    name: Build packages
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install packaging tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rpm
+
+      - name: Read version
+        id: v
+        run: echo "version=$(cat installers/unofficial/VERSION)" >> "$GITHUB_OUTPUT"
+
+      - name: Build .deb
+        run: |
+          mkdir -p dist
+          cd dist
+          ../installers/unofficial/debian/build-deb.sh
+
+      - name: Build .rpm
+        run: |
+          cd dist
+          ../installers/unofficial/rpm/build-rpm.sh
+          find rpmbuild/RPMS -name '*.rpm' -exec cp {} . \;
+
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum myanmar-xkb-unofficial_*_all.deb myanmar-xkb-unofficial-*.rpm > SHA256SUMS
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages
+          path: |
+            dist/*.deb
+            dist/*.rpm
+            dist/SHA256SUMS
+          if-no-files-found: error
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.deb
+            dist/*.rpm
+            dist/SHA256SUMS
+          generate_release_notes: true
+
+  publish-branch:
+    name: Tag check
+    runs-on: ubuntu-latest
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    steps:
+      - name: Verify tag matches VERSION
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          tag=${GITHUB_REF_NAME#v}
+          ver=$(cat installers/unofficial/VERSION)
+          if [ "$tag" != "$ver" ]; then
+            echo "tag v$tag does not match VERSION $ver" >&2
+            exit 1
+          fi

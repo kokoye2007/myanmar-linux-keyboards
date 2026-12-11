@@ -43,6 +43,12 @@ if [ "${XKB_ROOT%/}" != "" ] && [ ! -d "${XKB_ROOT%/}/usr/share/X11/xkb" ]; then
     die "no XKB tree under ${XKB_ROOT%/}; point --root at a staged root"
 fi
 
+# Platform check before touching anything: we need the XKB files and a known
+# package family to give correct recovery advice.
+if [ "$uninstall" != true ]; then
+    preflight || die "preflight failed; nothing was changed"
+fi
+
 if [ "$uninstall" = true ]; then
     if restore_all; then
         log "restored original XKB files"
@@ -50,9 +56,7 @@ if [ "$uninstall" = true ]; then
         rc=$?
         if [ "$rc" = 2 ]; then
             log "no backups found; reinstall the distro package instead:"
-            log "  Debian/Ubuntu: apt-get install --reinstall xkb-data"
-            log "  Fedora/RHEL:   dnf reinstall xkeyboard-config"
-            log "  Arch:          pacman -S xkeyboard-config"
+            log "  $(reinstall_hint)"
             exit 1
         fi
         die "restore failed"

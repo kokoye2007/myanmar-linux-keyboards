@@ -22,6 +22,17 @@ Originals are copied once to `/var/backups/myanmar-xkb/` as `*.orig` and never
 overwritten, so a second install cannot destroy the pristine file. The patch is
 applied in place and is idempotent: already-present variants are skipped.
 
+## One-line install
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/unofficial-installer/installers/unofficial/bootstrap.sh | sudo sh
+```
+
+Detects the distribution and version, installs the `.deb` or `.rpm` from the
+latest release, and falls back to the file patcher on Arch or unknown systems.
+No git clone. Options after `sh -s --`: `--source`, `--version V`, `--dry-run`,
+`--yes`, `--uninstall`. User documentation: [docs/unofficial-install.rst](../../docs/unofficial-install.rst).
+
 ## Bash installer
 
 ```sh

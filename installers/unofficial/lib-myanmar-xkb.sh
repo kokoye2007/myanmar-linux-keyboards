@@ -199,3 +199,93 @@ patch_xkb() {
     done
     return 0
 }
+
+# --- platform detection -------------------------------------------------------
+
+# os_id -> lowercase distro id from /etc/os-release, or "unknown"
+os_id() {
+    if [ -r /etc/os-release ]; then
+        # shellcheck disable=SC1091
+        (. /etc/os-release; printf '%s' "${ID:-unknown}")
+    elif [ -r /etc/lsb-release ]; then
+        # shellcheck disable=SC1091
+        (. /etc/lsb-release; printf '%s' "${DISTRIB_ID:-unknown}" | tr '[:upper:]' '[:lower:]')
+    else
+        printf 'unknown'
+    fi
+}
+
+os_like() {
+    if [ -r /etc/os-release ]; then
+        # shellcheck disable=SC1091
+        (. /etc/os-release; printf '%s' "${ID_LIKE:-}")
+    fi
+}
+
+os_version() {
+    if [ -r /etc/os-release ]; then
+        # shellcheck disable=SC1091
+        (. /etc/os-release; printf '%s' "${VERSION_ID:-unknown}")
+    else
+        printf 'unknown'
+    fi
+}
+
+# package_family -> deb | rpm | pacman | unknown
+package_family() {
+    id=$(os_id); like=$(os_like)
+    case "$id $like" in
+        *debian*|*ubuntu*|*linuxmint*|*pop*|*elementary*|*kali*|*raspbian*|*devuan*) printf deb ;;
+        *fedora*|*rhel*|*centos*|*rocky*|*almalinux*|*ol*|*amzn*|*opensuse*|*suse*|*mageia*) printf rpm ;;
+        *arch*|*manjaro*|*endeavouros*|*garuda*) printf pacman ;;
+        *)
+            if command -v dpkg >/dev/null 2>&1; then printf deb
+            elif command -v rpm >/dev/null 2>&1; then printf rpm
+            elif command -v pacman >/dev/null 2>&1; then printf pacman
+            else printf unknown
+            fi ;;
+    esac
+}
+
+# xkb_package -> owning distro package name for symbols/mm
+xkb_package() {
+    case $(package_family) in
+        deb) printf xkb-data ;;
+        rpm|pacman) printf xkeyboard-config ;;
+        *) printf xkb-data ;;
+    esac
+}
+
+reinstall_hint() {
+    pkg=$(xkb_package)
+    case $(package_family) in
+        deb) printf 'apt-get install --reinstall %s' "$pkg" ;;
+        rpm) printf 'dnf reinstall %s' "$pkg" ;;
+        pacman) printf 'pacman -S %s' "$pkg" ;;
+        *) printf 'reinstall %s with your package manager' "$pkg" ;;
+    esac
+}
+
+# preflight -> prints platform info; returns 1 if XKB tree is missing or the
+# package family is unsupported.
+preflight() {
+    id=$(os_id); ver=$(os_version); fam=$(package_family)
+    log "platform: ${id} ${ver} (${fam})"
+    if [ ! -d "$XKB_PREFIX" ]; then
+        log "missing XKB tree: $XKB_PREFIX"
+        log "install it first: $(reinstall_hint)"
+        return 1
+    fi
+    for f in symbols/mm rules/base.xml rules/evdev.xml; do
+        if [ ! -f "$XKB_PREFIX/$f" ]; then
+            log "missing $XKB_PREFIX/$f"
+            log "install it first: $(reinstall_hint)"
+            return 1
+        fi
+    done
+    case $fam in
+        deb|rpm|pacman) : ;;
+        *) log "unrecognised distribution; generic file patching will be used" ;;
+    esac
+    return 0
+}
