@@ -25,7 +25,7 @@ ln -s "$repo" "$tmp/release tree"
 run="$tmp/release tree/run"
 for ui in cli gui; do
     args=(); [[ $ui == cli ]] || args=(-g)
-    for choice in ibus:blk xkb:kjp xkb:ksw xkb:pwo xkb:blk xkb:shn xkb:ctd ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context ibus:shn ibus:ctd; do
+    for choice in ibus:blk xkb:kjp xkb:ksw xkb:pwo xkb:blk xkb:shn xkb:ctd xkb:lus ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context ibus:shn ibus:ctd; do
         backend=${choice%:*}; code=${choice#*:}
         rm -rf -- "$DESTDIR"
         printf '%s\n' "$backend" "$code" | "$run" "${args[@]}"
@@ -35,6 +35,12 @@ for ui in cli gui; do
             if [[ $code == ctd ]]; then
                 grep -q 'U11AD5' "$share/${expected[0]}"
                 grep -q 'Chin (Pau Cin Hau)' "$share/${expected[0]}"
+            fi
+            if [[ $code == lus ]]; then
+                grep -q 'U1E6D' "$share/${expected[0]}"
+                grep -q 'U00E2' "$share/${expected[0]}"
+                grep -q 'U20B9' "$share/${expected[0]}"
+                grep -q 'Mizo' "$share/${expected[0]}"
             fi
             if [[ $code == shn ]]; then
                 grep -q 'U1091' "$share/${expected[0]}"
@@ -146,7 +152,7 @@ grep -Fq '7) ctd' "$tmp/menu"
 [[ -s $DESTDIR/usr/share/ibus-table/tables/ctd.db ]]
 [[ -s $DESTDIR/usr/share/ibus-table/icons/ctd.png ]]
 rm -rf -- "$DESTDIR"
-if printf '1\n7\n' | "$run"; then exit 1; fi
+if printf '1\n8\n' | "$run"; then exit 1; fi
 [[ ! -e $DESTDIR ]]
 printf '#!/bin/sh\nexit 1\n' > "$tmp/bin/ibus-table-createdb"
 chmod +x "$tmp/bin/ibus-table-createdb"

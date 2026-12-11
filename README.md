@@ -44,6 +44,7 @@ Most people want **both** — the default install does that. They do not conflic
 | `blk` | Pa'o Karen | Pa'O | XKB + IBus |
 | `shn` | Shan | Shan Standard | XKB + IBus |
 | `ctd` | Tedim Chin (Pau Cin Hau) | Chin (Pau Cin Hau) | XKB + IBus |
+| `lus` | Mizo (Lushai) | Mizo | XKB only |
 
 <details>
 <summary><b>Eastern Pwo Karen</b> (<code>kjp</code>) — layout and keys</summary>
@@ -90,6 +91,18 @@ Right Alt+2 → Pa'O digit two (U+116D2) · Shift+R → ၎
 </details>
 
 <details>
+<summary><b>Mizo</b> (<code>lus</code>) — layout and keys</summary>
+
+![Mizo layout](dev/keyboards/one-page/lus.png)
+
+US QWERTY; AltGr adds ṭ Ṭ (U+1E6D/U+1E6C), â ê î ô û and capitals, and ₹ on AltGr+4.
+XKB only — no IBus engine.
+
+[Layout guide](dev/keyboards/LUS.md)
+
+</details>
+
+<details>
 <summary><b>Chin (Pau Cin Hau)</b> (<code>ctd</code>) — layout and keys</summary>
 
 Pau Cin Hau script on US physical keys, Unicode U+11AC0–U+11AF8. Needs a font
@@ -119,7 +132,7 @@ Installing does not switch your keyboard.
 **XKB** — add the layout in your desktop's keyboard settings, or run:
 
 ```sh
-setxkbmap -layout mm -variant kjp    # or ksw, pwo, blk, shn, ctd
+setxkbmap -layout mm -variant kjp    # or ksw, pwo, blk, shn, ctd, lus
 ```
 
 **IBus** — start a fresh IBus session, then pick the engine in your input-method

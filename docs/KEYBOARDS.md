@@ -16,6 +16,7 @@ settings. All are variants of the Burmese (`mm`) layout.
 | [`blk`](https://iso639-3.sil.org/code/blk) | Pa'o Karen | Pa'O | `mm(blk)` |
 | [`shn`](https://iso639-3.sil.org/code/shn) | Shan | Shan Standard | `mm(shn)` |
 | [`ctd`](https://iso639-3.sil.org/code/ctd) | Tedim Chin (Pau Cin Hau) | Chin (Pau Cin Hau) | `mm(ctd)` |
+| [`lus`](https://iso639-3.sil.org/code/lus) | Mizo (Lushai) | Mizo | `mm(lus)` |
 
 ## IBus engines
 
@@ -42,3 +43,5 @@ direct `table:western-pwo-karen` keeps typed order.
 - `kar` (Karen, collective) also appears in the metadata of the Karen tables.
 - Pau Cin Hau uses Unicode U+11AC0–U+11AF8 and needs a font that covers it
   (`fonts-noto-core` on Debian/Ubuntu).
+- Mizo is **XKB-only**: AltGr adds ṭ/Ṭ, â ê î ô û (and capitals), and ₹ on
+  AltGr+4. There is no IBus engine for it.

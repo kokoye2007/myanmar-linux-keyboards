@@ -12,6 +12,7 @@ Selected with `setxkbmap -layout mm -variant <code>` or the desktop input settin
 | `blk` | Pa'o Karen | Pa'O | `mm(blk)` |
 | `shn` | Shan | Shan Standard | `mm(shn)` |
 | `ctd` | Tedim Chin (Pau Cin Hau) | Chin (Pau Cin Hau) | `mm(ctd)` |
+| `lus` | Mizo (Lushai) | Mizo | `mm(lus)` |
 
 ## Packages
 

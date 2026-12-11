@@ -3,7 +3,7 @@
 `table:ctd` — a direct IBus table for the Pau Cin Hau script (Tedim Chin),
 Unicode U+11AC0–U+11AF8, on US physical keys.
 
-![Pau Cin Hau reference](../../one-page/ctd.png)
+![Pau Cin Hau layout](layout.png)
 
 ## Install and activate
 

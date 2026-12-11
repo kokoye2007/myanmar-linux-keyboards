@@ -34,6 +34,8 @@ emit_block() {
     emit_block blk
     printf '\n'
     emit_block ctd
+    printf '\n'
+    emit_block lus
 } > "$root/payload/symbols-variants.txt"
 
 cat > "$root/payload/variants.xml" <<'XML'
@@ -92,6 +94,17 @@ cat > "$root/payload/variants.xml" <<'XML'
             </languageList>
           </configItem>
         </variant>
+        <variant>
+          <configItem>
+            <name>lus</name>
+            <!-- Keyboard indicator for Mizo layouts -->
+            <shortDescription>lus</shortDescription>
+            <description>Mizo</description>
+            <languageList>
+              <iso639Id>lus</iso639Id>
+            </languageList>
+          </configItem>
+        </variant>
 XML
 
 cat > "$root/payload/variants.lst" <<'LST'
@@ -100,6 +113,7 @@ cat > "$root/payload/variants.lst" <<'LST'
   ksw             mm: S'gaw Karen
   blk             mm: Pa'O
   ctd             mm: Chin (Pau Cin Hau)
+  lus             mm: Mizo
 LST
 
 commit=$(git -C "$xkc" rev-parse --short "$ref")

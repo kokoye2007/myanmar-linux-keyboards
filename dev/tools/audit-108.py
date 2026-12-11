@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'dev/audit'
-LAYOUTS = ('kjp', 'ksw', 'pwo', 'blk', 'shn', 'ctd')
+LAYOUTS = ('kjp', 'ksw', 'pwo', 'blk', 'shn', 'ctd', 'lus')
 # Linux input-event codes, NOT XKB keycodes. Enumerate in kernel code order.
 KEYS = '''ESC AE01 AE02 AE03 AE04 AE05 AE06 AE07 AE08 AE09 AE10 AE11 AE12 BKSP
 TAB AD01 AD02 AD03 AD04 AD05 AD06 AD07 AD08 AD09 AD10 AD11 AD12 RTRN LCTL
@@ -98,14 +98,14 @@ def main():
              'level', 'keysym', 'utf32', 'kind']]
     reach = defaultdict(dict)
     for layout in LAYOUTS:
-        variant = 'default' if layout in ('blk', 'shn', 'ctd') else layout
+        variant = 'default' if layout in ('blk', 'shn', 'ctd', 'lus') else layout
         source = f'''xkb_keymap {{ xkb_keycodes {{ include "evdev+aliases(qwerty)" }};
             xkb_types {{ include "complete" }}; xkb_compat {{ include "complete" }};
             xkb_symbols {{ include "pc(pc105)+{layout}({variant})+inet(evdev)" }}; }};'''
         km = compile_map(ctx, source.encode(), 1, 0)
         if not km:
             raise SystemExit(f'compilation failed: {layout}')
-        layers = ['normal', 'shift'] + (['altgr', 'shift+altgr'] if layout == 'blk' else [])
+        layers = ['normal', 'shift'] + (['altgr', 'shift+altgr'] if layout in ('blk', 'lus') else [])
         for lock in (0, 1):
             for layer in layers:
                 state = new_state(km)

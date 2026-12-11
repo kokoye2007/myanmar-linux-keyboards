@@ -53,3 +53,14 @@
             </languageList>
           </configItem>
         </variant>
+        <variant>
+          <configItem>
+            <name>lus</name>
+            <!-- Keyboard indicator for Mizo layouts -->
+            <shortDescription>lus</shortDescription>
+            <description>Mizo</description>
+            <languageList>
+              <iso639Id>lus</iso639Id>
+            </languageList>
+          </configItem>
+        </variant>

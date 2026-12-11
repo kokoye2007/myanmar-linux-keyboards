@@ -12,6 +12,7 @@ Five standalone XKB layouts are available for Karen, Pa'O and Shan. The one-page
 | Pa'O | `blk` | [Guide](PAO.md) | [PNG](one-page/blk.png) | [JPG](one-page/blk.jpg) |
 | Shan Standard | `shn` | [Guide](SHAN.md) · [IBus](ibus/shn/README.md) | [PNG](ibus/shn/layout.png) | — |
 | Chin (Pau Cin Hau) | `ctd` | [Guide](CTD.md) · [IBus](ibus/ctd/README.md) | [PNG](one-page/ctd.png) | [JPG](one-page/ctd.jpg) |
+| Mizo (Lushai) | `lus` | [Guide](LUS.md) | [PNG](one-page/lus.png) | [JPG](one-page/lus.jpg) |
 
 Read the Tecla panels from top to bottom: Normal, Shift, and, for Pa'O, AltGr. The individual screenshots beside this README are the inputs to the one-page guides. Rebuild the PNG and JPG versions from the repository root with `python3 dev/tools/render-karen-layouts.py --one-page`. Rebuild the Shan IBus preview with `python3 dev/tools/render-western-pwo-ibus.py --layout shn`.
 

@@ -6,7 +6,7 @@ source "$repo/installers/xkb/lib-xkb-common.sh"
 usage() {
     printf '%s\n' 'Usage: ./run [-g | --gui]' \
         'Choose an input method, then keyboards by menu number, code, or name.' \
-        'XKB: kjp ksw pwo blk shn ctd. IBus: kjp ksw pwo blk shn ctd (direct), pwo-context (contextual).' \
+        'XKB: kjp ksw pwo blk shn ctd lus. IBus: kjp ksw pwo blk shn ctd (direct), pwo-context (contextual).' \
         'Set DESTDIR to install under a staging directory without elevation.'
 }
 gui=false
@@ -100,6 +100,7 @@ for code in "${codes[@]}"; do
         xkb:blk) detail="Right Alt + number types Pa'O digits." ;;
         xkb:shn) detail='Digit row types Shan digits U+1090-U+1099.' ;;
         xkb:ctd) detail='Pau Cin Hau (Tedim Chin) on US physical keys.' ;;
+        xkb:lus) detail='Mizo on US keys; AltGr adds t-dot and circumflex vowels.' ;;
         ibus:blk) detail="Direct key output, no AltGr layer; use XKB for Right Alt + number Pa'O digits." ;;
         ibus:shn) detail='OU-Shan; Shift+F types U+1082 U+103A. No contextual reordering.' ;;
         ibus:ctd) detail='Pau Cin Hau (Tedim Chin) direct table, Unicode U+11AC0-U+11AF8.' ;;

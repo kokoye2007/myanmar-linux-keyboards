@@ -4,6 +4,9 @@ Notable changes to the keyboards and installers are recorded here.
 
 ## Unreleased
 
+- Added Mizo (ISO 639-3 `lus`) as XKB variant `mm(lus)`. US QWERTY on levels 1–2;
+  AltGr adds ṭ/Ṭ, the circumflex vowels, and ₹ on AltGr+4. XKB-only.
+
 - Added Pau Cin Hau (Tedim Chin, ISO 639-3 `ctd`) as XKB variant `mm(ctd)` and
   IBus engine `table:ctd`, ported from the MIT-licensed Keyman keyboard.
 
