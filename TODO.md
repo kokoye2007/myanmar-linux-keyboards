@@ -25,7 +25,10 @@ distro-owned XKB files; must back up before touching anything.
 - [x] Tests: fake-root install/remove, backup idempotency, missing-backup fallback, XML + `xkbcomp` validation.
 - [x] Document upgrade behaviour (distro update overwrites patched files).
 - [ ] Add a pacman/apt/dnf hook so distro upgrades re-apply the patch automatically.
-- [ ] Test the RPM and Arch packages on their native distros.
+- [ ] Test the RPM and Arch packages on their native distros (built and syntax-checked only).
+- [ ] Audit fixes (see REPORT-unofficial-installer-audit.md): prerm/postrm restore swap, atomic symbol append, backup sha verification, `$1` phase dispatch and purge handling, third-party modification detection.
+- [ ] Add upgrade re-application hook (pacman hook, apt Post-Invoke, dnf plugin) — release blocker per REPORT-unofficial-installer-plan-review.md.
+- [ ] Record payload provenance (xkeyboard-config commit hash) and single-source the package version.
 
 - [x] Add a layout selector for the terminal (interactive menu or layout codes).
 - [x] Add optional GNOME input-source addition (`--desktop`).
