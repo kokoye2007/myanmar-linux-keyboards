@@ -63,6 +63,9 @@ jobs:
         id: v
         run: echo "version=$(cat installers/unofficial/VERSION)" >> "$GITHUB_OUTPUT"
 
+      - name: Create dist
+        run: mkdir -p dist
+
       - name: Build .deb
         working-directory: dist
         run: ../installers/unofficial/debian/build-deb.sh
