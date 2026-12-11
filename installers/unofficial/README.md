@@ -2,7 +2,7 @@
 
 These install the Karen, Pa'o, and Shan variants system-wide by patching the
 installed XKB files, for systems where waiting for an upstream release is not
-practical. Design and backup policy: [REF-unofficial-installer.md](../../REF-unofficial-installer.md).
+practical. Design and backup policy: [unofficial-installer-design.md](../../docs/ref/unofficial-installer-design.md).
 
 > **Unofficial.** These tools modify files owned by `xkb-data` (Debian/Ubuntu)
 > or `xkeyboard-config` (Fedora/RHEL/Arch). A distro update overwrites the patch;

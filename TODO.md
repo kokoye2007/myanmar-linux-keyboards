@@ -15,7 +15,7 @@
 
 ### Unofficial system-wide installer
 
-Design: [REF-unofficial-installer.md](REF-unofficial-installer.md). Modifies
+Design: [unofficial-installer-design.md](docs/ref/unofficial-installer-design.md). Modifies
 distro-owned XKB files; must back up before touching anything.
 
 - [x] Bash installer: `--root` staging, backup check, atomic replace, `--uninstall` restore.
@@ -27,15 +27,15 @@ distro-owned XKB files; must back up before touching anything.
 - [x] Arch pacman hook re-applies the patch after xkeyboard-config upgrades.
 - [ ] Add apt/dnf hooks so Debian and RPM upgrades re-apply the patch automatically.
 - [ ] Test the RPM and Arch packages on their native distros (built and syntax-checked only).
-- [ ] Audit fixes (see REPORT-unofficial-installer-audit.md): prerm/postrm restore swap, atomic symbol append, backup sha verification, `$1` phase dispatch and purge handling, third-party modification detection.
-- [ ] Add apt/dnf upgrade hooks (Arch hook done) — release blocker per REPORT-unofficial-installer-plan-review.md.
+- [ ] Audit fixes (see docs/ref/unofficial-installer-audit.md): prerm/postrm restore swap, atomic symbol append, backup sha verification, `$1` phase dispatch and purge handling, third-party modification detection.
+- [ ] Add apt/dnf upgrade hooks (Arch hook done) — release blocker per docs/ref/unofficial-installer-plan-review.md.
 - [x] Record payload provenance (xkeyboard-config commit hash) and single-source the package version.
 - [x] One-line bootstrap installer with OS/version detection and package fallback.
 - [x] GitHub Actions: shellcheck, three regressions, build deb/rpm, attach to release.
 - [x] RST user install guide (`docs/unofficial-install.rst`).
 - [x] Publish tagged releases so the bootstrap can fetch packages (xkb-v1.0.0, ibus-v1.0.0).
 - [x] Fix bootstrap tag/asset mismatch (BUG-1), rpmbuild dbpath (BUG-2), IBus RPM staging (BUG-4).
-- [x] Split releases into independent XKB and IBus streams (BUG-3); see docs/PLAN-xkb-ibus-releases.md.
+- [x] Split releases into independent XKB and IBus streams (BUG-3); see docs/ref/plan-xkb-ibus-releases.md.
 - [x] IBus packaging: deb, rpm, Arch source PKGBUILD, staging test.
 - [x] Bootstrap `--xkb` / `--ibus` / `--both`.
 

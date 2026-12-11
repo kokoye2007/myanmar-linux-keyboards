@@ -1,7 +1,7 @@
 # Plan review: unofficial installer strategy
 
 Date: 2026-12-11
-Scope: the overall approach in `REF-unofficial-installer.md` (patching distro-owned XKB files via bash/deb/rpm/arch installers) rather than the individual code defects, which are in `REPORT-unofficial-installer-audit.md`.
+Scope: the overall approach in `unofficial-installer-design.md` (patching distro-owned XKB files via bash/deb/rpm/arch installers) rather than the individual code defects, which are in `unofficial-installer-audit.md`.
 
 ## The plan, restated
 

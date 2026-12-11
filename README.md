@@ -1,128 +1,154 @@
 # Myanmar Linux Keyboards
 
-Type Eastern Pwo Karen, Sgaw Karen, Western Pwo Karen, Pa'O, and Shan Standard on Linux with standalone XKB layouts, or choose IBus direct tables for the same five languages. The XKB layouts work without IBus, KeyMagic, or a custom Compose file and leave the system's Burmese (`mm`) keyboard intact.
+Type Karen, Pa'O, and Shan on Linux. Five keyboards, each available as a system
+XKB layout or an IBus engine — install from a package, no git clone needed.
 
-## Choose your keyboard
-
-The examples and previews below are for standalone XKB on physical US key positions. Pa'O also has an AltGr layer for its digits. Shan Standard types Shan digits U+1090–U+1099 on the digit row.
-
-| ISO 639-3 | Language | Keyboard name | Code | Try this key | Preview |
-|---|---|---|---|---|---|
-| [`kjp`](https://iso639-3.sil.org/code/kjp) | Pwo Eastern Karen | Eastern Pwo Karen | `kjp` | Shift+Y → `ရ`; Shift+7 → `&`; Shift+P → `ဏ` | [View](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/kjp.png) |
-| [`ksw`](https://iso639-3.sil.org/code/ksw) | S'gaw Karen | Sgaw Karen (Kawthoolei) | `ksw` | Period → `ၣ` (tone mark Hathi) | [View](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/ksw.png) |
-| [`pwo`](https://iso639-3.sil.org/code/pwo) | Pwo Western Karen | Western Pwo Karen | `pwo` | Type `]` then `k` for `ှု` | [View](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/pwo.png) |
-| [`blk`](https://iso639-3.sil.org/code/blk) | Pa'o Karen | Pa'O | `blk` | Right Alt+2 → Pa'O digit two (`U+116D2`) | [View](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/blk.png) |
-| [`shn`](https://iso639-3.sil.org/code/shn) | Shan | Shan Standard | `shn` | Digit row → Shan digits `U+1090`–`U+1099` | [View](dev/keyboards/ibus/shn/layout.png) |
-
-The same five languages ship as **IBus engines** as well; see
-[docs/KEYBOARDS.md](docs/KEYBOARDS.md) for the engine names.
-
-## Install from binary packages
-
-No git clone, no build step. Each release ships native binary packages —
-`.deb`, `.rpm`, and an Arch source tarball — for two independent streams:
-**XKB** (system layouts) and **IBus** (input-method engines).
-
-Prefer the binary packages; the `--source` flag (and `./run`) is only a fallback
-for unsupported distributions or for developing the layouts.
+## Install
 
 ```sh
-# both streams
 curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/main/installers/unofficial/bootstrap.sh | sudo sh
-
-# one stream only
-curl -fsSL .../bootstrap.sh | sudo sh -s -- --xkb
-curl -fsSL .../bootstrap.sh | sudo sh -s -- --ibus
 ```
 
-The script prints your distribution and version, asks for confirmation, then
-installs the right package for each stream. Options after `sh -s --`:
-`--xkb`, `--ibus`, `--both` (default), `--source`, `--dry-run`, `--yes`,
-`--uninstall`, `--xkb-version V`, `--ibus-version V`.
-
-### Pick your file
-
-| Your system | XKB package | IBus package |
-|---|---|---|
-| Debian / Ubuntu | `myanmar-xkb-unofficial_<v>_all.deb` | `myanmar-ibus-unofficial_<v>_all.deb` |
-| Fedora / RHEL | `myanmar-xkb-unofficial-<v>-1.noarch.rpm` | `myanmar-ibus-unofficial-<v>-1.noarch.rpm` |
-| Arch Linux | `myanmar-xkb-arch-<v>.tar.gz` | `myanmar-ibus-arch-<v>.tar.gz` |
-
-Download from the [releases](https://github.com/kokoye2007/myanmar-linux-keyboards/releases)
-page. XKB releases are tagged `xkb-v<version>`, IBus releases `ibus-v<version>`.
-
-### XKB — layouts for the system keyboard
-
-Patches `symbols/mm` and `rules/*.xml` so `setxkbmap -layout mm -variant kjp`
-works. Release tag: `xkb-v<version>`.
-
-| Distribution | Package | Install manually |
-|---|---|---|
-| Debian / Ubuntu | `myanmar-xkb-unofficial_<v>_all.deb` | `sudo apt install ./myanmar-xkb-unofficial_1.0.0_all.deb` |
-| Fedora / RHEL | `myanmar-xkb-unofficial-<v>-1.noarch.rpm` | `sudo dnf install ./myanmar-xkb-unofficial-1.0.0-1.noarch.rpm` |
-| Arch Linux | `myanmar-xkb-arch-<v>.tar.gz` | extract, `makepkg -si` |
-| Any (source) | — | `sudo sh bootstrap.sh --xkb --source` |
-
-### IBus — input-method engines
-
-Installs the compiled tables, icons, and the Western Pwo contextual engine.
-Release tag: `ibus-v<version>`.
-
-| Distribution | Package | Install manually |
-|---|---|---|
-| Debian / Ubuntu | `myanmar-ibus-unofficial_<v>_all.deb` | `sudo apt install ./myanmar-ibus-unofficial_1.0.0_all.deb` |
-| Fedora / RHEL | `myanmar-ibus-unofficial-<v>-1.noarch.rpm` | `sudo dnf install ./myanmar-ibus-unofficial-1.0.0-1.noarch.rpm` |
-| Arch Linux | `myanmar-ibus-arch-<v>.tar.gz` | extract, `makepkg -si` (compiles tables locally) |
-| Any (source) | — | `sudo sh bootstrap.sh --ibus --source` |
-
-Each release carries a `SHA256SUMS.<stream>` file:
+The script detects your distribution and version, asks for confirmation, then
+installs the right packages. To install only one kind:
 
 ```sh
-sha256sum -c SHA256SUMS.xkb
-sha256sum -c SHA256SUMS.ibus
+# layouts only
+curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/main/installers/unofficial/bootstrap.sh | sudo sh -s -- --xkb
+
+# IBus engines only
+curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/main/installers/unofficial/bootstrap.sh | sudo sh -s -- --ibus
 ```
 
-> **Unofficial.** The XKB packages modify files owned by `xkb-data` /
-> `xkeyboard-config`; a distribution upgrade replaces them (Arch re-applies via a
-> pacman hook). The IBus packages only add files. The permanent fix is the
-> upstream request (see the `upstream-request` branch).
+Other options after `sh -s --`: `--dry-run`, `--yes`, `--uninstall`,
+`--xkb-version V`, `--ibus-version V`.
 
-Full guides: [install](docs/unofficial-install.rst) ·
-[keyboard list](docs/KEYBOARDS.md) ·
-[CI/CD and release](docs/CICD-RELEASE-GUIDE.md).
+## XKB or IBus?
 
-## Build from source
+| | XKB layout | IBus engine |
+|---|---|---|
+| What it is | A system keyboard layout | An input-method engine |
+| How it types | One key → one character | One key → one or more characters |
+| Needs | Nothing extra | IBus running in your session |
+| Choose it if | You want it in your desktop's keyboard list | You want combined output or the contextual Western Pwo engine |
 
-Only needed for development or an unsupported distribution. End users should use
-the binary packages above.
+Most people want **both** — the default install does that. They do not conflict.
+
+## Keyboards
+
+| ISO 639-3 | Language | Keyboard | Available as |
+|---|---|---|---|
+| `kjp` | Pwo Eastern Karen | Eastern Pwo Karen | XKB + IBus |
+| `ksw` | S'gaw Karen | Sgaw Karen (Kawthoolei) | XKB + IBus |
+| `pwo` | Pwo Western Karen | Western Pwo Karen | XKB + IBus + contextual |
+| `blk` | Pa'o Karen | Pa'O | XKB + IBus |
+| `shn` | Shan | Shan Standard | XKB + IBus |
+
+<details>
+<summary><b>Eastern Pwo Karen</b> (<code>kjp</code>) — layout and keys</summary>
+
+![Eastern Pwo Karen layout](dev/keyboards/one-page/kjp.png)
+
+Shift+Y → ရ · Shift+7 → & · Shift+P → ဏ
+
+[Layout guide](dev/keyboards/kjp.md) · [IBus guide](dev/keyboards/ibus/kjp/README.md)
+
+</details>
+
+<details>
+<summary><b>Sgaw Karen (Kawthoolei)</b> (<code>ksw</code>) — layout and keys</summary>
+
+![Sgaw Karen layout](dev/keyboards/one-page/ksw.png)
+
+Period → ၣ (tone mark Hathi)
+
+[Layout guide](dev/keyboards/ksw.md) · [IBus guide](dev/keyboards/ibus/ksw/README.md)
+
+</details>
+
+<details>
+<summary><b>Western Pwo Karen</b> (<code>pwo</code>) — layout and keys</summary>
+
+![Western Pwo Karen layout](dev/keyboards/one-page/pwo.png)
+
+Type `]` then `k` for ှု · Shift+] types ှု in one press (IBus)
+
+[Layout guide](dev/keyboards/pwo.md) · [IBus guide](dev/keyboards/ibus/pwo/README.md)
+
+</details>
+
+<details>
+<summary><b>Pa'O</b> (<code>blk</code>) — layout and keys</summary>
+
+![Pa'O layout](dev/keyboards/one-page/blk.png)
+
+Right Alt+2 → Pa'O digit two (U+116D2) · Shift+R → ၎
+
+[Layout guide](dev/keyboards/PAO.md) · [IBus guide](dev/keyboards/ibus/blk/README.md)
+
+</details>
+
+<details>
+<summary><b>Shan Standard</b> (<code>shn</code>) — layout and keys</summary>
+
+![Shan Standard layout](dev/keyboards/ibus/shn/layout.png)
+
+Digit row → Shan digits U+1090–U+1099 · Shift+F → U+1082 U+103A (IBus)
+
+[Layout guide](dev/keyboards/SHAN.md) · [IBus guide](dev/keyboards/ibus/shn/README.md)
+
+</details>
+
+## After installing
+
+Installing does not switch your keyboard.
+
+**XKB** — add the layout in your desktop's keyboard settings, or run:
 
 ```sh
-git clone https://github.com/kokoye2007/myanmar-linux-keyboards.git
-cd myanmar-linux-keyboards
-./run
+setxkbmap -layout mm -variant kjp    # replace kjp with ksw, pwo, blk or shn
 ```
 
-Run `./run` in a terminal or `./run -g` for Zenity. In the terminal, choose `1` or `xkb` for XKB, or `2` or `ibus` for IBus. At the keyboard prompt, enter menu numbers, codes, or names separated by spaces (for example, `1 Pa'O`). Start as your desktop user; authorization is requested only to install system files.
+**IBus** — start a fresh IBus session, then pick the engine in your input-method
+menu, or run:
 
-For Shan Standard, choose `1` (XKB) then `5` for the standalone layout, or `2` (IBus) then `6` for the direct table. See the [Shan installation notes](docs/installation.md#shan-standard-ibus), [typing guide](dev/keyboards/ibus/shn/README.md), and [layout preview](dev/keyboards/ibus/shn/layout.png).
+```sh
+ibus engine table:shan-standard
+```
 
-**Installing does not switch keyboards.** For XKB, select the layout in your desktop session; for IBus, start a fresh IBus session and select the installed engine. The [installation guide](docs/installation.md) covers activation, picker limitations, and the separate XKB installer with its optional desktop setup prompt.
+## Remove
 
-## Which input method?
+```sh
+curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/main/installers/unofficial/bootstrap.sh | sudo sh -s -- --uninstall
+```
 
-| Method | When to use it |
-|---|---|
-| **Standalone XKB** (`kjp`, `ksw`, `pwo`, `blk`, `shn`) | Use the layouts pictured above. A key selects a symbol; XKB does not reorder earlier text or expand KeyMagic shortcuts. Shan Standard XKB types Shan digits U+1090–U+1099 on the digit row. |
-| **Direct IBus tables** (`kjp`, `ksw`, `pwo`, `blk`, `shn`) | Fixed output per key, sometimes several characters. Sgaw Shift+M types `န့ၣ်`; Western Pwo Shift+] types `ှု`; Pa'O Shift+R types `၎င်း`; Shan Shift+F types U+1082 U+103A and its digit row types U+1090–U+1099. Pa'O direct input has no AltGr layer; use the XKB layout for Right Alt+digits. |
-| **Contextual IBus** (`pwo-context`) | Uses the Western Pwo table keys but reorders certain pending vowel and medial marks. It does not rewrite committed text. |
-| **KeyMagic** | Separate sources remain in the [language folders](scripts/karen/); neither launcher backend installs [KeyMagic](https://keymagic.net). |
+## Troubleshooting
 
-## Guides and development
+- Layout installed but not in the picker: log out and back in.
+- `setxkbmap` does nothing: you are on Wayland; use the desktop's settings.
+- Text shows boxes: install a font that covers the script.
 
-- [User guide](docs/user-guide.md): select a layout and check its output with sample keystrokes.
-- [Troubleshooting](docs/troubleshooting.md): distinguish a missing layout, the wrong input source, and a missing font glyph.
-- [Developer guide](docs/developer-guide.md): find the symbol files, test installation without changing your desktop, and run the layout audit.
-- Upstream guide (branch `upstream-request`): XKB naming and rules, testing, and how to propose a layout to xkeyboard-config.
-- [`main`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/main) contains installers, runtime sources, user guides, all language [previews and guides](dev/keyboards/README.md), [knowledge notes](.knowledge/_index.yaml), rendering tools, and the 108-key audit. The [`dev`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev) branch remains available for development.
+More in the [troubleshooting guide](docs/troubleshooting.md).
 
-Western Pwo layout credit: [Khun Htetz Naing](https://github.com/KhunHtetzNaing). Native-speaker feedback is welcome: [report a mapping issue](https://github.com/kokoye2007/myanmar-linux-keyboards/issues) with the layout code, physical key, modifier, and expected character. See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md), [planned work](TODO.md), and the [MIT license](LICENSE).
+## Documentation
+
+- [Installation guide](docs/unofficial-install.rst) — packages, manual install, verification.
+- [Keyboard list](docs/KEYBOARDS.md) — ISO codes, engine names, per-keyboard notes.
+- [User guide](docs/user-guide.md) — select a layout and check its output.
+- [CI/CD and release guide](docs/CICD-RELEASE-GUIDE.md) — how packages are built and released.
+- [Developer guide](docs/developer-guide.md) — build from source, run the tests and audit.
+- [Reference material](docs/ref/README.md) — design notes, audits, release plans.
+- Upstream guide (branch `upstream-request`) — proposing layouts to xkeyboard-config.
+
+Building from source is only needed for development; see the
+[developer guide](docs/developer-guide.md).
+
+## Credits
+
+Western Pwo layout credit: [Khun Htetz Naing](https://github.com/KhunHtetzNaing).
+Shan mappings follow Ours-Uni-Team's OU-Shan layout. Native-speaker feedback is
+welcome: [report a mapping issue](https://github.com/kokoye2007/myanmar-linux-keyboards/issues)
+with the keyboard code, physical key, modifier, and expected character.
+
+See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md),
+[planned work](TODO.md), and the [MIT license](LICENSE).

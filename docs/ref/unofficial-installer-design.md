@@ -7,8 +7,8 @@ wait for an upstream release.
 > These packages modify files owned by `xkb-data` (Debian/Ubuntu),
 > `xkeyboard-config` (Fedora/RHEL), or `xkeyboard-config` (Arch). They are
 > **unofficial** and will conflict with the distribution package. Always back up
-> the originals first and restore them on removal. Prefer the upstream request in
-> [`upstream/`](../upstream/README.md) once it is accepted.
+> the originals first and restore them on removal. Prefer the upstream request
+> (branch `upstream-request`) once it is accepted.
 
 ## Files touched
 

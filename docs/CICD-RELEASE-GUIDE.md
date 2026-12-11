@@ -188,7 +188,7 @@ https://github.com/<repo>/releases/download/<tag>/<package>
 **If you rename an artifact, update `package_name()` in `bootstrap.sh` and the
 `sha256sum` lines in the workflow together.** A mismatch means the one-liner
 installer downloads a 404 (this was bug BUG-1; see
-[`PLAN-xkb-ibus-releases.md`](PLAN-xkb-ibus-releases.md)).
+[`plan-xkb-ibus-releases.md`](ref/plan-xkb-ibus-releases.md)).
 
 ## Rolling back a bad release
 
