@@ -16,36 +16,58 @@ The examples and previews below are for standalone XKB on physical US key positi
 
 ## Install from packages
 
-No git clone needed. Each release ships native packages and a one-line
-installer that detects your distribution.
+No git clone needed. Releases are split into two streams, each with its own
+version: **XKB** (system layouts) and **IBus** (input-method engines).
 
 ```sh
+# both streams
 curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/main/installers/unofficial/bootstrap.sh | sudo sh
+
+# one stream only
+curl -fsSL .../bootstrap.sh | sudo sh -s -- --xkb
+curl -fsSL .../bootstrap.sh | sudo sh -s -- --ibus
 ```
 
 The script prints your distribution and version, asks for confirmation, then
-installs the right package. Pass options after `sh -s --`:
-`--source` (patch files instead of using a package), `--version V`,
-`--dry-run`, `--yes`, `--uninstall`.
+installs the right package for each stream. Options after `sh -s --`:
+`--xkb`, `--ibus`, `--both` (default), `--source`, `--dry-run`, `--yes`,
+`--uninstall`, `--xkb-version V`, `--ibus-version V`.
+
+### XKB — layouts for the system keyboard
+
+Patches `symbols/mm` and `rules/*.xml` so `setxkbmap -layout mm -variant kjp`
+works. Release tag: `xkb-v<version>`.
 
 | Distribution | Package | Install manually |
 |---|---|---|
-| Debian / Ubuntu | `myanmar-xkb-unofficial_<version>_all.deb` | `sudo apt install ./myanmar-xkb-unofficial_1.0.0_all.deb` |
-| Fedora / RHEL | `myanmar-xkb-unofficial-<version>-1.noarch.rpm` | `sudo dnf install ./myanmar-xkb-unofficial-1.0.0-1.noarch.rpm` |
-| Arch Linux | `myanmar-xkb-arch-<version>.tar.gz` | extract, then `makepkg -si` in the directory |
-| Any (source) | — | `sudo sh bootstrap.sh --source` |
+| Debian / Ubuntu | `myanmar-xkb-unofficial_<v>_all.deb` | `sudo apt install ./myanmar-xkb-unofficial_1.0.0_all.deb` |
+| Fedora / RHEL | `myanmar-xkb-unofficial-<v>-1.noarch.rpm` | `sudo dnf install ./myanmar-xkb-unofficial-1.0.0-1.noarch.rpm` |
+| Arch Linux | `myanmar-xkb-arch-<v>.tar.gz` | extract, `makepkg -si` |
+| Any (source) | — | `sudo sh bootstrap.sh --xkb --source` |
 
-Packages are attached to [releases](https://github.com/kokoye2007/myanmar-linux-keyboards/releases)
-with a `SHA256SUMS` file. Verify before installing:
+### IBus — input-method engines
+
+Installs the compiled tables, icons, and the Western Pwo contextual engine.
+Release tag: `ibus-v<version>`.
+
+| Distribution | Package | Install manually |
+|---|---|---|
+| Debian / Ubuntu | `myanmar-ibus-unofficial_<v>_all.deb` | `sudo apt install ./myanmar-ibus-unofficial_1.0.0_all.deb` |
+| Fedora / RHEL | `myanmar-ibus-unofficial-<v>-1.noarch.rpm` | `sudo dnf install ./myanmar-ibus-unofficial-1.0.0-1.noarch.rpm` |
+| Arch Linux | `myanmar-ibus-arch-<v>.tar.gz` | extract, `makepkg -si` (compiles tables locally) |
+| Any (source) | — | `sudo sh bootstrap.sh --ibus --source` |
+
+Each release carries a `SHA256SUMS.<stream>` file:
 
 ```sh
-sha256sum -c SHA256SUMS
+sha256sum -c SHA256SUMS.xkb
+sha256sum -c SHA256SUMS.ibus
 ```
 
-> **Unofficial.** These packages modify files owned by `xkb-data` /
-> `xkeyboard-config`. A distribution upgrade replaces them; Arch re-applies via a
-> pacman hook, Debian and RPM need the installer re-run. The permanent fix is the
-> upstream request in [`upstream/`](upstream/README.md).
+> **Unofficial.** The XKB packages modify files owned by `xkb-data` /
+> `xkeyboard-config`; a distribution upgrade replaces them (Arch re-applies via a
+> pacman hook). The IBus packages only add files. The permanent fix is the
+> upstream request (see the `upstream-request` branch).
 
 Full guide: [docs/unofficial-install.rst](docs/unofficial-install.rst).
 
@@ -77,7 +99,7 @@ For Shan Standard, choose `1` (XKB) then `5` for the standalone layout, or `2` (
 - [User guide](docs/user-guide.md): select a layout and check its output with sample keystrokes.
 - [Troubleshooting](docs/troubleshooting.md): distinguish a missing layout, the wrong input source, and a missing font glyph.
 - [Developer guide](docs/developer-guide.md): find the symbol files, test installation without changing your desktop, and run the layout audit.
-- [Upstream guide](upstream/README.md): learn XKB naming and rules, test a layout, and propose it to xkeyboard-config.
+- Upstream guide (branch `upstream-request`): XKB naming and rules, testing, and how to propose a layout to xkeyboard-config.
 - [`main`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/main) contains installers, runtime sources, user guides, all language [previews and guides](dev/keyboards/README.md), [knowledge notes](.knowledge/_index.yaml), rendering tools, and the 108-key audit. The [`dev`](https://github.com/kokoye2007/myanmar-linux-keyboards/tree/dev) branch remains available for development.
 
 Western Pwo layout credit: [Khun Htetz Naing](https://github.com/KhunHtetzNaing). Native-speaker feedback is welcome: [report a mapping issue](https://github.com/kokoye2007/myanmar-linux-keyboards/issues) with the layout code, physical key, modifier, and expected character. See [contributing](CONTRIBUTING.md), [changes](CHANGELOG.md), [planned work](TODO.md), and the [MIT license](LICENSE).

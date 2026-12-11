@@ -7,7 +7,7 @@ practical. Design and backup policy: [REF-unofficial-installer.md](../../REF-uno
 > **Unofficial.** These tools modify files owned by `xkb-data` (Debian/Ubuntu)
 > or `xkeyboard-config` (Fedora/RHEL/Arch). A distro update overwrites the patch;
 > re-run the installer or the package after upgrades. Prefer the upstream request
-> in [`upstream/`](../../upstream/README.md) once accepted.
+> in the `upstream-request` branch once accepted.
 
 ## What gets patched
 

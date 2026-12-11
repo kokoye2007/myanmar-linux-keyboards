@@ -33,7 +33,11 @@ distro-owned XKB files; must back up before touching anything.
 - [x] One-line bootstrap installer with OS/version detection and package fallback.
 - [x] GitHub Actions: shellcheck, three regressions, build deb/rpm, attach to release.
 - [x] RST user install guide (`docs/unofficial-install.rst`).
-- [ ] Publish a first tagged release so the bootstrap can fetch packages.
+- [x] Publish tagged releases so the bootstrap can fetch packages (xkb-v1.0.0, ibus-v1.0.0).
+- [x] Fix bootstrap tag/asset mismatch (BUG-1), rpmbuild dbpath (BUG-2), IBus RPM staging (BUG-4).
+- [x] Split releases into independent XKB and IBus streams (BUG-3); see docs/PLAN-xkb-ibus-releases.md.
+- [x] IBus packaging: deb, rpm, Arch source PKGBUILD, staging test.
+- [x] Bootstrap `--xkb` / `--ibus` / `--both`.
 
 - [x] Add a layout selector for the terminal (interactive menu or layout codes).
 - [x] Add optional GNOME input-source addition (`--desktop`).

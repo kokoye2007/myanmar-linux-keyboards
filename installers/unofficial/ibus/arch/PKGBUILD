@@ -1,0 +1,42 @@
+# Maintainer: Myanmar Linux Keyboards <dev@users.noreply.github.com>
+# Option B: ships the source .txt tables and compiles them at build time, so the
+# .db always matches the local ibus-table schema.
+pkgname=myanmar-ibus-unofficial
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Unofficial Karen, Pa'o and Shan IBus engines"
+arch=(any)
+url="https://github.com/kokoye2007/myanmar-linux-keyboards"
+license=(MIT)
+depends=(ibus ibus-table)
+makedepends=(ibus-table)
+optdepends=('python3-gobject: Western Pwo contextual engine'
+            'ibus: required to activate any engine')
+source=("eastern-pwo-karen.txt" "sgaw-karen.txt" "western-pwo-karen.txt"
+        "pao-karen.txt" "shan-standard.txt"
+        "kjp.png" "ksw.png" "pwo.png"
+        "western_pwo.py" "western-pwo-context.xml")
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
+            'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+
+build() {
+    for t in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard; do
+        ibus-table-createdb -n "$srcdir/$t.db" -s "$srcdir/$t.txt"
+    done
+}
+
+package() {
+    install -d "$pkgdir/usr/share/ibus-table/tables" "$pkgdir/usr/share/ibus-table/icons"
+    install -d "$pkgdir/usr/share/ibus/component"
+    install -d "$pkgdir/usr/share/myanmar-linux-keyboards/western-pwo/ibus-context"
+    install -d "$pkgdir/usr/share/myanmar-linux-keyboards/western-pwo/ibus-table"
+
+    install -m0644 "$srcdir"/*.db "$pkgdir/usr/share/ibus-table/tables/"
+    install -m0644 "$srcdir/kjp.png" "$srcdir/ksw.png" "$srcdir/pwo.png" \
+        "$pkgdir/usr/share/ibus-table/icons/"
+    install -m0644 "$srcdir/western-pwo-context.xml" "$pkgdir/usr/share/ibus/component/"
+    install -m0755 "$srcdir/western_pwo.py" \
+        "$pkgdir/usr/share/myanmar-linux-keyboards/western-pwo/ibus-context/"
+    install -m0644 "$srcdir/western-pwo-karen.txt" \
+        "$pkgdir/usr/share/myanmar-linux-keyboards/western-pwo/ibus-table/"
+}
