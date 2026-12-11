@@ -40,8 +40,9 @@ digit row. It differs from the XKB port at three Shift keys:
 | Key | IBus | XKB `mm(shn)` |
 |---|---|---|
 | Shift+F | `U+1082 U+103A` | `U+1082` |
-| Shift+H | `U+1036` | `U+1037` |
 | Shift+K | `U+A9E6` | `U+1012` |
+
+Shift+H is `U+1036` in both.
 
 Install with `./run` (choose `2`, then `6`) or
 `bash installers/install-specific.sh shan`. See the

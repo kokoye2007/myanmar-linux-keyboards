@@ -37,7 +37,7 @@ xkb_symbols "default" {
     key <AC03> { [ U102D, U102E, d, D ] };
     key <AC04> { [ U103A, U1082, f, F ] };
     key <AC05> { [ U103D, U1082, g, G ] };
-    key <AC06> { [ U1089, U1037, h, H ] };
+    key <AC06> { [ U1089, U1036, h, H ] };
     key <AC07> { [ U1087, U1086, j, J ] };
     key <AC08> { [ U102F, U1012, k, K ] };
     key <AC09> { [ U1030, U108A, l, L ] };

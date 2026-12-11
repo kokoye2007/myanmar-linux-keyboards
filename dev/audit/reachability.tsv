@@ -157,8 +157,8 @@ U+1031	AC01:normal:num0	-	-	AC01:normal:num0	AC01:normal:num0	-	-
 U+1032	AC07:shift:num0	AC07:shift:num0	AC07:shift:num0	AC07:shift:num0	-	-	-
 U+1034	AD09:shift:num0	-	-	-	-	-	-
 U+1035	-	-	-	-	AC01:shift:num0	-	-
-U+1036	AC06:shift:num0	AC06:shift:num0	AC06:shift:num0	AC06:shift:num0	-	-	-
-U+1037	AC06:normal:num0	AC06:normal:num0	AC06:normal:num0	AC06:normal:num0	AC06:shift:num0	-	-
+U+1036	AC06:shift:num0	AC06:shift:num0	AC06:shift:num0	AC06:shift:num0	AC06:shift:num0	-	-
+U+1037	AC06:normal:num0	AC06:normal:num0	AC06:normal:num0	AC06:normal:num0	-	-	-
 U+1038	AC10:normal:num0	AC10:normal:num0	AC10:normal:num0	AC10:normal:num0	AC10:shift:num0	-	-
 U+1039	AC04:shift:num0	-	-	AC04:shift:num0	-	-	-
 U+103A	AC04:normal:num0	AC04:normal:num0	AD03:shift:num0	AC04:normal:num0	AC04:normal:num0	-	-

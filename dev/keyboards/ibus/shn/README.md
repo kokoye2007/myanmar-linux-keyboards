@@ -15,8 +15,9 @@ A standalone XKB layout is also available as `shn`; install it with `sudo ./inst
 | US key | This IBus table | Installed XKB mm(shn) |
 |---|---|---|
 | Shift+F | U+1082 U+103A | U+1082 |
-| Shift+H | U+1036 | U+1037 |
 | Shift+K | U+A9E6 | U+1012 |
+
+Shift+H is U+1036 in both this table and `mm(shn)`.
 | `0`–`9` | Shan digits U+1090–U+1099 | ASCII `0`–`9` |
 
 Press Shift+F once to enter both code points. The table follows OU-Shan on these keys. The digit row deliberately departs from both OU-Shan and XKB: `0`–`9` type Shan digits U+1090–U+1099.

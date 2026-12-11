@@ -49,7 +49,6 @@ The [table](../scripts/shn/ibus-table/shan-standard.txt) follows Ours-Uni-Team's
 | US key | Shan Standard IBus | System XKB `mm(shn)` |
 | --- | --- | --- |
 | Shift+F | U+1082 U+103A | U+1082 |
-| Shift+H | U+1036 | U+1037 |
 | Shift+K | U+A9E6 | U+1012 |
 | `0`–`9` | Shan digits U+1090–U+1099 | ASCII `0`–`9` |
 

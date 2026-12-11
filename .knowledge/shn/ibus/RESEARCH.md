@@ -10,7 +10,7 @@ Scope: IBus direct table and standalone XKB layout. Sources in `scripts/shn/`; g
 
 ## Mapping decisions
 
-Letters follow OU-Shan, which agrees with `mm(shn)` except three keys where OU-Shan wins: Shift+F `U+1082 U+103A`, Shift+H `U+1036`, Shift+K `U+A9E6` (XKB: `U+1082`, `U+1037`, `U+1012`).
+Letters follow OU-Shan, which agrees with `mm(shn)` except two keys where OU-Shan wins: Shift+F `U+1082 U+103A` and Shift+K `U+A9E6` (XKB: `U+1082`, `U+1012`). Shift+H is `U+1036` in both.
 
 The digit row is a deliberate override of both sources: `0`–`9` emit Shan digits `U+1090`–`U+1099`. OU-Shan and XKB keep ASCII digits; OU-Shan exposes Shan digits only through its grave-prefix state.
 
@@ -32,7 +32,7 @@ Fixture `dev/tools/shn_fixture.py` transcribes the fixed rules independently, ap
 
 ## Standalone XKB
 
-`scripts/shn/xkb/shn` ports system `mm(shn)` and changes only the digit row to `U+1090`–`U+1099`. `dev/xkb/symbols/shn` links to it and `dev/tools/audit-108.py` includes it with the four Karen/Pa'O layouts. Because the source is `mm(shn)`, Shift+F/H/K differ from the IBus table as listed above.
+`scripts/shn/xkb/shn` ports system `mm(shn)` and changes only the digit row to `U+1090`–`U+1099`. `dev/xkb/symbols/shn` links to it and `dev/tools/audit-108.py` includes it with the four Karen/Pa'O layouts. Because the source is `mm(shn)`, Shift+F and Shift+K differ from the IBus table as listed above; Shift+H now matches.
 
 ## Commands
 

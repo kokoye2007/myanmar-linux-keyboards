@@ -103,10 +103,11 @@ add_symbol_variants() {
     return 0
 }
 
-# update_shn_digits <symbols-mm>
-# Inside xkb_symbols "shn", replace the AE01..AE10 lines with Shan digits.
-# No-op if the digits are already Shan.
-update_shn_digits() {
+# update_shn <symbols-mm>
+# Inside xkb_symbols "shn": replace the AE01..AE10 lines with Shan digits, and
+# set Shift+H (AC06) to U+1036 so it matches the IBus table. No-op if already
+# applied.
+update_shn() {
     mm=$1
     awk '
         BEGIN {
@@ -125,6 +126,10 @@ update_shn_digits() {
             sub(/.*<AE/, "", pos); sub(/>.*/, "", pos)
             n = pos + 0
             printf "    key <AE%02d> {[ %s, %s ]};\n", n, digit[n], shift[n]
+            next
+        }
+        inshn && /key <AC06>/ {
+            print "    key <AC06> {[ U1089, U1036, h, H ]};"
             next
         }
         { print }
@@ -190,7 +195,7 @@ patch_xkb() {
 
     mm=$XKB_PREFIX/symbols/mm
     add_symbol_variants "$mm" "$payload/symbols-variants.txt" || return 1
-    update_shn_digits "$mm" || return 1
+    update_shn "$mm" || return 1
 
     for ruleset in base evdev; do
         xml=$XKB_PREFIX/rules/$ruleset.xml
