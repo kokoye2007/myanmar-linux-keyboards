@@ -1,0 +1,174 @@
+// BEGIN kjp
+
+partial alphanumeric_keys
+xkb_symbols "kjp" {
+    name[Group1]= "Eastern Pwo Karen";
+    include "us(basic)"
+
+    key <AE01> {[ U1041, U1020 ]}; key <AE02> {[ U1042, U100E ]};
+    key <AE03> {[ U1043, U100B ]}; key <AE04> {[ U1044, dollar ]};
+    key <AE05> {[ U1045, percent ]}; key <AE06> {[ U1046, asciicircum ]};
+    key <AE07> {[ U1047, ampersand ]}; key <AE08> {[ U1048, asterisk ]};
+    key <AE09> {[ U1049, parenleft ]}; key <AE10> {[ U1040, parenright ]};
+    key <AE11> {[ minus, underscore ]}; key <AE12> {[ equal, plus ]};
+
+    key <AD01> {[ U1006, U1008 ]}; key <AD02> {[ U1010, U101D ]};
+    key <AD03> {[ U1014, U105E ]}; key <AD04> {[ U1019, U105F ]};
+    key <AD05> {[ U1021, U100D ]}; key <AD06> {[ U1015, U101B ]};
+    key <AD07> {[ U1000, U1025 ]}; key <AD08> {[ U1004, U105A ]};
+    key <AD09> {[ U101E, U1034 ]}; key <AD10> {[ U1005, U100F ]};
+    key <AD11> {[ U101F, U106F ]}; key <AD12> {[ U2606, U1070 ]};
+
+    key <AC01> {[ U1031, U1017 ]}; key <AC02> {[ U103B, U103E ]};
+    key <AC03> {[ U102D, U102E ]}; key <AC04> {[ U103A, U1039 ]};
+    key <AC05> {[ U102B, U103D ]}; key <AC06> {[ U1037, U1036 ]};
+    key <AC07> {[ U103C, U1032 ]}; key <AC08> {[ U102F, U1012 ]};
+    key <AC09> {[ U1030, U1013 ]}; key <AC10> {[ U1038, U1002 ]};
+    key <AC11> {[ apostrophe, quotedbl ]};
+
+    key <AB01> {[ U1016, U1007 ]}; key <AB02> {[ U1011, U100C ]};
+    key <AB03> {[ U1001, U1003 ]}; key <AB04> {[ U101C, U1060 ]};
+    key <AB05> {[ U1018, U101A ]}; key <AB06> {[ U100A, U1009 ]};
+    key <AB07> {[ U102C, U105C ]}; key <AB08> {[ comma, U104A ]};
+    key <AB09> {[ U108B, U104B ]}; key <AB10> {[ slash, question ]};
+    key <BKSL> {[ backslash, bar ]}; key <SPCE> {[ space ]};
+};
+
+// END kjp
+
+// BEGIN ksw
+
+partial alphanumeric_keys
+xkb_symbols "ksw" {
+    name[Group1]= "S'gaw Karen";
+    include "us(basic)"
+
+    key <AE01> {[ U1041, exclam ]}; key <AE02> {[ U1042, at ]};
+    key <AE03> {[ U1043, numbersign ]}; key <AE04> {[ U1044, dollar ]};
+    key <AE05> {[ U1045, percent ]}; key <AE06> {[ U1046, asciicircum ]};
+    key <AE07> {[ U1047, U101B ]}; key <AE08> {[ U1048, U1002 ]};
+    key <AE09> {[ U1049, parenleft ]}; key <AE10> {[ U1040, parenright ]};
+
+    key <AD01> {[ U1006, U1061 ]}; key <AD02> {[ U1010, U101D ]};
+    key <AD03> {[ U1014, VoidSymbol ]}; key <AD04> {[ U1019, U1064 ]};
+    key <AD05> {[ U1021, VoidSymbol ]}; key <AD06> {[ U1015, VoidSymbol ]};
+    key <AD07> {[ U1000, VoidSymbol ]}; key <AD08> {[ U1004, period ]};
+    key <AD09> {[ U101E, VoidSymbol ]}; key <AD10> {[ U1005, U1066 ]};
+    key <AD11> {[ U101F, U1027 ]}; key <AD12> {[ U105C, U2606 ]};
+
+    key <AC01> {[ U1012, VoidSymbol ]}; key <AC02> {[ U103B, U103E ]};
+    key <AC03> {[ U102D, U102E ]}; key <AC04> {[ U103A, U1060 ]};
+    key <AC05> {[ U102B, U103D ]}; key <AC06> {[ U1037, U1036 ]};
+    key <AC07> {[ U103C, U1032 ]}; key <AC08> {[ U102F, U1012 ]};
+    key <AC09> {[ U1030, VoidSymbol ]}; key <AC10> {[ U1038, VoidSymbol ]};
+    key <AC11> {[ U104A, U104B ]};
+
+    key <AB01> {[ U1016, U1007 ]}; key <AB02> {[ U1011, U1062 ]};
+    key <AB03> {[ U1001, U1003 ]}; key <AB04> {[ U101C, VoidSymbol ]};
+    key <AB05> {[ U1018, VoidSymbol ]}; key <AB06> {[ U100A, U1065 ]};
+    key <AB07> {[ U1065, VoidSymbol ]}; key <AB08> {[ U101A, comma ]};
+    key <AB09> {[ U1063, VoidSymbol ]};
+    key <BKSL> {[ apostrophe, bar ]}; key <SPCE> {[ space ]};
+};
+
+// END ksw
+
+// BEGIN pwo
+
+partial alphanumeric_keys
+xkb_symbols "pwo" {
+    name[Group1]= "Western Pwo Karen";
+    include "us(basic)"
+
+    key <AE01> {[ U1041, bracketleft ]}; key <AE02> {[ U1042, bracketright ]};
+    key <AE03> {[ U1043, braceleft ]}; key <AE04> {[ U1044, braceright ]};
+    key <AE05> {[ U1045, percent ]}; key <AE06> {[ U1046, asciicircum ]};
+    key <AE07> {[ U1047, U101B ]}; key <AE08> {[ U1048, asterisk ]};
+    key <AE09> {[ U1049, parenleft ]}; key <AE10> {[ U1040, parenright ]};
+    key <AE11> {[ minus, underscore ]}; key <AE12> {[ equal, plus ]};
+
+    key <AD01> {[ U1006, U1012 ]}; key <AD02> {[ U1010, U101D ]};
+    key <AD03> {[ U1014, U103A ]}; key <AD04> {[ U1019, U1069 ]};
+    key <AD05> {[ U1021, U106A ]}; key <AD06> {[ U1015, U106B ]};
+    key <AD07> {[ U1000, U106C ]}; key <AD08> {[ U1004, U106D ]};
+    key <AD09> {[ U1065, U1067 ]}; key <AD10> {[ U1005, U1068 ]};
+    key <AD11> {[ U101F, U1027 ]}; key <AD12> {[ U103E, VoidSymbol ]};
+
+    key <AC01> {[ U1066, U1061 ]}; key <AC02> {[ U103B, U101B ]};
+    key <AC03> {[ U102D, U102E ]}; key <AC04> {[ U103D, U1060 ]};
+    key <AC05> {[ U102B, U103D ]}; key <AC06> {[ U1037, U1036 ]};
+    key <AC07> {[ U103C, U1032 ]}; key <AC08> {[ U102F, U102F ]};
+    key <AC09> {[ U1030, U1030 ]}; key <AC10> {[ U1038, U1002 ]};
+    key <AC11> {[ apostrophe, quotedbl ]};
+
+    key <AB01> {[ U1016, U1007 ]}; key <AB02> {[ U1011, U1037 ]};
+    key <AB03> {[ U1001, U100E ]}; key <AB04> {[ U101C, U1037 ]};
+    key <AB05> {[ U1018, U101A ]}; key <AB06> {[ U100A, VoidSymbol ]};
+    key <AB07> {[ U103C, VoidSymbol ]}; key <AB08> {[ comma, VoidSymbol ]};
+    key <AB09> {[ period, VoidSymbol ]}; key <AB10> {[ U104A, U104B ]};
+    key <BKSL> {[ backslash, bar ]}; key <SPCE> {[ space ]};
+};
+
+// END pwo
+
+// BEGIN blk
+
+partial alphanumeric_keys modifier_keys
+xkb_symbols "blk" {
+    name[Group1]= "Pa'O";
+    include "level3(ralt_switch)"
+
+    key <TLDE> {[ U1050, U100E ]};
+    key <AE01> {[ U1041, U100D, U116D1 ]};
+    key <AE02> {[ U1042, U1052, U116D2 ]};
+    key <AE03> {[ U1043, U100B, U116D3 ]};
+    key <AE04> {[ U1044, U1053, U116D4 ]};
+    key <AE05> {[ U1045, U1054, U116D5 ]};
+    key <AE06> {[ U1046, U1055, U116D6 ]};
+    key <AE07> {[ U1047, U101B, U116D7 ]};
+    key <AE08> {[ U1048, asterisk, U116D8 ]};
+    key <AE09> {[ U1049, parenleft, U116D9 ]};
+    key <AE10> {[ U1040, parenright, U116D0 ]};
+    key <AE11> {[ U2212, underscore ]};
+    key <AE12> {[ equal, plus ]};
+
+    key <AD01> {[ U1006, U1008 ]};
+    key <AD02> {[ U1010, U101D ]};
+    key <AD03> {[ U1014, U1023 ]};
+    key <AD04> {[ U1019, U104E ]};
+    key <AD05> {[ U1021, U1024 ]};
+    key <AD06> {[ U1015, U104C ]};
+    key <AD07> {[ U1000, U1025 ]};
+    key <AD08> {[ U1004, U104D ]};
+    key <AD09> {[ U101E, U103F ]};
+    key <AD10> {[ U1005, U100F ]};
+    key <AD11> {[ U101F, U1027 ]};
+    key <AD12> {[ U1029, U102A ]};
+    key <BKSL> {[ U104F, U1051 ]};
+
+    key <AC01> {[ U1031, U1017 ]};
+    key <AC02> {[ U103B, U103E ]};
+    key <AC03> {[ U102D, U102E ]};
+    key <AC04> {[ U103A, U1039 ]};
+    key <AC05> {[ U102B, U103D ]};
+    key <AC06> {[ U1037, U1036 ]};
+    key <AC07> {[ U103C, U1032 ]};
+    key <AC08> {[ U102F, U1012 ]};
+    key <AC09> {[ U1030, U1013 ]};
+    key <AC10> {[ U1038, U1002 ]};
+    key <AC11> {[ apostrophe, quotedbl ]};
+
+    key <AB01> {[ U1016, U1007 ]};
+    key <AB02> {[ U1011, U100C ]};
+    key <AB03> {[ U1001, U1003 ]};
+    key <AB04> {[ U101C, U1020 ]};
+    key <AB05> {[ U1018, U101A ]};
+    key <AB06> {[ U100A, U1009 ]};
+    key <AB07> {[ U102C, U1026 ]};
+    key <AB08> {[ UAA7B, U104A ]};
+    key <AB09> {[ U108F, U104B ]};
+    key <AB10> {[ slash, question ]};
+    key <SPCE> {[ space, VoidSymbol ]};
+};
+
+// END blk

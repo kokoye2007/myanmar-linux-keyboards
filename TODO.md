@@ -13,17 +13,19 @@
 
 ## Installer
 
-### Unofficial system-wide installer (planned)
+### Unofficial system-wide installer
 
 Design: [REF-unofficial-installer.md](REF-unofficial-installer.md). Modifies
 distro-owned XKB files; must back up before touching anything.
 
-- [ ] Bash installer: `--root` staging, backup check, atomic replace, `--uninstall` restore.
-- [ ] Debian package: `preinst` backup, `postinst` replace, `prerm` delete, `postrm` restore or reinstall `xkb-data`.
-- [ ] RPM package: `%pre` backup, `%post` replace, `%preun` delete, `%postun` restore or reinstall `xkeyboard-config`.
-- [ ] Arch `PKGBUILD` + `.INSTALL` hooks and local signed repo.
-- [ ] Tests: fake-root install/remove, backup idempotency, missing-backup fallback, XML + `xkbcomp` validation.
-- [ ] Document upgrade behaviour (distro update overwrites patched files).
+- [x] Bash installer: `--root` staging, backup check, atomic replace, `--uninstall` restore.
+- [x] Debian package: `preinst` backup, `postinst` replace, `prerm` delete, `postrm` restore or reinstall `xkb-data`.
+- [x] RPM package: `%pre` backup, `%post` replace, `%preun` delete, `%postun` restore or reinstall `xkeyboard-config`.
+- [x] Arch `PKGBUILD` + `.INSTALL` hooks and local signed repo.
+- [x] Tests: fake-root install/remove, backup idempotency, missing-backup fallback, XML + `xkbcomp` validation.
+- [x] Document upgrade behaviour (distro update overwrites patched files).
+- [ ] Add a pacman/apt/dnf hook so distro upgrades re-apply the patch automatically.
+- [ ] Test the RPM and Arch packages on their native distros.
 
 - [x] Add a layout selector for the terminal (interactive menu or layout codes).
 - [x] Add optional GNOME input-source addition (`--desktop`).

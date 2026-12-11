@@ -1,0 +1,6 @@
+#!/bin/sh
+# patch phase. Honors XKB_ROOT for staged/fake-root testing.
+set -eu
+PHASE=patch
+. "${XKB_ROOT%/}/usr/share/myanmar-xkb/debian-maintscript.sh"
+exit 0

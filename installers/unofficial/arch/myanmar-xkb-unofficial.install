@@ -1,0 +1,29 @@
+# shellcheck shell=bash disable=SC1090
+# Hooks for the unofficial XKB patch package.
+
+_lib=/usr/share/myanmar-xkb/lib-myanmar-xkb.sh
+_payload=/usr/share/myanmar-xkb/payload
+
+pre_install() {
+    . "$_lib"; backup_all || { echo 'myanmar-xkb: backup failed; aborting' >&2; return 1; }
+}
+pre_upgrade() { pre_install "$@"; }
+
+post_install() {
+    . "$_lib"; patch_xkb "$_payload" || echo 'myanmar-xkb: patch failed' >&2
+}
+post_upgrade() { post_install "$@"; }
+
+pre_remove() {
+    . "$_lib"
+    for rel in $XKB_FILES; do rm -f -- "$XKB_PREFIX/$rel" 2>/dev/null || true; done
+}
+
+post_remove() {
+    . "$_lib"
+    if restore_all; then
+        :
+    else
+        echo 'myanmar-xkb: no backup found; run: pacman -S xkeyboard-config' >&2
+    fi
+}

@@ -1,0 +1,12 @@
+Package: myanmar-xkb-unofficial
+Version: 1.0.0
+Section: x11
+Priority: optional
+Architecture: all
+Depends: xkb-data
+Maintainer: Myanmar Linux Keyboards <dev@users.noreply.github.com>
+Description: Unofficial Karen, Pa'o and Shan XKB variants
+ Adds Eastern Pwo Karen (kjp), Western Pwo Karen (pwo), S'gaw Karen (ksw),
+ and Pa'o (blk) variants to the Burmese (mm) layout, and changes mm(shn) to
+ emit Shan digits U+1090-U+1099. Unofficial: patches files owned by xkb-data,
+ backs them up first, and restores them on removal.

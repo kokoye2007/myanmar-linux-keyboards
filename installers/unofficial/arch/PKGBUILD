@@ -1,0 +1,21 @@
+# Maintainer: Myanmar Linux Keyboards <dev@users.noreply.github.com>
+# Unofficial: patches files owned by xkeyboard-config. Backs up and restores.
+pkgname=myanmar-xkb-unofficial
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Unofficial Karen, Pa'o and Shan XKB variants"
+arch=(any)
+url="https://github.com/kokoye2007/myanmar-linux-keyboards"
+license=(MIT)
+depends=(xkeyboard-config)
+source=("lib-myanmar-xkb.sh" "symbols-variants.txt" "variants.xml" "variants.lst"
+        "myanmar-xkb-unofficial.install")
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+install=myanmar-xkb-unofficial.install
+
+package() {
+    install -d "$pkgdir/usr/share/myanmar-xkb/payload"
+    install -m0644 "$srcdir/lib-myanmar-xkb.sh" "$pkgdir/usr/share/myanmar-xkb/"
+    install -m0644 "$srcdir/symbols-variants.txt" "$srcdir/variants.xml" \
+                   "$srcdir/variants.lst" "$pkgdir/usr/share/myanmar-xkb/payload/"
+}

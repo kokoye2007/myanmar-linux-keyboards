@@ -1,0 +1,44 @@
+        <variant>
+          <configItem>
+            <name>kjp</name>
+            <!-- Keyboard indicator for Karen layouts -->
+            <shortDescription>kjp</shortDescription>
+            <description>Eastern Pwo Karen</description>
+            <languageList>
+              <iso639Id>kjp</iso639Id>
+            </languageList>
+          </configItem>
+        </variant>
+        <variant>
+          <configItem>
+            <name>pwo</name>
+            <!-- Keyboard indicator for Karen layouts -->
+            <shortDescription>pwo</shortDescription>
+            <description>Western Pwo Karen</description>
+            <languageList>
+              <iso639Id>pwo</iso639Id>
+            </languageList>
+          </configItem>
+        </variant>
+        <variant>
+          <configItem>
+            <name>ksw</name>
+            <!-- Keyboard indicator for Karen layouts -->
+            <shortDescription>ksw</shortDescription>
+            <description>S'gaw Karen</description>
+            <languageList>
+              <iso639Id>ksw</iso639Id>
+            </languageList>
+          </configItem>
+        </variant>
+        <variant>
+          <configItem>
+            <name>blk</name>
+            <!-- Keyboard indicator for Pa'O layouts -->
+            <shortDescription>blk</shortDescription>
+            <description>Pa'O</description>
+            <languageList>
+              <iso639Id>blk</iso639Id>
+            </languageList>
+          </configItem>
+        </variant>

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Build the source tarball and RPM into the current directory.
+set -eu
+here=$(readlink -f -- "$(dirname -- "$0")")
+root=$(dirname -- "$here")
+name=myanmar-xkb-unofficial
+version=1.0.0
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+
+stage=$work/$name-$version
+mkdir -p "$stage/payload"
+cp "$root/lib-myanmar-xkb.sh" "$stage/"
+cp "$root/payload/"* "$stage/payload/"
+tar -C "$work" -czf "$PWD/$name-$version.tar.gz" "$name-$version"
+
+topdir=$PWD/rpmbuild
+mkdir -p "$topdir/SOURCES" "$topdir/SPECS" "$topdir/BUILD" "$topdir/RPMS" "$topdir/SRPMS"
+cp "$PWD/$name-$version.tar.gz" "$topdir/SOURCES/"
+cp "$here/$name.spec" "$topdir/SPECS/"
+rpmbuild -bb --define "_topdir $topdir" "$topdir/SPECS/$name.spec"
+printf 'built under %s/RPMS\n' "$topdir"
