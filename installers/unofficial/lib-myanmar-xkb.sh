@@ -24,15 +24,6 @@ backup_name() {
     printf '%s/%s.orig\n' "$XKB_BACKUP" "$(printf '%s' "$1" | tr '/' '_')"
 }
 
-file_sha() {
-    [ -f "$1" ] || return 0
-    if command -v sha256sum >/dev/null 2>&1; then
-        sha256sum "$1" | awk '{print $1}'
-    elif command -v shasum >/dev/null 2>&1; then
-        shasum -a 256 "$1" | awk '{print $1}'
-    fi
-}
-
 detect_owner() {
     target=$XKB_PREFIX/symbols/mm
     if command -v dpkg >/dev/null 2>&1; then
@@ -55,7 +46,6 @@ ensure_backup() {
     cp -a "$src" "$dst.tmp" || return 1
     [ -s "$dst.tmp" ] || { rm -f "$dst.tmp"; log "empty backup for $rel"; return 1; }
     mv -f "$dst.tmp" "$dst" || return 1
-    file_sha "$src" > "$dst.sha" 2>/dev/null || true
     return 0
 }
 

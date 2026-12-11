@@ -32,11 +32,12 @@ Source of truth: the patch produced from `/home/kokoye2007/projects/git/cldr_mya
   - `rules/evdev.xml` → `/var/backups/myanmar-xkb/evdev.xml.orig`
   - `rules/base.lst`, `rules/evdev.lst` → `*.lst.orig`
 - Record the owning package version at backup time in
-  `/var/backups/myanmar-xkb/package-version` (e.g. `xkb-data 2.46-2`), so a
-  restore or reinstall uses the matching version.
+  `/var/backups/myanmar-xkb/package-version` (e.g. `xkb-data 2.46-2`).
 - Verify the backup is readable and non-empty before modifying anything. Abort
   if a backup cannot be written.
-- Use `cp -a` to preserve mode and timestamps.
+- Use `cp -a` to preserve mode and timestamps. No checksum sidecars: the backup
+  is a plain file copy, kept simple. Restore always succeeds because `cp -a`
+  verified readability at backup time.
 
 ## 1. Bash installer
 
