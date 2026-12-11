@@ -62,6 +62,9 @@ Spec hooks: `%pre` backup, `%post` patch, `%preun` remove files on final erase,
 
 ## Arch Linux
 
+A binary repository is **only needed for updates**. A one-off install needs no
+repo:
+
 ```sh
 cd installers/unofficial/arch
 ./build-pkg.sh                            # requires base-devel (makepkg)
@@ -73,16 +76,53 @@ sudo pacman -R myanmar-xkb-unofficial
 `post_upgrade` patch, `pre_remove` delete files, `post_remove` restore or advise
 `pacman -S xkeyboard-config`.
 
-### Local repository
+### Own repository (for `pacman -S` / `-Syu` updates)
+
+Arch has no third-party binary channel other than a repository you host. Build
+the database from the package directory:
 
 ```sh
 repo-add myanmar-xkb.db.tar.gz myanmar-xkb-unofficial-*.pkg.tar.zst
-gpg --detach-sign myanmar-xkb.db.tar.gz
-# /etc/pacman.conf
-# [myanmar-xkb]
-# Server = file:///path/to/repo
-# SigLevel = Required DatabaseOptional
+# repo-add also creates myanmar-xkb.db and myanmar-xkb.files*
 ```
+
+Serve the directory over **HTTPS** for other machines (`file://` only works on
+the same host), then add it to `/etc/pacman.conf` on the client:
+
+```ini
+[myanmar-xkb]
+Server = https://example.org/myanmar-xkb/$arch
+SigLevel = Required DatabaseOptional
+```
+
+`$arch` is `any` here, so the server path must contain that directory, or use an
+explicit URL without `$arch`.
+
+**Signing.** With `SigLevel = Required` the client must trust your key *before*
+syncing:
+
+```sh
+# publisher
+gpg --detach-sign --use-agent myanmar-xkb.db.tar.gz
+gpg --detach-sign --use-agent myanmar-xkb-unofficial-*.pkg.tar.zst
+
+# client, once
+sudo pacman-key --add /path/to/pubkey.asc
+sudo pacman-key --lsign-key <keyid>
+sudo pacman -Sy
+sudo pacman -S myanmar-xkb-unofficial
+```
+
+Without the `pacman-key` step, `Required` makes the repo unusable; use
+`SigLevel = Optional TrustAll` only for local testing.
+
+### Limits of both routes
+
+- The package does not own the XKB files, so `xkeyboard-config` upgrades still
+  overwrite the patch. A pacman hook that re-runs `patch_xkb` is required for
+  this to survive updates (tracked as a release blocker).
+- AUR would avoid hosting a repo, but patching files owned by another package is
+  against Arch packaging guidelines and still needs rebuilding after upgrades.
 
 ## Tests
 

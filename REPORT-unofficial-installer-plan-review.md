@@ -37,7 +37,7 @@ Ship Karen, Pa'o, and Shan variants immediately by patching `/usr/share/X11/xkb/
 
 - **Conflict with the distro package owner is structural, not incidental.** `dpkg -S symbols/mm` will report `xkb-data` owns the file we modified; a future `apt install --reinstall xkb-data` silently erases our work without warning. The plan cannot fix this; only the upstream merge can.
 - **Backups are unowned, unversioned state.** After `purge` (once F4/F5 land) they vanish; before that they accumulate. There is no tooling to answer "is my backup current with what was installed?"
-- **No signature or checksum story for the packages themselves.** A local Arch repo with `SigLevel = Required` needs a key; none is provisioned. As documented, the instructions cannot be followed end-to-end.
+- **No signature or checksum story for the packages themselves.** A local Arch repo with `SigLevel = Required` needs a key; none is provisioned. The README now documents the `pacman-key --add/--lsign-key` client step and HTTPS hosting, but no key exists yet, so the flow is documented rather than ready.
 - **Wayland compositors may ignore the patched files entirely** until relogin; nothing in the plan or docs tells the user how to verify activation beyond `setxkbmap` on X11.
 
 ## Verdict on the plan
