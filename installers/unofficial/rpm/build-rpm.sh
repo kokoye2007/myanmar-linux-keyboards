@@ -4,7 +4,7 @@ set -eu
 here=$(readlink -f -- "$(dirname -- "$0")")
 root=$(dirname -- "$here")
 name=myanmar-xkb-unofficial
-version=1.0.0
+version=$(cat "$root/VERSION")
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 
@@ -18,5 +18,6 @@ topdir=$PWD/rpmbuild
 mkdir -p "$topdir/SOURCES" "$topdir/SPECS" "$topdir/BUILD" "$topdir/RPMS" "$topdir/SRPMS"
 cp "$PWD/$name-$version.tar.gz" "$topdir/SOURCES/"
 cp "$here/$name.spec" "$topdir/SPECS/"
-rpmbuild -bb --define "_topdir $topdir" "$topdir/SPECS/$name.spec"
+rpmbuild -bb --define "_topdir $topdir" --define "pkgversion $version" \
+    "$topdir/SPECS/$name.spec"
 printf 'built under %s/RPMS\n' "$topdir"

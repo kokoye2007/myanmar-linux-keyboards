@@ -1,5 +1,5 @@
 Name:           myanmar-xkb-unofficial
-Version:        1.0.0
+Version:        %{pkgversion}
 Release:        1%{?dist}
 Summary:        Unofficial Karen, Pa'o and Shan XKB variants
 

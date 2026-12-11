@@ -9,8 +9,9 @@ url="https://github.com/kokoye2007/myanmar-linux-keyboards"
 license=(MIT)
 depends=(xkeyboard-config)
 source=("lib-myanmar-xkb.sh" "symbols-variants.txt" "variants.xml" "variants.lst"
-        "myanmar-xkb-unofficial.install")
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+        "myanmar-xkb-unofficial.install" "hook/myanmar-xkb.hook"
+        "hook/myanmar-xkb-reapply")
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 install=myanmar-xkb-unofficial.install
 
 package() {
@@ -18,4 +19,7 @@ package() {
     install -m0644 "$srcdir/lib-myanmar-xkb.sh" "$pkgdir/usr/share/myanmar-xkb/"
     install -m0644 "$srcdir/symbols-variants.txt" "$srcdir/variants.xml" \
                    "$srcdir/variants.lst" "$pkgdir/usr/share/myanmar-xkb/payload/"
+    install -Dm0755 "$srcdir/myanmar-xkb-reapply" "$pkgdir/usr/bin/myanmar-xkb-reapply"
+    install -Dm0644 "$srcdir/myanmar-xkb.hook" \
+        "$pkgdir/usr/share/libalpm/hooks/myanmar-xkb.hook"
 }

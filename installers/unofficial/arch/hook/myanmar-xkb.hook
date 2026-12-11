@@ -1,0 +1,11 @@
+[Trigger]
+Operation = Upgrade
+Operation = Install
+Type = Package
+Target = xkeyboard-config
+
+[Action]
+Description = Re-applying Myanmar XKB variants after xkeyboard-config change...
+When = PostTransaction
+Exec = /usr/bin/myanmar-xkb-reapply
+NeedsTargets

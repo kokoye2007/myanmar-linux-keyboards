@@ -62,8 +62,10 @@ Spec hooks: `%pre` backup, `%post` patch, `%preun` remove files on final erase,
 
 ## Arch Linux
 
-A binary repository is **only needed for updates**. A one-off install needs no
-repo:
+There is **no repository and no AUR package** for this. Patching files owned by
+`xkeyboard-config` violates the Arch packaging rules, and a third-party binary
+repo for a package that overwrites another package's files is not something we
+want to publish. Build and install locally instead:
 
 ```sh
 cd installers/unofficial/arch
@@ -76,53 +78,21 @@ sudo pacman -R myanmar-xkb-unofficial
 `post_upgrade` patch, `pre_remove` delete files, `post_remove` restore or advise
 `pacman -S xkeyboard-config`.
 
-### Own repository (for `pacman -S` / `-Syu` updates)
+### Surviving `xkeyboard-config` upgrades
 
-Arch has no third-party binary channel other than a repository you host. Build
-the database from the package directory:
+The package ships a pacman hook that re-applies the patch whenever
+`xkeyboard-config` is installed or upgraded:
 
-```sh
-repo-add myanmar-xkb.db.tar.gz myanmar-xkb-unofficial-*.pkg.tar.zst
-# repo-add also creates myanmar-xkb.db and myanmar-xkb.files*
+```text
+/usr/share/libalpm/hooks/myanmar-xkb.hook   ->  /usr/bin/myanmar-xkb-reapply
 ```
 
-Serve the directory over **HTTPS** for other machines (`file://` only works on
-the same host), then add it to `/etc/pacman.conf` on the client:
+The hook runs after the transaction, re-adds any missing variants, restores the
+Shan digit row, and never overwrites the pristine backup. Without it, an upgrade
+silently drops the layouts until the package is reinstalled.
 
-```ini
-[myanmar-xkb]
-Server = https://example.org/myanmar-xkb/$arch
-SigLevel = Required DatabaseOptional
-```
-
-`$arch` is `any` here, so the server path must contain that directory, or use an
-explicit URL without `$arch`.
-
-**Signing.** With `SigLevel = Required` the client must trust your key *before*
-syncing:
-
-```sh
-# publisher
-gpg --detach-sign --use-agent myanmar-xkb.db.tar.gz
-gpg --detach-sign --use-agent myanmar-xkb-unofficial-*.pkg.tar.zst
-
-# client, once
-sudo pacman-key --add /path/to/pubkey.asc
-sudo pacman-key --lsign-key <keyid>
-sudo pacman -Sy
-sudo pacman -S myanmar-xkb-unofficial
-```
-
-Without the `pacman-key` step, `Required` makes the repo unusable; use
-`SigLevel = Optional TrustAll` only for local testing.
-
-### Limits of both routes
-
-- The package does not own the XKB files, so `xkeyboard-config` upgrades still
-  overwrite the patch. A pacman hook that re-runs `patch_xkb` is required for
-  this to survive updates (tracked as a release blocker).
-- AUR would avoid hosting a repo, but patching files owned by another package is
-  against Arch packaging guidelines and still needs rebuilding after upgrades.
+Because there is no repo, upgrades of **this** package are manual: rebuild with
+`build-pkg.sh` and `pacman -U` the new file.
 
 ## Tests
 
@@ -133,20 +103,22 @@ bash installers/unofficial/tests/test-deb.sh         # .deb maintainer phases
 
 Both build against synthetic XKB files under a temporary root and assert:
 backup exists, variants and digits applied, XML valid, re-install is idempotent,
-removal restores the original hash, and a missing backup is handled. The RPM and
-Arch packages are built and syntax-checked; they are not installed here.
+removal restores the original hash, and a missing backup is handled. The Arch
+hook helper is exercised the same way (apply, simulate an upgrade overwrite,
+re-apply, confirm the backup stayed pristine). The RPM and Arch packages are
+built and syntax-checked; they are not installed here.
 
 ## Requirements
 
 - Debian build: `dpkg-deb`
 - RPM build: `rpmbuild`
-- Arch build: `makepkg` (Arch only)
+- Arch build: `makepkg` (Arch only); no repo tooling needed
 - Tests: `xmllint`, `sha256sum`
 
 ## Limitations
 
-- A distro upgrade replaces the patched files; the variants disappear until the
-  installer or package is re-run. No pacman/apt/dnf hook is installed.
+- A distro upgrade replaces the patched files. On Arch the shipped pacman hook
+  re-applies them; Debian and RPM still need the installer or package re-run.
 - The packages do not own the XKB files, so removal restores from our backup
   rather than from the package manager.
 - `xkbcomp`/`xkbcli` behaviour on Wayland depends on the compositor; test with

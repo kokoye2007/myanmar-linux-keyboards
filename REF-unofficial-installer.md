@@ -101,9 +101,10 @@ Build with `rpmbuild`, `Requires: xkeyboard-config`.
 - `.INSTALL` hooks: `pre_install`/`pre_upgrade` back up; `post_install`/
   `post_upgrade` install; `pre_remove` remove patched files; `post_remove`
   restore or reinstall.
-- Local repo: `repo-add myanmar-xkb.db.tar.gz *.pkg.tar.zst`, serve the directory,
-  and document the `[myanmar-xkb]` `Server =` line. Sign packages with
-  `gpg --detach-sign` and add `SigLevel = Required DatabaseOptional`.
+- No repository and no AUR package. Patching another package's files violates
+  Arch packaging rules, so the package is built and installed locally with
+  `pacman -U`. Ship a pacman hook instead so `xkeyboard-config` upgrades
+  re-apply the patch.
 - Warn that a `xkeyboard-config` upgrade overwrites the patched files; a
   `pacman` hook or a re-run of the installer is required after upgrades.
 

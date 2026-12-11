@@ -21,13 +21,14 @@ distro-owned XKB files; must back up before touching anything.
 - [x] Bash installer: `--root` staging, backup check, atomic replace, `--uninstall` restore.
 - [x] Debian package: `preinst` backup, `postinst` replace, `prerm` delete, `postrm` restore or reinstall `xkb-data`.
 - [x] RPM package: `%pre` backup, `%post` replace, `%preun` delete, `%postun` restore or reinstall `xkeyboard-config`.
-- [x] Arch `PKGBUILD` + `.INSTALL` hooks and local signed repo.
+- [x] Arch `PKGBUILD` + `.INSTALL` hooks and pacman hook (no repo: local build only).
 - [x] Tests: fake-root install/remove, backup idempotency, missing-backup fallback, XML + `xkbcomp` validation.
 - [x] Document upgrade behaviour (distro update overwrites patched files).
-- [ ] Add a pacman/apt/dnf hook so distro upgrades re-apply the patch automatically.
+- [x] Arch pacman hook re-applies the patch after xkeyboard-config upgrades.
+- [ ] Add apt/dnf hooks so Debian and RPM upgrades re-apply the patch automatically.
 - [ ] Test the RPM and Arch packages on their native distros (built and syntax-checked only).
 - [ ] Audit fixes (see REPORT-unofficial-installer-audit.md): prerm/postrm restore swap, atomic symbol append, backup sha verification, `$1` phase dispatch and purge handling, third-party modification detection.
-- [ ] Add upgrade re-application hook (pacman hook, apt Post-Invoke, dnf plugin) — release blocker per REPORT-unofficial-installer-plan-review.md.
+- [ ] Add apt/dnf upgrade hooks (Arch hook done) — release blocker per REPORT-unofficial-installer-plan-review.md.
 - [ ] Record payload provenance (xkeyboard-config commit hash) and single-source the package version.
 
 - [x] Add a layout selector for the terminal (interactive menu or layout codes).

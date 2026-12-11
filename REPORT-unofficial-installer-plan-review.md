@@ -5,7 +5,7 @@ Scope: the overall approach in `REF-unofficial-installer.md` (patching distro-ow
 
 ## The plan, restated
 
-Ship Karen, Pa'o, and Shan variants immediately by patching `/usr/share/X11/xkb/` files in place, with once-only backups in `/var/backups/myanmar-xkb/`, restore on removal, and four delivery channels (bash script, `.deb`, `.rpm`, Arch package + local repo). Upstreaming via `upstream/` is the long-term home.
+Ship Karen, Pa'o, and Shan variants immediately by patching `/usr/share/X11/xkb/` files in place, with once-only backups in `/var/backups/myanmar-xkb/`, restore on removal, and four delivery channels (bash script, `.deb`, `.rpm`, local Arch package). Upstreaming via `upstream/` is the long-term home.
 
 ## What the plan gets right
 

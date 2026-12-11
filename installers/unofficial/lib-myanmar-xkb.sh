@@ -141,22 +141,44 @@ update_shn_digits() {
     ' "$mm" > "$mm.tmp" && mv -f "$mm.tmp" "$mm"
 }
 
-# insert_variants <xml> <variants-file>: insert before mm's first <variant>.
+# insert_variants <xml> <variants-file>: insert only the variants that are
+# missing, so a partial tree (or a distro upgrade that kept one) is completed.
 insert_variants() {
     xml=$1 variants=$2
     [ -f "$variants" ] || { log "missing $variants"; return 1; }
+    missing=
     for variant in $XKB_VARIANTS; do
-        if grep -q "<name>$variant</name>" "$xml"; then
-            log "variant $variant already registered"
-            return 0
-        fi
+        grep -q "<name>$variant</name>" "$xml" || missing="$missing $variant"
     done
-    awk -v vf="$variants" '
+    [ -n "$missing" ] || { log "variants already registered"; return 0; }
+    log "registering:$missing"
+
+    work=$xml.myanmar-missing.$$
+    : > "$work" || return 1
+    for variant in $missing; do
+        awk -v want="$variant" '
+            /<variant>/ { buf = $0 "\n"; inside = 1; next }
+            inside { buf = buf $0 "\n" }
+            inside && /<\/variant>/ {
+                if (buf ~ "<name>" want "</name>") printf "%s", buf
+                inside = 0; buf = ""
+            }
+        ' "$variants" >> "$work" || { rm -f "$work"; return 1; }
+    done
+    [ -s "$work" ] || { rm -f "$work"; log "no matching variant blocks"; return 1; }
+
+    if awk -v vf="$work" '
         function emit() { while ((getline line < vf) > 0) print line; close(vf) }
         /<name>mm<\/name>/ { inmm=1 }
         inmm && /<variantList>/ { print; emit(); inmm=0; next }
         { print }
-    ' "$xml" > "$xml.tmp" && mv -f "$xml.tmp" "$xml"
+    ' "$xml" > "$xml.tmp"; then
+        mv -f "$xml.tmp" "$xml" || { rm -f "$work"; return 1; }
+    else
+        rm -f "$work"; return 1
+    fi
+    rm -f "$work"
+    return 0
 }
 
 # update_lst <lst> <variants-lst>

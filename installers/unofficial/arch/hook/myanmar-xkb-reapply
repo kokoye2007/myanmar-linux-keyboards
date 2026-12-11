@@ -1,0 +1,16 @@
+#!/bin/sh
+# shellcheck disable=SC1090
+# Re-apply the Myanmar XKB patch after xkeyboard-config is upgraded, which
+# overwrites symbols/mm and rules/*.xml. Called by the pacman hook.
+set -eu
+# XKB_ROOT is honoured so the hook logic can be tested against a staged root.
+lib=${XKB_ROOT%/}/usr/share/myanmar-xkb/lib-myanmar-xkb.sh
+payload=${XKB_ROOT%/}/usr/share/myanmar-xkb/payload
+
+[ -f "$lib" ] || { echo 'myanmar-xkb: library missing; reinstall the package' >&2; exit 1; }
+. "$lib"
+
+# Do not overwrite a backup created by a previous install; patch_xkb handles
+# that. This only re-applies the variants and the Shan digit row.
+patch_xkb "$payload" || { echo 'myanmar-xkb: re-apply failed' >&2; exit 1; }
+echo 'myanmar-xkb: variants re-applied after xkeyboard-config update'
