@@ -1,7 +1,7 @@
 #!/bin/sh
 # One-line installer for the Myanmar XKB variants.
 #
-#   curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/unofficial-installer/installers/unofficial/bootstrap.sh | sudo sh
+#   curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/main/installers/unofficial/bootstrap.sh | sudo sh
 #
 # Picks the native package for the distribution when one is available and falls
 # back to patching the XKB files directly. Verifies the platform, backs up the
@@ -16,12 +16,12 @@
 #
 # Env:
 #   MYANMAR_XKB_REPO   owner/repo (default kokoye2007/myanmar-linux-keyboards)
-#   MYANMAR_XKB_REF    git ref for raw scripts (default unofficial-installer)
+#   MYANMAR_XKB_REF    git ref for raw scripts (default main)
 
 set -eu
 
 REPO=${MYANMAR_XKB_REPO:-kokoye2007/myanmar-linux-keyboards}
-REF=${MYANMAR_XKB_REF:-unofficial-installer}
+REF=${MYANMAR_XKB_REF:-main}
 RAW="https://raw.githubusercontent.com/$REPO/$REF"
 RELEASE_API="https://api.github.com/repos/$REPO/releases/latest"
 

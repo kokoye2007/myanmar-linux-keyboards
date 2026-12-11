@@ -2,7 +2,7 @@ name: Unofficial installers
 
 on:
   push:
-    branches: [unofficial-installer]
+    branches: [main, unofficial-installer]
     tags: ['v*']
   pull_request:
     paths:
@@ -13,6 +13,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: unofficial-installers-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: Test installers
@@ -21,7 +25,9 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install test dependencies
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends xmllint shellcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libxml2-utils shellcheck
 
       - name: Shellcheck
         run: |
@@ -49,63 +55,93 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install packaging tools
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rpm
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends rpm libxml2-utils
 
       - name: Read version
         id: v
         run: echo "version=$(cat installers/unofficial/VERSION)" >> "$GITHUB_OUTPUT"
 
       - name: Build .deb
-        run: |
-          mkdir -p dist
-          cd dist
-          ../installers/unofficial/debian/build-deb.sh
+        working-directory: dist
+        run: ../installers/unofficial/debian/build-deb.sh
 
       - name: Build .rpm
+        working-directory: dist
         run: |
-          cd dist
           ../installers/unofficial/rpm/build-rpm.sh
           find rpmbuild/RPMS -name '*.rpm' -exec cp {} . \;
 
-      - name: Checksums
+      - name: Build Arch package (tarball only)
+        working-directory: dist
         run: |
-          cd dist
-          sha256sum myanmar-xkb-unofficial_*_all.deb myanmar-xkb-unofficial-*.rpm > SHA256SUMS
+          # makepkg is Arch-only; ship the PKGBUILD plus sources so Arch users
+          # can build locally with one command.
+          mkdir -p myanmar-xkb-arch
+          cp ../installers/unofficial/arch/PKGBUILD \
+             ../installers/unofficial/arch/myanmar-xkb-unofficial.install \
+             ../installers/unofficial/arch/hook/myanmar-xkb.hook \
+             ../installers/unofficial/arch/hook/myanmar-xkb-reapply \
+             ../installers/unofficial/lib-myanmar-xkb.sh \
+             ../installers/unofficial/payload/symbols-variants.txt \
+             ../installers/unofficial/payload/variants.xml \
+             ../installers/unofficial/payload/variants.lst \
+             myanmar-xkb-arch/
+          mkdir -p myanmar-xkb-arch/hook
+          mv myanmar-xkb-arch/myanmar-xkb.hook myanmar-xkb-arch/myanmar-xkb-reapply \
+             myanmar-xkb-arch/hook/
+          sed -i "s/^pkgver=.*/pkgver=${{ steps.v.outputs.version }}/" myanmar-xkb-arch/PKGBUILD
+          tar -czf myanmar-xkb-arch-${{ steps.v.outputs.version }}.tar.gz myanmar-xkb-arch
+
+      - name: Checksums
+        working-directory: dist
+        run: |
+          sha256sum myanmar-xkb-unofficial_*_all.deb \
+                    myanmar-xkb-unofficial-*.rpm \
+                    myanmar-xkb-arch-*.tar.gz > SHA256SUMS
+          cat SHA256SUMS
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: packages
+          name: packages-${{ github.sha }}
           path: |
             dist/*.deb
             dist/*.rpm
+            dist/*.tar.gz
             dist/SHA256SUMS
           if-no-files-found: error
 
-      - name: Attach to release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            dist/*.deb
-            dist/*.rpm
-            dist/SHA256SUMS
-          generate_release_notes: true
-
-  publish-branch:
-    name: Tag check
+  release:
+    name: Publish release
     runs-on: ubuntu-latest
-    needs: build
+    needs: [test, build]
     if: startsWith(github.ref, 'refs/tags/v')
     steps:
+      - uses: actions/checkout@v4
+
       - name: Verify tag matches VERSION
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - run: |
+        run: |
           tag=${GITHUB_REF_NAME#v}
           ver=$(cat installers/unofficial/VERSION)
           if [ "$tag" != "$ver" ]; then
             echo "tag v$tag does not match VERSION $ver" >&2
             exit 1
           fi
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: packages-${{ github.sha }}
+          path: dist
+
+      - name: Publish
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.deb
+            dist/*.rpm
+            dist/*.tar.gz
+            dist/SHA256SUMS
+          generate_release_notes: true
+          fail_on_unmatched_files: true

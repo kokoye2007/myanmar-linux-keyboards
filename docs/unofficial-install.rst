@@ -17,7 +17,7 @@ Quick install
 
 One command, no git clone::
 
-   curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/unofficial-installer/installers/unofficial/bootstrap.sh | sudo sh
+   curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/main/installers/unofficial/bootstrap.sh | sudo sh
 
 The script prints your distribution and version, asks for confirmation, then:
 
@@ -48,7 +48,7 @@ Environment
 
 ``MYANMAR_XKB_REF``
    Override the git ref used for raw scripts (default
-   ``unofficial-installer``).
+   ``main``).
 
 What gets installed
 -------------------

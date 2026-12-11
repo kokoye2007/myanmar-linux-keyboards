@@ -25,7 +25,7 @@ applied in place and is idempotent: already-present variants are skipped.
 ## One-line install
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/unofficial-installer/installers/unofficial/bootstrap.sh | sudo sh
+curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/main/installers/unofficial/bootstrap.sh | sudo sh
 ```
 
 Detects the distribution and version, installs the `.deb` or `.rpm` from the

@@ -14,6 +14,41 @@ The examples and previews below are for standalone XKB on physical US key positi
 | Pa'O | `blk` | Right Alt+2 → Pa'O digit two (`U+116D2`); Shift+R → `၎` | [View layout](https://github.com/kokoye2007/myanmar-linux-keyboards/blob/dev/dev/keyboards/one-page/blk.png) |
 | Shan Standard | `shn` | Digit row → Shan digits `U+1090`–`U+1099`; Shift+F → `U+1082 U+103A` (IBus) | [View layout](dev/keyboards/ibus/shn/layout.png) |
 
+## Install from packages
+
+No git clone needed. Each release ships native packages and a one-line
+installer that detects your distribution.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kokoye2007/myanmar-linux-keyboards/main/installers/unofficial/bootstrap.sh | sudo sh
+```
+
+The script prints your distribution and version, asks for confirmation, then
+installs the right package. Pass options after `sh -s --`:
+`--source` (patch files instead of using a package), `--version V`,
+`--dry-run`, `--yes`, `--uninstall`.
+
+| Distribution | Package | Install manually |
+|---|---|---|
+| Debian / Ubuntu | `myanmar-xkb-unofficial_<version>_all.deb` | `sudo apt install ./myanmar-xkb-unofficial_1.0.0_all.deb` |
+| Fedora / RHEL | `myanmar-xkb-unofficial-<version>-1.noarch.rpm` | `sudo dnf install ./myanmar-xkb-unofficial-1.0.0-1.noarch.rpm` |
+| Arch Linux | `myanmar-xkb-arch-<version>.tar.gz` | extract, then `makepkg -si` in the directory |
+| Any (source) | — | `sudo sh bootstrap.sh --source` |
+
+Packages are attached to [releases](https://github.com/kokoye2007/myanmar-linux-keyboards/releases)
+with a `SHA256SUMS` file. Verify before installing:
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+> **Unofficial.** These packages modify files owned by `xkb-data` /
+> `xkeyboard-config`. A distribution upgrade replaces them; Arch re-applies via a
+> pacman hook, Debian and RPM need the installer re-run. The permanent fix is the
+> upstream request in [`upstream/`](upstream/README.md).
+
+Full guide: [docs/unofficial-install.rst](docs/unofficial-install.rst).
+
 ## Quick start
 
 ```sh
