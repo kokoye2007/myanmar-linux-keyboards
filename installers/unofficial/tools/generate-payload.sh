@@ -32,6 +32,8 @@ emit_block() {
     emit_block pwo
     printf '\n'
     emit_block blk
+    printf '\n'
+    emit_block ctd
 } > "$root/payload/symbols-variants.txt"
 
 cat > "$root/payload/variants.xml" <<'XML'
@@ -79,6 +81,17 @@ cat > "$root/payload/variants.xml" <<'XML'
             </languageList>
           </configItem>
         </variant>
+        <variant>
+          <configItem>
+            <name>ctd</name>
+            <!-- Keyboard indicator for Chin layouts -->
+            <shortDescription>ctd</shortDescription>
+            <description>Chin (Pau Cin Hau)</description>
+            <languageList>
+              <iso639Id>ctd</iso639Id>
+            </languageList>
+          </configItem>
+        </variant>
 XML
 
 cat > "$root/payload/variants.lst" <<'LST'
@@ -86,6 +99,7 @@ cat > "$root/payload/variants.lst" <<'LST'
   pwo             mm: Western Pwo Karen
   ksw             mm: S'gaw Karen
   blk             mm: Pa'O
+  ctd             mm: Chin (Pau Cin Hau)
 LST
 
 commit=$(git -C "$xkc" rev-parse --short "$ref")

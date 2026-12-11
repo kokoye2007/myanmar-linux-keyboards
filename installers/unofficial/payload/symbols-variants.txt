@@ -172,3 +172,61 @@ xkb_symbols "blk" {
 };
 
 // END blk
+
+// BEGIN ctd
+
+partial alphanumeric_keys
+xkb_symbols "ctd" {
+    name[Group1] = "Chin (Pau Cin Hau)";
+
+    key <AB01> { [ U11AC5, U11AF7 ] };
+    key <AB02> { [ U11ACA, U11AF8 ] };
+    key <AB03> { [ U11ACD, U11AF3 ] };
+    key <AB04> { [ U11AC6, U11AF4 ] };
+    key <AB05> { [ U11ACC, U11AF5 ] };
+    key <AB06> { [ U11AC7, U11AEA ] };
+    key <AB07> { [ U11AC3, U11AF2 ] };
+    key <AB08> { [ comma, U11AF0 ] };
+    key <AB09> { [ period, U11AEF ] };
+    key <AB10> { [ slash, U11AF6 ] };
+    key <AC01> { [ U11AD5, U11ADC ] };
+    key <AC02> { [ U11ACB, U11AEB ] };
+    key <AC03> { [ U11AC4, U11AEC ] };
+    key <AC04> { [ U11AD3, U11AE5 ] };
+    key <AC05> { [ U11AC9, U11AE6 ] };
+    key <AC06> { [ U11AC8, U11AE7 ] };
+    key <AC07> { [ U11AD7, U11AED ] };
+    key <AC08> { [ U11AC1, U11AE8 ] };
+    key <AC09> { [ U11AC2, U11AF1 ] };
+    key <AC10> { [ semicolon, U11AEE ] };
+    key <AC11> { [ apostrophe, U11AE9 ] };
+    key <AD01> { [ U11ADE, U11AD4 ] };
+    key <AD02> { [ U11ADA, U11ADD ] };
+    key <AD03> { [ U11AD6, U11AD8 ] };
+    key <AD04> { [ U11AE4, U11AD2 ] };
+    key <AD05> { [ U11ACE, U11ACF ] };
+    key <AD06> { [ U11AD0, U11AE0 ] };
+    key <AD07> { [ U11AE3, U11AE1 ] };
+    key <AD08> { [ U11ADF, U11ADB ] };
+    key <AD09> { [ U11AE2, U11AD9 ] };
+    key <AD10> { [ U11AC0, U11AD1 ] };
+    key <AD11> { [ bracketleft, braceleft ] };
+    key <AD12> { [ bracketright, braceright ] };
+    key <AE01> { [ 1, exclam ] };
+    key <AE02> { [ 2, at ] };
+    key <AE03> { [ 3, numbersign ] };
+    key <AE04> { [ 4, dollar ] };
+    key <AE05> { [ 5, percent ] };
+    key <AE06> { [ 6, asciicircum ] };
+    key <AE07> { [ 7, ampersand ] };
+    key <AE08> { [ 8, asterisk ] };
+    key <AE09> { [ 9, parenleft ] };
+    key <AE10> { [ 0, parenright ] };
+    key <AE11> { [ minus, underscore ] };
+    key <AE12> { [ equal, plus ] };
+    key <BKSL> { [ backslash, bar ] };
+    key <SPCE> { [ space, VoidSymbol ] };
+    key <TLDE> { [ grave, asciitilde ] };
+};
+
+// END ctd

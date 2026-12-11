@@ -15,6 +15,7 @@ settings. All are variants of the Burmese (`mm`) layout.
 | [`pwo`](https://iso639-3.sil.org/code/pwo) | Pwo Western Karen | Western Pwo Karen | `mm(pwo)` |
 | [`blk`](https://iso639-3.sil.org/code/blk) | Pa'o Karen | Pa'O | `mm(blk)` |
 | [`shn`](https://iso639-3.sil.org/code/shn) | Shan | Shan Standard | `mm(shn)` |
+| [`ctd`](https://iso639-3.sil.org/code/ctd) | Tedim Chin (Pau Cin Hau) | Chin (Pau Cin Hau) | `mm(ctd)` |
 
 ## IBus engines
 
@@ -28,6 +29,7 @@ Selected in the input-method picker or with `ibus engine <name>`.
 | [`pwo`](https://iso639-3.sil.org/code/pwo) | Pwo Western Karen | Western Pwo Karen (contextual) | `western-pwo-context` |
 | [`blk`](https://iso639-3.sil.org/code/blk) | Pa'o Karen | Pa'O | `table:pao-karen` |
 | [`shn`](https://iso639-3.sil.org/code/shn) | Shan | Shan Standard | `table:shan-standard` |
+| [`ctd`](https://iso639-3.sil.org/code/ctd) | Tedim Chin (Pau Cin Hau) | Chin (Pau Cin Hau) | `table:ctd` |
 
 The contextual engine reorders pending Western Pwo marks before commit; the
 direct `table:western-pwo-karen` keeps typed order.
@@ -38,3 +40,5 @@ direct `table:western-pwo-karen` keeps typed order.
 - Pa'O XKB puts Pa'O digits U+116D0–U+116D9 on Right Alt (level 3).
 - The IBus tables emit fixed single-key output; they do not reorder text.
 - `kar` (Karen, collective) also appears in the metadata of the Karen tables.
+- Pau Cin Hau uses Unicode U+11AC0–U+11AF8 and needs a font that covers it
+  (`fonts-noto-core` on Debian/Ubuntu).

@@ -12,6 +12,7 @@ Selected in the input-method picker or with `ibus engine <name>`.
 | `pwo` | Pwo Western Karen | Western Pwo Karen (contextual) | `western-pwo-context` |
 | `blk` | Pa'o Karen | Pa'O | `table:pao-karen` |
 | `shn` | Shan | Shan Standard | `table:shan-standard` |
+| `ctd` | Tedim Chin (Pau Cin Hau) | Chin (Pau Cin Hau) | `table:ctd` |
 
 The contextual engine reorders pending Western Pwo marks before commit; the
 direct table keeps typed order.

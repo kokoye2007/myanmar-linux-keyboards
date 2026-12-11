@@ -43,6 +43,7 @@ Most people want **both** — the default install does that. They do not conflic
 | `pwo` | Pwo Western Karen | Western Pwo Karen | XKB + IBus + contextual |
 | `blk` | Pa'o Karen | Pa'O | XKB + IBus |
 | `shn` | Shan | Shan Standard | XKB + IBus |
+| `ctd` | Tedim Chin (Pau Cin Hau) | Chin (Pau Cin Hau) | XKB + IBus |
 
 <details>
 <summary><b>Eastern Pwo Karen</b> (<code>kjp</code>) — layout and keys</summary>
@@ -89,6 +90,18 @@ Right Alt+2 → Pa'O digit two (U+116D2) · Shift+R → ၎
 </details>
 
 <details>
+<summary><b>Chin (Pau Cin Hau)</b> (<code>ctd</code>) — layout and keys</summary>
+
+Pau Cin Hau script on US physical keys, Unicode U+11AC0–U+11AF8. Needs a font
+that covers the range (`fonts-noto-core`).
+
+`p` → 𑫀 · `P` → 𑫑 · `a` → 𑫕 · `A` → 𑫜
+
+[Layout guide](dev/keyboards/CTD.md) · [IBus guide](dev/keyboards/ibus/ctd/README.md)
+
+</details>
+
+<details>
 <summary><b>Shan Standard</b> (<code>shn</code>) — layout and keys</summary>
 
 ![Shan Standard layout](dev/keyboards/ibus/shn/layout.png)
@@ -106,7 +119,7 @@ Installing does not switch your keyboard.
 **XKB** — add the layout in your desktop's keyboard settings, or run:
 
 ```sh
-setxkbmap -layout mm -variant kjp    # replace kjp with ksw, pwo, blk or shn
+setxkbmap -layout mm -variant kjp    # or ksw, pwo, blk, shn, ctd
 ```
 
 **IBus** — start a fresh IBus session, then pick the engine in your input-method

@@ -42,3 +42,14 @@
             </languageList>
           </configItem>
         </variant>
+        <variant>
+          <configItem>
+            <name>ctd</name>
+            <!-- Keyboard indicator for Chin layouts -->
+            <shortDescription>ctd</shortDescription>
+            <description>Chin (Pau Cin Hau)</description>
+            <languageList>
+              <iso639Id>ctd</iso639Id>
+            </languageList>
+          </configItem>
+        </variant>

@@ -49,7 +49,7 @@ case ${1:-} in
 esac
 
 if [ "$uninstall" = true ]; then
-    for name in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard; do
+    for name in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard ctd; do
         rm -f -- "$tables/$name.db" 2>/dev/null || true
     done
     rm -f -- "$comp/western-pwo-context.xml" 2>/dev/null || true
@@ -75,6 +75,7 @@ sgaw-karen:scripts/karen/sgaw/ibus-table/sgaw-karen.txt
 western-pwo-karen:scripts/karen/western-pwo/ibus-table/western-pwo-karen.txt
 pao-karen:scripts/karen/pa-o/ibus-table/pao-karen.txt
 shan-standard:scripts/shn/ibus-table/shan-standard.txt
+ctd:scripts/pau-cin-hau/ibus-table/ctd.txt
 "
 
 for spec in $tables_list; do
@@ -85,11 +86,11 @@ for spec in $tables_list; do
 done
 
 mkdir -p "$tables" "$icons" "$comp" "$ctx/ibus-context" "$ctx/ibus-table"
-for name in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard; do
+for name in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard ctd; do
     install -m 0644 "$tmp/$name.db" "$tables/$name.db"
 done
 
-for icon in kjp ksw pwo; do
+for icon in kjp ksw pwo ctd; do
     fetch "$RAW/icons/$icon.png" "$tmp/$icon.png" || die "could not fetch $icon.png"
     install -m 0644 "$tmp/$icon.png" "$icons/$icon.png"
 done

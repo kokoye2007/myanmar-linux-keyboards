@@ -25,13 +25,17 @@ ln -s "$repo" "$tmp/release tree"
 run="$tmp/release tree/run"
 for ui in cli gui; do
     args=(); [[ $ui == cli ]] || args=(-g)
-    for choice in ibus:blk xkb:kjp xkb:ksw xkb:pwo xkb:blk xkb:shn ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context ibus:shn; do
+    for choice in ibus:blk xkb:kjp xkb:ksw xkb:pwo xkb:blk xkb:shn xkb:ctd ibus:kjp ibus:ksw ibus:pwo ibus:pwo-context ibus:shn ibus:ctd; do
         backend=${choice%:*}; code=${choice#*:}
         rm -rf -- "$DESTDIR"
         printf '%s\n' "$backend" "$code" | "$run" "${args[@]}"
         share=$DESTDIR/usr/share
         if [[ $backend == xkb ]]; then
             expected=("X11/xkb/symbols/$code")
+            if [[ $code == ctd ]]; then
+                grep -q 'U11AD5' "$share/${expected[0]}"
+                grep -q 'Chin (Pau Cin Hau)' "$share/${expected[0]}"
+            fi
             if [[ $code == shn ]]; then
                 grep -q 'U1091' "$share/${expected[0]}"
                 grep -q 'U1090' "$share/${expected[0]}"
@@ -68,6 +72,20 @@ with sqlite3.connect(sys.argv[1]) as db:
 assert len(rows) == len(expected) == 93
 assert dict(rows) == expected
 assert meta['name'] == 'Shan Standard' and meta['languages'] == 'shn' and meta['layout'] == 'us'
+PY
+        elif [[ $code == ctd ]]; then
+            expected=(ibus-table/tables/ctd.db ibus-table/icons/ctd.png)
+            python3 - "$share/${expected[0]}" <<'PY'
+import sqlite3
+import sys
+
+with sqlite3.connect(sys.argv[1]) as db:
+    rows = dict(db.execute('SELECT tabkeys, phrase FROM phrases'))
+    meta = dict(db.execute('SELECT attr, val FROM ime'))
+assert len(rows) == 94, len(rows)
+assert rows['a'] == '\U00011AD5' and rows['A'] == '\U00011ADC'
+assert rows['p'] == '\U00011AC0' and rows['P'] == '\U00011AD1'
+assert meta['name'] == 'Chin (Pau Cin Hau)' and meta['languages'] == 'ctd'
 PY
         elif [[ $code == pwo-context ]]; then
             expected=(ibus/component/western-pwo-context.xml ibus-table/icons/pwo.png
@@ -123,7 +141,12 @@ grep -Fq '6) shn' "$tmp/menu"
 [[ -s $DESTDIR/usr/share/ibus-table/tables/shan-standard.db ]]
 [[ $(find "$DESTDIR" -type f | wc -l) -eq 1 ]]
 rm -rf -- "$DESTDIR"
-if printf '1\n6\n' | "$run"; then exit 1; fi
+printf '2\n7 Chin (Pau Cin Hau) (direct table)\n' | "$run" > "$tmp/menu"
+grep -Fq '7) ctd' "$tmp/menu"
+[[ -s $DESTDIR/usr/share/ibus-table/tables/ctd.db ]]
+[[ -s $DESTDIR/usr/share/ibus-table/icons/ctd.png ]]
+rm -rf -- "$DESTDIR"
+if printf '1\n7\n' | "$run"; then exit 1; fi
 [[ ! -e $DESTDIR ]]
 printf '#!/bin/sh\nexit 1\n' > "$tmp/bin/ibus-table-createdb"
 chmod +x "$tmp/bin/ibus-table-createdb"

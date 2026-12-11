@@ -11,12 +11,12 @@ DESTDIR=$tmp/root "$repo/installers/unofficial/ibus/build-ibus.sh" >/dev/null
 share=$tmp/root/usr/share
 
 # 1. Five compiled tables.
-for name in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard; do
+for name in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard ctd; do
     [ -s "$share/ibus-table/tables/$name.db" ] || { echo "missing $name.db"; exit 1; }
 done
 
 # 2. Three icons referenced by the tables.
-for icon in kjp ksw pwo; do
+for icon in kjp ksw pwo ctd; do
     [ -s "$share/ibus-table/icons/$icon.png" ] || { echo "missing $icon.png"; exit 1; }
 done
 
@@ -44,6 +44,7 @@ expected = {
     "western-pwo-karen": ("WestPwoKaren", "pwo"),
     "pao-karen": ("Pa'O", "blk"),
     "shan-standard": ("Shan Standard", "shn"),
+    "ctd": ("Chin (Pau Cin Hau)", "ctd"),
 }
 for name, (want_name, want_lang) in expected.items():
     with sqlite3.connect(f"{tables}/{name}.db") as c:

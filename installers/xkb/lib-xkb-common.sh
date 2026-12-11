@@ -2,13 +2,14 @@
 # Shared logic for the standalone XKB installers (CLI and Zenity GUI).
 # Source this file; do not execute it directly.
 
-xkb_codes=(kjp ksw pwo blk shn)
+xkb_codes=(kjp ksw pwo blk shn ctd)
 declare -gA xkb_names=(
     [kjp]='Eastern Pwo Karen'
     [ksw]='Sgaw Karen (Kawthoolei)'
     [pwo]='Western Pwo Karen'
     [blk]="Pa'O"
     [shn]='Shan Standard'
+    [ctd]='Chin (Pau Cin Hau)'
 )
 declare -gA xkb_sources=(
     [kjp]='karen/eastern-pwo/xkb/kjp'
@@ -16,6 +17,7 @@ declare -gA xkb_sources=(
     [pwo]='karen/western-pwo/xkb/pwo'
     [blk]='karen/pa-o/xkb/blk'
     [shn]='shn/xkb/shn'
+    [ctd]='pau-cin-hau/xkb/ctd'
 )
 XKB_SRC=''
 XKB_SYMBOLS=''

@@ -13,14 +13,14 @@ makedepends=(ibus-table)
 optdepends=('python3-gobject: Western Pwo contextual engine'
             'ibus: required to activate any engine')
 source=("eastern-pwo-karen.txt" "sgaw-karen.txt" "western-pwo-karen.txt"
-        "pao-karen.txt" "shan-standard.txt"
-        "kjp.png" "ksw.png" "pwo.png"
+        "pao-karen.txt" "shan-standard.txt" "ctd.txt"
+        "kjp.png" "ksw.png" "pwo.png" "ctd.png"
         "western_pwo.py" "western-pwo-context.xml")
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
+sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
             'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
 
 build() {
-    for t in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard; do
+    for t in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard ctd; do
         ibus-table-createdb -n "$srcdir/$t.db" -s "$srcdir/$t.txt"
     done
 }
@@ -32,7 +32,7 @@ package() {
     install -d "$pkgdir/usr/share/myanmar-linux-keyboards/western-pwo/ibus-table"
 
     install -m0644 "$srcdir"/*.db "$pkgdir/usr/share/ibus-table/tables/"
-    install -m0644 "$srcdir/kjp.png" "$srcdir/ksw.png" "$srcdir/pwo.png" \
+    install -m0644 "$srcdir/kjp.png" "$srcdir/ksw.png" "$srcdir/pwo.png" "$srcdir/ctd.png" \
         "$pkgdir/usr/share/ibus-table/icons/"
     install -m0644 "$srcdir/western-pwo-context.xml" "$pkgdir/usr/share/ibus/component/"
     install -m0755 "$srcdir/western_pwo.py" \

@@ -4,6 +4,9 @@ Notable changes to the keyboards and installers are recorded here.
 
 ## Unreleased
 
+- Added Pau Cin Hau (Tedim Chin, ISO 639-3 `ctd`) as XKB variant `mm(ctd)` and
+  IBus engine `table:ctd`, ported from the MIT-licensed Keyman keyboard.
+
 - Release notes now list every keyboard with its ISO 639-3 code, language, and
   name, generated from `docs/KEYBOARDS.md` and `docs/release-notes/`.
 - README documents the binary packages (`.deb`, `.rpm`, Arch tarball) and the

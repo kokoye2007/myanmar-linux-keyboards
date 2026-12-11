@@ -1,0 +1,133 @@
+### File header must not be changed
+SCIM_Generic_Table_Phrase_Library_TEXT
+VERSION_1_0
+
+### Begin Table definition.
+BEGIN_DEFINITION
+UUID = 7d3c5b1e-2a4f-4c8d-9e6b-1f0a2b3c4d5e
+SERIAL_NUMBER = 20261211
+NAME = Chin (Pau Cin Hau)
+NAME.en_US = Chin (Pau Cin Hau)
+DESCRIPTION = Chin (Pau Cin Hau)
+DESCRIPTION.en_US = Chin (Pau Cin Hau)
+LANGUAGES = ctd
+AUTHOR = Keyman pau_cin_hau (MIT); IBus table adaptation
+STATUS_PROMPT = PCH
+AUTO_SELECT = TRUE
+AUTO_WILDCARD = FALSE
+SINGLE_WILDCARD_CHAR = ？
+MULTI_WILDCARD_CHAR = ＊
+AUTO_COMMIT = TRUE
+ALWAYS_SHOW_LOOKUP = FALSE
+DEF_FULL_WIDTH_PUNCT = FALSE
+DEF_FULL_WIDTH_LETTER = FALSE
+USER_CAN_DEFINE_PHRASE = FALSE
+PINYIN_MODE = FALSE
+DYNAMIC_ADJUST = FALSE
+MAX_KEY_LENGTH = 1
+LAYOUT = us
+ICON = ctd.png
+VALID_INPUT_CHARS = !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+COMMIT_KEYS = Return
+SELECT_KEYS = F1
+PAGE_UP_KEYS = Page_Up
+PAGE_DOWN_KEYS = Page_Down
+END_DEFINITION
+
+### Begin Table data.
+BEGIN_TABLE
+!	!	1000
+"	𑫩	1000
+#	#	1000
+$	$	1000
+%	%	1000
+&	&	1000
+'	'	1000
+(	(	1000
+)	)	1000
+*	*	1000
++	+	1000
+,	,	1000
+-	-	1000
+.	.	1000
+/	/	1000
+0	0	1000
+1	1	1000
+2	2	1000
+3	3	1000
+4	4	1000
+5	5	1000
+6	6	1000
+7	7	1000
+8	8	1000
+9	9	1000
+:	𑫮	1000
+;	;	1000
+<	𑫰	1000
+=	=	1000
+>	𑫯	1000
+?	𑫶	1000
+@	@	1000
+A	𑫜	1000
+B	𑫵	1000
+C	𑫳	1000
+D	𑫬	1000
+E	𑫘	1000
+F	𑫥	1000
+G	𑫦	1000
+H	𑫧	1000
+I	𑫛	1000
+J	𑫭	1000
+K	𑫨	1000
+L	𑫱	1000
+M	𑫲	1000
+N	𑫪	1000
+O	𑫙	1000
+P	𑫑	1000
+Q	𑫔	1000
+R	𑫒	1000
+S	𑫫	1000
+T	𑫏	1000
+U	𑫡	1000
+V	𑫴	1000
+W	𑫝	1000
+X	𑫸	1000
+Y	𑫠	1000
+Z	𑫷	1000
+[	[	1000
+\	\	1000
+]	]	1000
+^	^	1000
+_	_	1000
+`	`	1000
+a	𑫕	1000
+b	𑫌	1000
+c	𑫍	1000
+d	𑫄	1000
+e	𑫖	1000
+f	𑫓	1000
+g	𑫉	1000
+h	𑫈	1000
+i	𑫟	1000
+j	𑫗	1000
+k	𑫁	1000
+l	𑫂	1000
+m	𑫃	1000
+n	𑫇	1000
+o	𑫢	1000
+p	𑫀	1000
+q	𑫞	1000
+r	𑫤	1000
+s	𑫋	1000
+t	𑫎	1000
+u	𑫣	1000
+v	𑫆	1000
+w	𑫚	1000
+x	𑫊	1000
+y	𑫐	1000
+z	𑫅	1000
+{	{	1000
+|	|	1000
+}	}	1000
+~	~	1000
+END_TABLE

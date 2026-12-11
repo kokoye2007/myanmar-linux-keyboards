@@ -32,7 +32,8 @@ for spec in \
     sgaw-karen:scripts/karen/sgaw/ibus-table/sgaw-karen.txt \
     western-pwo-karen:scripts/karen/western-pwo/ibus-table/western-pwo-karen.txt \
     pao-karen:scripts/karen/pa-o/ibus-table/pao-karen.txt \
-    shan-standard:scripts/shn/ibus-table/shan-standard.txt
+    shan-standard:scripts/shn/ibus-table/shan-standard.txt \
+    ctd:scripts/pau-cin-hau/ibus-table/ctd.txt
 do
     name=${spec%%:*}; src=$root/${spec#*:}
     [ -f "$src" ] || { echo "missing $src" >&2; exit 1; }
@@ -43,7 +44,7 @@ do
 done
 
 # Icons referenced by the tables (Shan and Pa'O use the stock icon).
-for icon in kjp ksw pwo; do
+for icon in kjp ksw pwo ctd; do
     install -m 0644 "$root/icons/$icon.png" "$icons/$icon.png"
 done
 
