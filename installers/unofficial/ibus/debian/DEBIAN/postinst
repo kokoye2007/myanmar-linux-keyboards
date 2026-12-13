@@ -1,0 +1,12 @@
+#!/bin/sh
+# Refresh the IBus registry cache. Never fails the package operation.
+set -e
+case "$1" in
+configure)
+    if command -v ibus >/dev/null 2>&1; then
+        ibus write-cache --system >/dev/null 2>&1 || true
+    fi
+    echo "myanmar-ibus: run 'ibus restart' (or log out and in) to load the engines" >&2
+    ;;
+esac
+exit 0

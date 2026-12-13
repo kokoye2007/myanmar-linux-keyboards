@@ -1,0 +1,23 @@
+#!/bin/sh
+# Back up hand-installed (unowned) tables this package is about to replace.
+# Uses only the system, never files from this package (not unpacked yet).
+set -e
+case "$1" in
+install|upgrade)
+    tables=/usr/share/ibus-table/tables
+    for name in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard ctd; do
+        f=$tables/$name.db
+        [ -f "$f" ] || continue
+        # Owned by a package (including an earlier version of this one): skip.
+        if dpkg-query -S "$f" >/dev/null 2>&1; then continue; fi
+        dest=/var/backups/myanmar-ibus
+        if mkdir -p "$dest" 2>/dev/null \
+           && cp -p -- "$f" "$dest/$name.db.$(date +%Y%m%d%H%M%S)" 2>/dev/null; then
+            echo "myanmar-ibus: backed up unowned $f to $dest" >&2
+        else
+            echo "myanmar-ibus: warning: replacing unowned $f (backup failed)" >&2
+        fi
+    done
+    ;;
+esac
+exit 0

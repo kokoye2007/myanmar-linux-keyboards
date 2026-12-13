@@ -1,13 +1,19 @@
 Package: myanmar-ibus-unofficial
-Version: 0.0.0
+Version: @VERSION@
 Section: x11
 Priority: optional
 Architecture: all
 Depends: ibus, ibus-table
-Recommends: python3-gi, gir1.2-ibus-1.0
+Recommends: python3, python3-gi, gir1.2-ibus-1.0
 Maintainer: Myanmar Linux Keyboards <dev@users.noreply.github.com>
-Description: Unofficial Karen, Pa'o and Shan IBus engines
+Description: Unofficial Karen, Pa'o, Shan and Pau Cin Hau IBus engines
  Installs direct IBus tables for Eastern Pwo Karen, Sgaw Karen, Western Pwo
- Karen, Pa'o and Shan Standard, plus the optional Western Pwo contextual
- engine. Unofficial: these engines are not part of the distribution's IBus
- packages.
+ Karen, Pa'o, Shan Standard and Pau Cin Hau (Chin), plus the optional Western
+ Pwo contextual engine. Unofficial: these engines are not part of the
+ distribution's IBus packages.
+ .
+ The tables need only ibus and ibus-table. The contextual engine is a Python
+ program and needs python3, python3-gi and gir1.2-ibus-1.0, which are
+ Recommends so the tables stay usable without Python.
+ .
+ Version is stamped from installers/unofficial/ibus/VERSION at build time.
