@@ -39,6 +39,61 @@ Notable changes to the keyboards and installers are recorded here.
 
 ### Fixed
 
+- XKB packages no longer delete the system's `symbols/mm`, `base.xml`, and
+  `evdev.xml` on removal. Originals are restored while the helper library is
+  still installed (Debian `prerm remove`, RPM `%preun`, Arch `pre_remove`), and
+  a failed restore prints a reinstall hint instead of blocking removal.
+- Debian maintainer scripts dispatch on the real `$1`: upgrades keep the patch
+  instead of failing in `preinst`, `abort-*` re-applies it, and `purge` removes
+  `/var/backups/myanmar-xkb`. Upgrading from 1.0.5 repairs files the old
+  `prerm` deleted.
+- The RPM no longer sources its library in `%pre`, which made fresh installs fail.
+- After a distro `xkb-data` / `xkeyboard-config` upgrade the variants are
+  re-applied automatically: a dpkg trigger (Debian) and an RPM file trigger
+  join the existing pacman hook. The Arch hook no longer aborts when
+  `XKB_ROOT` is unset, which made it fail on every real run.
+- An interrupted patch can no longer overwrite the original backup with patched
+  content, and `purge` keeps backups when the restore was refused.
+- Chin (Pau Cin Hau, `ctd`) and Mizo (`lus`) now actually install: the variant
+  list comes from `payload/variants.lst` instead of a hard-coded four-variant list.
+- `base.lst` and `evdev.lst` are backed up and restored. Backups carry a SHA-256
+  sidecar that is checked before restore, are refreshed when a distro upgrade
+  replaces the original, and patched files are written atomically.
+- The IBus `.deb` is versioned from `installers/unofficial/ibus/VERSION` instead
+  of the XKB version.
+- The Arch IBus source tarball includes the Pau Cin Hau table and icon, and its
+  PKGBUILD checksum list matches its sources. Arch `optdepends` now name
+  `python` and `python-gobject`.
+- IBus packages refresh the IBus cache after install and removal, and back up
+  hand-installed tables they replace (`/var/backups/myanmar-ibus`).
+- The system IBus installer installs and removes all six tables and four icons.
+
+### Security
+
+- The bootstrap installer verifies each package against `SHA256SUMS.<stream>`
+  from the same release and aborts on a mismatch or missing entry, with no
+  fallback. Source installs are pinned to the release tag; running scripts from
+  `main` requires `MYANMAR_XKB_REF=main` and prints a warning.
+- The bootstrap fails clearly on GitHub API errors, on an explicit `--version`
+  that does not exist, and on a failed package install, instead of silently
+  installing from source. Version strings are validated; https downloads require
+  TLS 1.2. A failed download is now reported as a failure (it was treated as
+  success), and `curl ... | sudo sh` asks for confirmation on the terminal.
+- CI grants `contents: write` only to the release jobs, pins every action to a
+  commit SHA (with Dependabot updates), and publishes a release only when the
+  tagged commit is on `main`.
+
+### CI
+
+- Each tag builds only its own stream; tag runs are never cancelled.
+- Shellcheck covers every tracked shell script. New tests check payload
+  consistency (`test-payload.sh`) and the built `.deb`, `.rpm`, and Arch
+  tarball contents (`test-ibus-packages.sh`); `test-deb.sh` now runs the real
+  maintainer scripts in dpkg order on hermetic fixtures.
+- Arch source tarballs are built by `build-pkg.sh --source-tarball`, which
+  verifies every PKGBUILD source. Pull requests touching `scripts/`, `icons/`,
+  or the release notes now run CI.
+
 - Rebuilt the Eastern Pwo `.km2` from the corrected `.kms` and verified Shift+Y, Shift+7, Shift+P, and Shift+R in the KeyMagic runtime.
 
 - Aligned the Eastern Pwo KeyMagic source and direct IBus table with standalone XKB on Shift+Y (`ရ`, U+101B), Shift+7 (`&`, U+0026), and Shift+P (`ဏ`, U+100F). Unshifted P remains `စ` (U+1005).

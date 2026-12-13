@@ -25,10 +25,16 @@ distro-owned XKB files; must back up before touching anything.
 - [x] Tests: fake-root install/remove, backup idempotency, missing-backup fallback, XML + `xkbcomp` validation.
 - [x] Document upgrade behaviour (distro update overwrites patched files).
 - [x] Arch pacman hook re-applies the patch after xkeyboard-config upgrades.
-- [ ] Add apt/dnf hooks so Debian and RPM upgrades re-apply the patch automatically.
+- [x] Add apt/dnf hooks so Debian and RPM upgrades re-apply the patch automatically (dpkg trigger, RPM file trigger).
 - [ ] Test the RPM and Arch packages on their native distros (built and syntax-checked only).
-- [ ] Audit fixes (see docs/ref/unofficial-installer-audit.md): prerm/postrm restore swap, atomic symbol append, backup sha verification, `$1` phase dispatch and purge handling, third-party modification detection.
-- [ ] Add apt/dnf upgrade hooks (Arch hook done) — release blocker per docs/ref/unofficial-installer-plan-review.md.
+- [x] Audit fixes (see docs/ref/unofficial-installer-audit.md): prerm/postrm restore swap, atomic symbol append, backup sha verification, `$1` phase dispatch and purge handling, third-party modification detection.
+- [x] Ship `ctd` and `lus` in the XKB package; back up and restore `base.lst`/`evdev.lst`.
+- [x] Fix IBus `.deb` version, Arch IBus tarball contents and checksum count.
+- [x] Bootstrap: verify SHA256SUMS, pin source fallback to the release tag, fail on API errors.
+- [x] CI: least-privilege permissions, SHA-pinned actions, main-only releases, full shellcheck.
+- [ ] Release the fixes as `xkb-v1.0.6` and `ibus-v1.0.3`.
+- [x] Add apt/dnf upgrade hooks (Arch hook done) — release blocker per docs/ref/unofficial-installer-plan-review.md.
+- [ ] Test the RPM file trigger and the Arch pacman hook on native Fedora and Arch.
 - [x] Record payload provenance (xkeyboard-config commit hash) and single-source the package version.
 - [x] One-line bootstrap installer with OS/version detection and package fallback.
 - [x] GitHub Actions: shellcheck, three regressions, build deb/rpm, attach to release.
