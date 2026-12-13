@@ -1,46 +1,53 @@
 #!/bin/sh
-# Shared maintainer-script body for the Debian package. Sourced by preinst,
-# postinst, prerm, and postrm. Expects DPKG_MAINTSCRIPT_PACKAGE-style $1 phase.
+# Shared body for the Debian prerm and postinst scripts (installed as
+# /usr/share/myanmar-xkb/debian-maintscript.sh). Sourced with PHASE=prerm|postinst
+# and ACTION set to the real maintainer-script $1.
+#
+# preinst and postrm are self-contained: they never source the library, because
+# dpkg has already removed it by the time postrm runs.
 set -eu
 
 XKB_ROOT=${XKB_ROOT:-}
 LIBDIR=${XKB_ROOT%/}/usr/share/myanmar-xkb
 export XKB_ROOT
+payload=$LIBDIR/payload
+
+if [ ! -f "$LIBDIR/lib-myanmar-xkb.sh" ]; then
+    echo "myanmar-xkb: library missing; reinstall myanmar-xkb-unofficial" >&2
+    echo "myanmar-xkb: to recover the stock layout: apt-get install --reinstall xkb-data" >&2
+    # Never block removal/upgrade; only a failed configure is an error.
+    [ "${PHASE:-}" = postinst ] && [ "${ACTION:-}" = configure ] && exit 1
+    exit 0
+fi
 # shellcheck source=lib-myanmar-xkb.sh
 . "$LIBDIR/lib-myanmar-xkb.sh"
 
-payload=$LIBDIR/payload
-
-case ${PHASE:-} in
-    backup)
-        backup_all || { log "backup failed; refusing to install"; exit 1; }
+case ${PHASE:-}:${ACTION:-} in
+    prerm:remove|prerm:deconfigure)
+        # Restore while the library is still installed. Never fails.
+        safe_restore "$payload"
         ;;
-    patch)
+    prerm:upgrade|prerm:failed-upgrade)
+        # Keep the patch: the new postinst re-applies it idempotently.
+        ;;
+    postinst:configure)
+        load_variants "$payload" || exit 1
+        backup_all || { log "backup failed; refusing to patch"; exit 1; }
         patch_xkb "$payload" || { log "patching XKB failed"; exit 1; }
         ;;
-    remove-files)
-        # prerm: drop the patched files so the package no longer provides them.
-        # The backups stay in place for postrm.
-        for rel in $XKB_FILES; do
-            rm -f -- "$XKB_PREFIX/$rel" 2>/dev/null || true
-        done
+    postinst:triggered)
+        # xkb-data (or anything else) replaced files under /usr/share/X11/xkb.
+        # patch_xkb refreshes the now-stale backups, then re-applies. Never
+        # fail here: a failed trigger would leave dpkg with pending triggers.
+        patch_xkb "$payload" \
+            || log "could not re-apply after an xkb-data update; run: dpkg-reconfigure myanmar-xkb-unofficial"
         ;;
-    restore)
-        # postrm: restore originals, or tell the user how to reinstall.
-        if restore_all; then
-            log "restored original XKB files"
-        else
-            rc=$?
-            if [ "$rc" = 2 ]; then
-                log "no backups found; reinstall the distro package:"
-                log "  apt-get install --reinstall xkb-data"
-                log "  dnf reinstall xkeyboard-config"
-                log "  pacman -S xkeyboard-config"
-            else
-                log "restore failed; reinstall xkb-data to recover"
-            fi
-        fi
+    postinst:abort-upgrade|postinst:abort-remove|postinst:abort-deconfigure)
+        # A removal/upgrade was rolled back: put the patch back.
+        patch_xkb "$payload" || log "could not re-apply the patch after abort"
         ;;
     *)
-        log "unknown phase: ${PHASE:-unset}"; exit 1 ;;
+        log "nothing to do for ${PHASE:-?} ${ACTION:-}"
+        ;;
 esac
+exit 0

@@ -1,0 +1,15 @@
+// fixture: NEWER pristine Burmese symbols file (simulated distro upgrade)
+default partial alphanumeric_keys
+xkb_symbols "basic" {
+    name[Group1]= "Burmese";
+    key <AD01> {[      U1006,      U1008,          q,       Q  ]};
+    key <AD02> {[      U1010,      U1012,          w,       W  ]};
+};
+
+partial alphanumeric_keys
+xkb_symbols "shn" {
+    name[Group1]= "Shan";
+    key <AE01> {[          1,      exclam  ]};
+    key <AE10> {[          0,  parenright  ]};
+    key <AD01> {[      U1078,      UAA61,          q,       Q  ]};
+};

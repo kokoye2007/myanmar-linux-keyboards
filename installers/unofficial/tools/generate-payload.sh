@@ -2,6 +2,8 @@
 # Regenerate the payload from the local xkeyboard-config checkout.
 # Usage: generate-payload.sh /path/to/xkeyboard-config [commit-ish]
 set -eu
+# After regenerating, run tests/test-payload.sh: the installers derive the variant
+# list from the first column of payload/variants.lst, so lst, xml and symbols must agree.
 
 xkc=${1:?usage: generate-payload.sh /path/to/xkeyboard-config [commit-ish]}
 ref=${2:-HEAD}

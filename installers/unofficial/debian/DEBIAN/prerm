@@ -1,6 +1,13 @@
 #!/bin/sh
-# remove-files phase. Honors XKB_ROOT for staged/fake-root testing.
+# prerm remove|deconfigure: restore the distro files while the library still
+# exists. upgrade: nothing (new postinst re-patches). Honors XKB_ROOT.
 set -eu
-PHASE=remove-files
-. "${XKB_ROOT%/}/usr/share/myanmar-xkb/debian-maintscript.sh"
-exit 0
+PHASE=prerm
+ACTION=${1:-}
+if [ ! -f "${XKB_ROOT:-}/usr/share/myanmar-xkb/debian-maintscript.sh" ]; then
+    echo "myanmar-xkb: helper missing; to recover run: apt-get install --reinstall xkb-data" >&2
+    exit 0
+fi
+# shellcheck source=debian/maintscript.sh
+. "${XKB_ROOT:-}/usr/share/myanmar-xkb/debian-maintscript.sh"
+# not reached: maintscript.sh exits

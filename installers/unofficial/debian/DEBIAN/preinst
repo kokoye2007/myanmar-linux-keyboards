@@ -1,6 +1,9 @@
 #!/bin/sh
-# backup phase. Honors XKB_ROOT for staged/fake-root testing.
-set -eu
-PHASE=backup
-. "${XKB_ROOT%/}/usr/share/myanmar-xkb/debian-maintscript.sh"
+# preinst install|upgrade|abort-upgrade: nothing to do. Backup and patching happen
+# in postinst configure, once the package's own files are unpacked.
+set -e
+case ${1:-} in
+    install|upgrade|abort-upgrade) ;;
+    *) echo "preinst called with unknown argument '${1:-}'" >&2; exit 1 ;;
+esac
 exit 0

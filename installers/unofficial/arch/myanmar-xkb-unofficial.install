@@ -1,29 +1,30 @@
 # shellcheck shell=bash disable=SC1090
 # Hooks for the unofficial XKB patch package.
+#
+# pre_remove restores while the library is still on disk; post_remove runs after
+# pacman deleted the package files, so it must not need the library.
 
 _lib=/usr/share/myanmar-xkb/lib-myanmar-xkb.sh
 _payload=/usr/share/myanmar-xkb/payload
 
-pre_install() {
-    . "$_lib"; backup_all || { echo 'myanmar-xkb: backup failed; aborting' >&2; return 1; }
+_apply() {
+    . "$_lib" || return 1
+    load_variants "$_payload" || return 1
+    backup_all || { echo 'myanmar-xkb: backup failed; not patching' >&2; return 1; }
+    patch_xkb "$_payload" || { echo 'myanmar-xkb: patch failed' >&2; return 1; }
 }
-pre_upgrade() { pre_install "$@"; }
 
-post_install() {
-    . "$_lib"; patch_xkb "$_payload" || echo 'myanmar-xkb: patch failed' >&2
-}
-post_upgrade() { post_install "$@"; }
+# Backup first, then patch; also runs on upgrade (idempotent).
+post_install() { _apply || true; }
+post_upgrade() { _apply || true; }
 
+# Restore the originals; remove the backups only if that succeeded. Never fails.
 pre_remove() {
-    . "$_lib"
-    for rel in $XKB_FILES; do rm -f -- "$XKB_PREFIX/$rel" 2>/dev/null || true; done
-}
-
-post_remove() {
-    . "$_lib"
-    if restore_all; then
-        :
+    if [ -f "$_lib" ]; then
+        . "$_lib"
+        safe_restore "$_payload"
     else
-        echo 'myanmar-xkb: no backup found; run: pacman -S xkeyboard-config' >&2
+        echo 'myanmar-xkb: library missing; run: pacman -S xkeyboard-config' >&2
     fi
+    return 0
 }

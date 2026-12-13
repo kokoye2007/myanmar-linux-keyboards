@@ -2,7 +2,8 @@
 # Unofficial system-wide installer for the Myanmar-family XKB variants.
 #
 # Patches the installed xkeyboard-config files so `setxkbmap -layout mm
-# -variant kjp|ksw|pwo|blk|shn` works without waiting for an upstream release.
+# -variant <name>` works for every variant in
+# payload/variants.lst (and shn) without waiting for an upstream release.
 # Backs up the originals first and restores them on --uninstall.
 #
 # Usage:
@@ -20,7 +21,7 @@ payload=$here/payload
 uninstall=false
 
 usage() {
-    sed -n '2,13p' "$self" | sed 's/^# \{0,1\}//'
+    sed -n '2,14p' "$self" | sed 's/^# \{0,1\}//'
 }
 
 while [ $# -gt 0 ]; do
@@ -50,7 +51,9 @@ if [ "$uninstall" != true ]; then
 fi
 
 if [ "$uninstall" = true ]; then
+    load_variants "$payload" || true
     if restore_all; then
+        remove_backups
         log "restored original XKB files"
     else
         rc=$?
