@@ -65,5 +65,7 @@ exit 0
 %{_datadir}/myanmar-linux-keyboards
 
 %changelog
-* Fri Dec 11 2026 Myanmar Linux Keyboards <dev@users.noreply.github.com> - %{version}-1
+* Mon Dec 14 2026 Myanmar Linux Keyboards <dev@users.noreply.github.com> - 1.0.3-1
+- Version from ibus/VERSION; Chin (ctd) table included.
+* Fri Dec 11 2026 Myanmar Linux Keyboards <dev@users.noreply.github.com> - 1.0.0-1
 - Initial unofficial IBus engines: Karen, Pa'o, Shan.

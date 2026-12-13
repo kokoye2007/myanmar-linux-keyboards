@@ -68,7 +68,7 @@ exit 0
 %{_datadir}/myanmar-xkb
 
 %changelog
-* Mon Dec 14 2026 Myanmar Linux Keyboards <dev@users.noreply.github.com> - 1.0.5-1
+* Mon Dec 14 2026 Myanmar Linux Keyboards <dev@users.noreply.github.com> - 1.0.6-1
 - Restore in %preun (final erase) while the library exists; no lib use in %pre/%postun.
 * Fri Dec 11 2026 Myanmar Linux Keyboards <dev@users.noreply.github.com> - 1.0.0-1
 - Initial unofficial package: Karen and Pa'o variants, Shan digits.
