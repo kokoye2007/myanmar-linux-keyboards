@@ -14,6 +14,12 @@ Selected with `setxkbmap -layout mm -variant <code>` or the desktop input settin
 | `ctd` | Tedim Chin (Pau Cin Hau) | Chin (Pau Cin Hau) | `mm(ctd)` |
 | `lus` | Mizo (Lushai) | Mizo | `mm(lus)` |
 
+## Upgrade from 1.0.5 and earlier
+
+Releases xkb-v1.0.0 to xkb-v1.0.5 were withdrawn: removing those packages deleted
+the patched XKB files instead of restoring the distribution originals. Install
+1.0.6 over them; its removal restores the backed-up originals.
+
 ## Packages
 
 | Distribution | File |

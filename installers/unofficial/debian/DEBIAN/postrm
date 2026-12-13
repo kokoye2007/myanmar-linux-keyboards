@@ -1,6 +1,19 @@
 #!/bin/sh
-# restore phase. Honors XKB_ROOT for staged/fake-root testing.
-set -eu
-PHASE=restore
-. "${XKB_ROOT%/}/usr/share/myanmar-xkb/debian-maintscript.sh"
+# postrm: self-contained, never sources the library (dpkg already removed it).
+# purge deletes the backup directory. Honors XKB_ROOT for fake-root tests.
+set -e
+case ${1:-} in
+    purge)
+        # prerm removes the backups after a successful restore. If they are
+        # still here, the restore was refused (e.g. a corrupt backup) and they
+        # may be the only copy of the originals: keep them.
+        dir=${XKB_ROOT:-}/var/backups/myanmar-xkb
+        if [ -d "$dir" ]; then
+            echo "myanmar-xkb: keeping $dir (restore did not complete)." >&2
+            echo "myanmar-xkb: recover with: apt-get install --reinstall xkb-data; then delete that directory." >&2
+        fi
+        ;;
+    remove|upgrade|failed-upgrade|abort-install|abort-upgrade|disappear) ;;
+    *) echo "postrm called with unknown argument '${1:-}'" >&2; exit 1 ;;
+esac
 exit 0

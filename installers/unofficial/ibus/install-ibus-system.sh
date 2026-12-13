@@ -2,8 +2,9 @@
 # Install the IBus engines system-wide from fetched sources.
 #
 # Fetches the table sources and icons, compiles the direct tables, and installs
-# the contextual engine. No packages, no repository. Backs up nothing: unlike the
-# XKB patch, these files are ours and do not belong to a distro package.
+# the contextual engine. No packages, no repository. Backs up nothing and
+# overwrites any same-named table already under /usr/share/ibus-table/tables
+# (a note is logged); the .deb/.rpm packages back up unowned files instead.
 #
 # Usage:
 #   install-ibus-system.sh              # install
@@ -43,22 +44,53 @@ fetch() {
 uninstall=false
 case ${1:-} in
     --uninstall) uninstall=true ;;
-    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     '') : ;;
     *) die "unknown option: $1" ;;
 esac
 
+# name:repo-path pairs: the single list of shipped tables. Table names and the
+# uninstall set are both derived from it.
+tables_list="
+eastern-pwo-karen:scripts/karen/eastern-pwo/ibus-table/eastern-pwo-karen.txt
+sgaw-karen:scripts/karen/sgaw/ibus-table/sgaw-karen.txt
+western-pwo-karen:scripts/karen/western-pwo/ibus-table/western-pwo-karen.txt
+pao-karen:scripts/karen/pa-o/ibus-table/pao-karen.txt
+shan-standard:scripts/shn/ibus-table/shan-standard.txt
+ctd:scripts/pau-cin-hau/ibus-table/ctd.txt
+"
+# Icons we ship (Shan and Pa'O use the stock ibus-table icon).
+icons_list="kjp ksw pwo ctd"
+
+refresh_cache() {
+    # Only meaningful against the real system; failure is never fatal.
+    [ -z "$root" ] || return 0
+    if command -v ibus >/dev/null 2>&1; then
+        ibus write-cache --system >/dev/null 2>&1 || true
+    fi
+}
+
 if [ "$uninstall" = true ]; then
-    for name in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard ctd; do
-        rm -f -- "$tables/$name.db" 2>/dev/null || true
+    count=0
+    for spec in $tables_list; do
+        rm -f -- "$tables/${spec%%:*}.db" 2>/dev/null || true
+        count=$((count + 1))
     done
     rm -f -- "$comp/western-pwo-context.xml" 2>/dev/null || true
     rm -rf -- "$ctx" 2>/dev/null || true
-    # Icons may be shared with other packages; remove only if the tables are gone.
-    if [ ! -e "$tables/sgaw-karen.db" ] && [ ! -e "$tables/western-pwo-karen.db" ]; then
-        rm -f -- "$icons/kjp.png" "$icons/ksw.png" "$icons/pwo.png" 2>/dev/null || true
+    # Remove icons only once none of our tables remain.
+    remaining=false
+    for spec in $tables_list; do
+        [ ! -e "$tables/${spec%%:*}.db" ] || remaining=true
+    done
+    if [ "$remaining" = false ]; then
+        for icon in $icons_list; do
+            rm -f -- "$icons/$icon.png" 2>/dev/null || true
+        done
     fi
-    log "removed IBus engines"
+    refresh_cache
+    log "removed $count IBus tables and the contextual engine"
+    log "run 'ibus restart' to drop them from the running session"
     exit 0
 fi
 
@@ -68,16 +100,6 @@ command -v ibus-table-createdb >/dev/null 2>&1 \
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 
-# name:repo-path pairs
-tables_list="
-eastern-pwo-karen:scripts/karen/eastern-pwo/ibus-table/eastern-pwo-karen.txt
-sgaw-karen:scripts/karen/sgaw/ibus-table/sgaw-karen.txt
-western-pwo-karen:scripts/karen/western-pwo/ibus-table/western-pwo-karen.txt
-pao-karen:scripts/karen/pa-o/ibus-table/pao-karen.txt
-shan-standard:scripts/shn/ibus-table/shan-standard.txt
-ctd:scripts/pau-cin-hau/ibus-table/ctd.txt
-"
-
 for spec in $tables_list; do
     name=${spec%%:*}; rel=${spec#*:}
     fetch "$RAW/$rel" "$tmp/$name.txt" || die "could not fetch $rel"
@@ -86,11 +108,17 @@ for spec in $tables_list; do
 done
 
 mkdir -p "$tables" "$icons" "$comp" "$ctx/ibus-context" "$ctx/ibus-table"
-for name in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard ctd; do
+count=0
+for spec in $tables_list; do
+    name=${spec%%:*}
+    if [ -e "$tables/$name.db" ]; then
+        log "note: replacing existing $tables/$name.db (not backed up)"
+    fi
     install -m 0644 "$tmp/$name.db" "$tables/$name.db"
+    count=$((count + 1))
 done
 
-for icon in kjp ksw pwo ctd; do
+for icon in $icons_list; do
     fetch "$RAW/icons/$icon.png" "$tmp/$icon.png" || die "could not fetch $icon.png"
     install -m 0644 "$tmp/$icon.png" "$icons/$icon.png"
 done
@@ -103,5 +131,6 @@ install -m 0755 "$tmp/western_pwo.py" "$ctx/ibus-context/western_pwo.py"
 install -m 0644 "$tmp/western-pwo-karen.txt" "$ctx/ibus-table/western-pwo-karen.txt"
 install -m 0644 "$tmp/ctx.xml" "$comp/western-pwo-context.xml"
 
-log "installed 5 IBus tables and the Western Pwo contextual engine"
-log "start a fresh IBus session, then pick an engine (e.g. 'Shan Standard')"
+refresh_cache
+log "installed $count IBus tables and the Western Pwo contextual engine"
+log "run 'ibus restart', then pick an engine (e.g. 'Shan Standard')"

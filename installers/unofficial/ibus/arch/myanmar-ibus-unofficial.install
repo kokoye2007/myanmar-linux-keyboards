@@ -1,0 +1,23 @@
+# Failure-tolerant IBus cache refresh; never fails the pacman transaction.
+# Note: pacman refuses to overwrite unowned files under /usr/share/ibus-table,
+# so hand-installed tables are never silently replaced on Arch.
+
+_refresh_cache() {
+    if command -v ibus >/dev/null 2>&1; then
+        ibus write-cache --system >/dev/null 2>&1 || true
+    fi
+}
+
+post_install() {
+    _refresh_cache
+    echo "myanmar-ibus: run 'ibus restart' (or log out and in) to load the engines"
+}
+
+post_upgrade() {
+    post_install
+}
+
+post_remove() {
+    _refresh_cache
+    echo "myanmar-ibus: run 'ibus restart' to drop the removed engines"
+}

@@ -4,6 +4,8 @@
 # overwrites symbols/mm and rules/*.xml. Called by the pacman hook.
 set -eu
 # XKB_ROOT is honoured so the hook logic can be tested against a staged root.
+# pacman runs the hook with XKB_ROOT unset; default it so `set -u` cannot abort.
+XKB_ROOT=${XKB_ROOT:-}
 lib=${XKB_ROOT%/}/usr/share/myanmar-xkb/lib-myanmar-xkb.sh
 payload=${XKB_ROOT%/}/usr/share/myanmar-xkb/payload
 

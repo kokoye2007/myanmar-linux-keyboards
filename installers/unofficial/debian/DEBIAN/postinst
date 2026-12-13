@@ -1,6 +1,9 @@
 #!/bin/sh
-# patch phase. Honors XKB_ROOT for staged/fake-root testing.
+# postinst: backup, then patch (configure); re-patch on abort-*.
+# Honors XKB_ROOT for staged/fake-root testing.
 set -eu
-PHASE=patch
-. "${XKB_ROOT%/}/usr/share/myanmar-xkb/debian-maintscript.sh"
-exit 0
+PHASE=postinst
+ACTION=${1:-}
+# shellcheck source=debian/maintscript.sh
+. "${XKB_ROOT:-}/usr/share/myanmar-xkb/debian-maintscript.sh"
+# not reached: maintscript.sh exits

@@ -2,7 +2,8 @@
 # Option B: ships the source .txt tables and compiles them at build time, so the
 # .db always matches the local ibus-table schema.
 pkgname=myanmar-ibus-unofficial
-pkgver=1.0.0
+# pkgver is a placeholder: build-pkg.sh stamps it from installers/unofficial/ibus/VERSION.
+pkgver=0.0.0_placeholder
 pkgrel=1
 pkgdesc="Unofficial Karen, Pa'o and Shan IBus engines"
 arch=(any)
@@ -10,14 +11,17 @@ url="https://github.com/kokoye2007/myanmar-linux-keyboards"
 license=(MIT)
 depends=(ibus ibus-table)
 makedepends=(ibus-table)
-optdepends=('python3-gobject: Western Pwo contextual engine'
-            'ibus: required to activate any engine')
+optdepends=('python: Western Pwo contextual engine'
+            'python-gobject: Western Pwo contextual engine')
+install=myanmar-ibus-unofficial.install
 source=("eastern-pwo-karen.txt" "sgaw-karen.txt" "western-pwo-karen.txt"
         "pao-karen.txt" "shan-standard.txt" "ctd.txt"
         "kjp.png" "ksw.png" "pwo.png" "ctd.png"
         "western_pwo.py" "western-pwo-context.xml")
-sha256sums=('SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
-            'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP')
+# One SKIP per source, generated so the two arrays can never drift apart.
+sha256sums=()
+for _src in "${source[@]}"; do sha256sums+=('SKIP'); done
+unset _src
 
 build() {
     for t in eastern-pwo-karen sgaw-karen western-pwo-karen pao-karen shan-standard ctd; do

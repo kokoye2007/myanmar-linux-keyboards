@@ -34,7 +34,11 @@ Options after ``sh -s --``:
 
 ===========================  ==================================================
 ``--source``                 Patch files directly, do not use a package.
-``--version V``              Install a specific release tag (default: latest).
+``--version V``              Install release ``X.Y.Z`` (or a tag such as
+                             ``xkb-vX.Y.Z``) for the selected stream(s);
+                             default: latest. Must exist, or the run fails.
+``--xkb-version V``          Same, XKB only.
+``--ibus-version V``         Same, IBus only.
 ``--dry-run``                Show the plan, change nothing.
 ``--yes``                    Skip the confirmation prompt.
 ``--uninstall``              Restore the original XKB files.
@@ -47,8 +51,42 @@ Environment
    Override ``owner/repo`` (default ``kokoye2007/myanmar-linux-keyboards``).
 
 ``MYANMAR_XKB_REF``
-   Override the git ref used for raw scripts (default
-   ``main``).
+   Opt-in override of the git ref used for raw scripts. By default source
+   installs are pinned to the release tag that was resolved (never ``main``).
+   Setting this (for example ``main``) runs unpinned, unverified scripts as
+   root and prints a warning. It is also the only way to use the source
+   installer when no release exists yet.
+
+``GITHUB_TOKEN``
+   Optional. Sent only to the GitHub API when listing releases, to avoid the
+   anonymous rate limit of 60 requests per hour.
+
+Verification and failure behaviour
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Each package is checked against ``SHA256SUMS.xkb`` / ``SHA256SUMS.ibus`` from
+the same release tag (only the package's own line is used). Downloads use
+HTTPS only (TLS 1.2 or newer).
+
+======================================  =====================================
+Situation                               Result
+======================================  =====================================
+Checksum matches                        Package is installed.
+Checksum mismatch, sums file missing    Abort, nothing installed, no source
+or unfetchable, or no line for the      fallback (a security failure).
+package
+GitHub API fails (rate limit, 403/500,  Abort with a clear message; suggests
+network)                                ``GITHUB_TOKEN`` or ``--version``.
+Latest release exists but has no        Source install pinned to that tag.
+package for your distribution
+No release for the stream               Abort unless ``MYANMAR_XKB_REF`` is
+                                        set (see above).
+Explicit ``--version`` that does not    Abort, no fallback.
+exist
+Invalid version string (not             Rejected before any download
+``X.Y.Z``)                              (exit 2).
+``apt-get``/``dnf``/``yum`` fails       Abort, no source fallback.
+======================================  =====================================
 
 What gets installed
 -------------------

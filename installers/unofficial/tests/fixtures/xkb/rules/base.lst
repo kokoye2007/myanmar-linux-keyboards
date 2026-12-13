@@ -1,0 +1,6 @@
+! variant
+  intl            us: English (US, intl.)
+  shn             mm: Shan
+
+! option
+  grp             Switching to another layout
